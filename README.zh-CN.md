@@ -1,52 +1,35 @@
 # 量子信息与稳定子复杂度
 
-## 2026 年 12 月 16 日
+**Dongjun Fang** · 北京理工大学 · [ORCID](https://orcid.org/0009-0009-1430-4201) · [English](README.md)
 
-- [稳定子保真度、魔态转换与近似稳定子秩](papers/2026-12-16-stabilizer-methods/README.zh-CN.md) · 三篇英文预印本、源码、复算程序及强加性证明附录。近似秩结论依赖文中列出的平面几何假设。
-- [魔态转换、可加性与仿射切片](papers/2026-12-16/) · 同日早期八份稿件。
+## 已完成 Lean 4 形式化的预印本
 
-## 2026 年 12 月 15 日归档
+2026 年 12 月 17 日 · 第 1 版 · [证明仓库](https://github.com/Este1ario/quantum-lean) · [下载源码包](https://github.com/Este1ario/quantum-lean/blob/47cc30ab2cd3f12cfeef0b7cc5d0de7247ae88a6/quantum-lean-v1.zip) · [复验指南](VERIFY.md)
 
-**2026 年 12 月 15 日 · 第二批预印本 · [本次发布](https://github.com/Este1ario/quantum-preprints/releases/tag/2026-12-15-pre.2) · [English](README.md)**
+### 1. Clifford 魔态的稳定子保真度不具有乘性
 
-合集共 **20 篇、224 页**。本次新增 11 篇、123 页。[第一批九篇](https://github.com/Este1ario/quantum-preprints/releases/tag/2026-12-15-pre)的 PDF 均保持不变。研究使用 OpenAI Codex 辅助，尚未经独立的人类同行评审。本版不声明整篇论文已通过 Lean 形式化验证。
+[英文论文](papers/p1-cubic.pdf) · [中文译稿](papers/p1-cubic-zh.pdf) · [英文源码](papers/p1-cubic.tex) · [中文源码](papers/p1-cubic-zh.tex) · [有限算术复算](papers/p1-finite.py) · [Lean 定理](https://github.com/Este1ario/quantum-lean/blob/47cc30ab2cd3f12cfeef0b7cc5d0de7247ae88a6/Cubic.lean)
 
-## 本次新增
+把两个相同的魔态放在一起，最优稳定子保真度能否比单份保真度的平方高出指数倍？本文用随机三次相位态给出肯定答案，并在同一高概率事件上求得所有偶次张量幂的精确值。独立的有限计数证明了 768 个量子比特时反例已经存在，未指定具体样本。
 
-| 专题 | 手稿 | 页数 |
-|---|---|---:|
-| 魔态浓缩 | [任意位数纯态的八份精确 CCZ 浓缩](papers/eight.pdf) | 8 |
-| 弱魔态 | [弱魔态的通用精确 CCZ 浓缩率](papers/weak.pdf) | 11 |
-| 全空间谱尾 | [稀疏奇偶校验与稳定子秩临界律](papers/addresses.pdf) | 10 |
-| 秩与保真度 | [泡利方向附近的稳定子秩与保真度](papers/curves.pdf) | 11 |
-| 统一理论 | [量子谱空间的稳定子复杂度理论](papers/spectral.pdf) | 29 |
-| 精确支撑 | [加权魔态谱子空间中的最小稳定子秩](papers/exact.pdf) | 6 |
-| 稀疏激发 | [稀疏激发的稳定子压缩](papers/sparse.pdf) | 10 |
-| 信息谱 | [泡利压缩与乘积态的信息谱](papers/blocks.pdf) | 9 |
-| 无序系统 | [无序伊辛图上的局域超额与秩惩罚谱尾](papers/disorder.pdf) | 13 |
-| 自旋扇区 | [总自旋重数与秩惩罚魔态谱尾](papers/sectors.pdf) | 6 |
-| 指数精度 | [稳定子能量阈值处的指数精度](papers/leakage.pdf) | 10 |
+### 2. 纯单比特魔态渐近可逆转换的刚性
 
-八份门槛要求成功率保证对输入位数一致。弱态渐近产率允许块长增长。[稀疏奇偶校验](papers/addresses.pdf)在假设 (F) 下将[早期临界指数稿](papers/improved.pdf)的三次对数损失缩至一次，最后一个对数尚未消去。[秩与保真度曲线](papers/curves.pdf)中需要稀疏常数 Γ 为正的结论保留此前提。完整谱空间与限制在同一稳定子基中的输入是不同条件。
+[英文论文](papers/p2-rigidity.pdf) · [中文译稿](papers/p2-rigidity-zh.pdf) · [英文源码](papers/p2-rigidity.tex) · [中文源码](papers/p2-rigidity-zh.tex) · [Lean 定理](https://github.com/Este1ario/quantum-lean/blob/47cc30ab2cd3f12cfeef0b7cc5d0de7247ae88a6/Rigidity.lean)
 
-## 第一批手稿
+在文中的稳定子操作或完全保持稳定子的信道模型下，两个固定的纯单比特非稳定子态能够渐近无损互转，当且仅当它们属于同一单比特 Clifford 轨道。异轨时，两个方向在接近单位速率时的联合分数都指数衰减。本文未求出全部异轨最优速率。
 
-| 专题 | 手稿 | 页数 |
-|---|---|---:|
-| 经典模拟 | [单层并行量子门后的泡利期望计算分类](papers/layer.pdf) | 15 |
-| 量子门 | [第三层量子门的稳定子复杂度与 Choi 熵](papers/entropy.pdf) | 16 |
-| 魔态 | [稳定子秩惩罚下魔态谱尾的临界指数，修订版](papers/improved.pdf) | 11 |
-| 临界窗口 | [两种量子系统的高斯窗口](papers/gaussian.pdf) | 11 |
-| 集体自旋 | [集体量子自旋的谱投影、3/2 次幂律与 Airy 过渡](papers/collective.pdf) | 13 |
-| 指数矩 | [正则化秩惩罚下的三次指数矩界](papers/cubic.pdf) | 8 |
-| 谱端点 | [谱边缘的指数稳定子秩](papers/edge.pdf) | 7 |
-| 魔态蒸馏 | [保持自由边界的稳定子归约与二元拟阵的枢轴事件](papers/boundary.pdf) | 7 |
-| 张量几何 | [低激发空间的相对体积与合并障碍](papers/volume.pdf) | 13 |
+**审查范围**　两篇均为预印本，尚未经独立同行评议。形式化范围见 [Lean 声明索引](https://github.com/Este1ario/quantum-lean/blob/47cc30ab2cd3f12cfeef0b7cc5d0de7247ae88a6/statements.tsv)。中文稿供对照阅读，以英文稿为准。研究、证明构造、形式化与写作深度使用了 OpenAI Codex，另有 AI 辅助核对论文与形式化声明。
 
-## 阅读说明
+---
 
-单层分类研究精确求值和特定的相对误差模型。对既有文献的讨论限于一般第三层门的共轭方向，普通 T 深度一的结论不受影响。几何布局下的最坏时间下界使用稀疏指数时间假设。
+## 早期研究归档
 
-部分秩下界以魔态张量幂的指数下界为外部输入。临界指数修订版在相应前提下确定了对数意义的指数 2，统一二次律仍未解决。
+[完整中文目录](ARCHIVE.zh-CN.md) · [English archive](ARCHIVE.md)
 
-本版只发布 PDF 和[文件校验值](SHA256SUMS)。论文提到的数值程序未随本版公开。[此前的通用谱尾论文](https://github.com/Este1ario/pauli-spectral-tails/releases/tag/v1.0-pre)单独维护。
+| 合集 | 内容 |
+|---|---|
+| [12 月 16 日 · 稳定子方法](papers/2026-12-16-stabilizer-methods/README.zh-CN.md) | 三篇早期预印本与数学补充材料 |
+| [12 月 16 日 · 资源转换与加性](papers/2026-12-16/) | 八份研究手稿 |
+| [12 月 15 日 · 第二批合集](https://github.com/Este1ario/quantum-preprints/releases/tag/2026-12-15-pre.2) | 二十篇手稿，含首批内容 |
+
+历史文件和原链接均保留。各稿的前提、条件性结论和验证状态以当时的说明为准。上方两篇的形式化结果不覆盖整个归档。
