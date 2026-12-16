@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cn{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\emergencystretch=2em
+\linespread{1.11}
+\renewcommand{\abstractname}{\cn 摘要}
+\AtBeginDocument{\renewcommand{\proofname}{\cn 证明}}
+\renewcommand{\refname}{\cn 参考文献}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\theoremstyle{definition}
+\definecolor{ink}{HTML}{123C53}
+\definecolor{sea}{HTML}{006B62}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}\pdfstringdefDisableCommands{\def\cn{}}
+\newtheorem{theorem}{\cn 定理}
+\newtheorem{lemma}[theorem]{\cn 引理}
+\newtheorem{prop}[theorem]{\cn 命题}
+\newtheorem{cor}[theorem]{\cn 推论}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\hypersetup{pdfauthor={Dongjun Fang},pdftitle={Clifford 魔态的稳定子保真度不具有乘性},pdfsubject={中文译稿}}
+\setlength{\parindent}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\cn 随机三次相位与稳定子保真度}
+\fancyhead[R]{\small\color{ink}\cn 2026 年 12 月 17 日\quad / \quad 中文译稿}
+\fancyfoot[C]{\small\thepage}
+\begin{document}
+\noindent{\color{ink}\LARGE\bfseries Clifford {\cn 魔态的稳定子保真度不具有乘性}\par}
+\noindent{\color{sea}\normalsize Stabilizer fidelity is not multiplicative on Clifford magic states\par}
+\vspace{3pt}
+\noindent{\color{ink}\large\bfseries Dongjun Fang}\quad{\cn 北京理工大学，中国北京}\par
+\noindent{\small\sffamily\href{https://orcid.org/0009-0009-1430-4201}{ORCID\enspace 0009-0009-1430-4201}}\par
+\vspace{1pt}
+\noindent{\small\cn 研究、证明、Lean 形式化和写作由 OpenAI Codex 辅助完成。以英文稿为准。}\par
+\vspace{-4pt}
+\begin{abstract}
+Bravyi {\cn 等人提出了两个问题：}Clifford {\cn 魔态的稳定子保真度是否总具有乘性？这一类态是否都满足稳定子对齐条件？本文对两问均给出否定答案。在} $n$ {\cn 个量子比特上随机抽取一个二元三次相位态} $x${\cn 。以高概率，}$F(x)=2^{-n+O(n^{2/3})}${\cn ，且对同一样本同时有} $F(x^{\otimes 2j})=2^{-nj}${\cn ，其中} $j\ge1$ {\cn 可取任意正整数。在该事件上，只有全空间码能使单份态的归一化码投影质量达到最大值。证明的关键是计数三重积之和为零的二元矩阵。对于} $k$ {\cn 个变量上次数至多为三的随机布尔多项式，当} $t$ {\cn 为正偶数时，其符号和的相应绝对矩不超过} $2^{kt/2+O(t^{3/2})}${\cn ，且余项关于} $k$ {\cn 的一致阶最优。独立的有限规模估计表明，在} 768 {\cn 个量子比特上就已存在这样的反例。}
+\end{abstract}
+
+\section{{\cn 关于} Clifford {\cn 魔态的两个问题}}
+
+{\cn 对} $n$ {\cn 个量子比特上的单位向量} $x${\cn ，定义}
+\[
+ F(x)=\max_{s\ \text{\cn 稳定子态}}|\langle s|x\rangle|^2,\qquad
+ M(x)=\max_{\Pi\ \text{\cn 稳定子码投影}}
+              \frac{\|\Pi x\|^2}{\sqrt{\operatorname{rank}\Pi}}.
+\]
+{\cn 这里} $s$ {\cn 遍历所有归一化的稳定子向量，}$\Pi$ {\cn 遍历对易} Pauli {\cn 算符的非零公共本征空间上的正交投影。将每个校验算符除以其指定本征值，不改变该空间。所得厄米} Pauli {\cn 算符逐点固定码空间。它们生成的群固定一个非零向量，因而只含一个标量算符，即恒等算符。故从该群到二元标签的映射为单射。群平均是自伴算符，固定公共不动空间，又将任意向量映入其中。反之，任何这样的带符号群平均都投影到一个稳定子码。由于} Pauli {\cn 群有限，且相容的本征值唯一，重复校验可以删去。}
+
+{\cn 对} $0\le m\le n${\cn ，将} $M$ {\cn 中的最大值限制在秩为} $2^m$ {\cn 的投影上，所得量记为} $F_m${\cn 。采用文献}\cite[{\cn 定义}~9]{BBC}{\cn 的记号，有} $F=F_0${\cn 、}$M=\max_m F_m${\cn 。稳定子对齐是指对每个} $m$ {\cn 都有} $F_m\le F_0${\cn ，等价于} $M=F${\cn 。取全空间可得} $F_n=2^{-n/2}${\cn 。按照文献}\cite[{\cn 定义}~5]{BBC}{\cn ，}Clifford {\cn 魔态形如} $V\ket{+}^{\otimes n}${\cn ，其中} $V$ {\cn 为对角酉算符，且对每个站点，}$VX_iV^\dagger$ {\cn 都是} Clifford {\cn 算符。}
+
+Bravyi {\cn 等人}\cite[{\cn 第}~5.3{\cn 、}6.3~{\cn 节}]{BBC}{\cn 问，稳定子保真度在这类态上是否具有乘性，以及其中每个态是否都对齐。一般量子态的已知反例（包括他们基于} Haar {\cn 随机态的论证）尚不能回答这一受限情形的问题。}
+
+{\cn 对次数至多为三的所有无平方单项式（各变量的次数至多为一），独立地以等概率取系数为零或一，由此均匀抽取布尔多项式} $P${\cn 。令}
+\[
+       x_P=2^{-n/2}\sum_{z\in\F^n}(-1)^{P(z)}|z\rangle .
+\]
+{\cn 这是归一化的实向量。用} $P$ {\cn 的对角符号算符对} $X^u$ {\cn 作共轭，得到} $X^u$ {\cn 与} $P(u+z)+P(z)$ {\cn 的符号算符之积。差分消去了每个单项式的最高次项，故除整体相位外，后一个符号算符可分解为} Z {\cn 门和} CZ {\cn 门的乘积。因此} $x_P$ {\cn 是} Clifford {\cn 魔态。}
+
+{\cn 删去次数低于三的项，相当于施加} Clifford {\cn 算符。它保持} $F${\cn ，并在各个秩的码集合上诱导置换。因此，齐次模型中的保真度界与码界以相同概率成立。在齐次模型中，每个入选的三元组对应一个} CCZ {\cn 门。}
+
+\newpage\begin{theorem}\label{main}
+{\cn 存在绝对常数} $C${\cn ，使得对所有充分大的} $n${\cn ，以下各式以} $1-2^{-\Omega(n^2)}$ {\cn 的概率同时成立：}
+\begin{align}
+ 2^{-n}\le F(x_P)&<2^{-n+C n^{2/3}},\label{f}\\
+ M(x_P)&=2^{-n/2},\qquad
+ F(x_P^{\otimes 2j})=2^{-nj}\quad(j\ge1).\label{m}
+\end{align}
+{\cn 在这一事件上，单份态的} $M(x_P)$ {\cn 仅由全空间码达到。对任意固定的} $0<\beta<1${\cn ，事件} $F(x_P)\ge2^{-\beta n}$ {\cn 的概率至多为} $2^{-\Omega_\beta(n^3)}${\cn 。}
+\end{theorem}
+{\cn 具体可取} $C=512${\cn 、}$n\ge 2560^3${\cn ，此时失败概率至多为} $2^{-n^2/256}${\cn 。这个特意取得很大的起始规模只用于渐近估计。}
+{\cn 仅凭} $F(x_P)<2^{-n/2}$ {\cn 就能回答上述两问，因为该态是实的，两份态与归一化最大纠缠} Bell {\cn 向量的重叠模平方为} $2^{-n}${\cn 。在同一事件上，定理}~\ref{main} {\cn 还给出了两份态的精确保真度，因而}
+\[
+ \frac{F(x_P^{\otimes 2})}{F(x_P)^2}>2^{\,n-1024n^{2/3}}.
+\]
+{\cn 这一精确值只对成功抽样作出保证。例如，零多项式给出的向量取两份后仍是稳定子向量。第}~\ref{finite} {\cn 节另给有限规模的界。}
+
+\section{{\cn 符号和的矩估计}}
+
+{\cn 全文对数均以} 2 {\cn 为底。设} $k\ge0${\cn ，在} $\F^k$ {\cn 上均匀抽取次数至多为三的布尔多项式} $P${\cn 。允许任意固定复权重} $|c_z|\le1${\cn ，记} $S=\sum_z c_z(-1)^{P(z)}${\cn 。}
+\begin{theorem}\label{gap}
+{\cn 对任意正偶数} $t${\cn ，有}
+\[
+                \E|S|^t\le 2^{kt/2+O(t^{3/2})},
+\]
+{\cn 其中余项可取} $101t^{3/2}${\cn ，与} $k$ {\cn 及权重无关。当} $c_z=1$ {\cn 时，一致余项不能改进为} $o(t^{3/2})${\cn 。}
+\end{theorem}
+
+\paragraph{{\cn 矩与二元矩阵}}
+{\cn 在任意} $d$ {\cn 个系数位置指定一组取值，其概率为} $2^{-d}${\cn 。无平方单项式表示唯一，因为在集合的示性向量上求值，再减去所有真子集的系数，就恢复了该集合的系数。}
+
+{\cn 展开} $S^{t/2}\bar S^{t/2}${\cn 。有序元组} $(z_1,\ldots,z_t)$ {\cn 的系数为}
+$\prod_{i\le t/2}c_{z_i}\prod_{i>t/2}\overline{c_{z_i}}${\cn ，其模至多为一。}
+{\cn 逐个对独立均匀比特取平均，除非对应单项式在元组上的取值之和为偶数，否则该项为零。若所有和均为偶数，平均符号为一。把这些点写成二元} $k\times t$ {\cn 矩阵的列，其行满足}
+\begin{equation}\label{tri}
+   \sum_{i=1}^t u_i v_i w_i=0
+\qquad \text{\cn 对所有行 }u,v,w\text{\cn 成立，允许重复取行。}
+\end{equation}
+{\cn 重复取行可给出一次和二次项的约束。常数项的约束由} $t$ {\cn 为偶数保证。根据三线性，行空间是三正交的，因而也自正交。以} $N(k,t)$ {\cn 表示此类矩阵的数目，允许列重复、行相关。当} $c_z=1$ {\cn 时，所求矩恰为} $N(k,t)${\cn 。}
+
+\newpage\paragraph{{\cn 新增一行的两种估计}}
+{\cn 设前若干行在} $m$ {\cn 个位置上的行空间为} $U${\cn 。记} $U^{(2)}$ {\cn 为所有} $U$ {\cn 中两向量逐坐标乘积的线性张成空间，其维数为} $a${\cn 。设每组三个行指标在这些位置上的式} \eqref{tri} {\cn 的值都已指定，这允许预先计入已移除位置的贡献。下一行} $y$ {\cn 与} $U^{(2)}$ {\cn 的内积已指定，故至多有} $2^{m-a}$ {\cn 种选择。若线性方程组有解} $z${\cn ，则解集为} $z+(U^{(2)})^\perp${\cn 。不相容时没有候选行。}
+
+{\cn 另有一个互补估计。给} $U^{(2)}$ {\cn 选取} $a$ {\cn 个信息位置，使限制映射为单射。若两个候选行} $y,y'$ {\cn 在这些位置相同，且各自使平方空间的维数至多增加} $j${\cn ，记其差的支撑为} $D${\cn ，则}
+\begin{equation}\label{diff}
+                    \operatorname{rank}(U|_D)\le 2j .
+\end{equation}
+{\cn 可以用} $U^{(2)}$ {\cn 的生成矩阵的主元列选取信息位置。记} $Q=U^{(2)}${\cn ，分别添加} $y,y'$ {\cn 后得到的平方空间记为} $A,B${\cn 。于是} $Q\subseteq A\cap B${\cn ，且}
+\[
+ \dim(A+B)\le (a+j)+(a+j)-a=a+2j .
+\]
+{\cn 空间} $W=(y+y')U$ {\cn 与} $U|_D$ {\cn 同维。}$W$ {\cn 的每个向量都在信息位置上为零，所以} $W\cap Q=0${\cn 。由} $Q+W\subseteq A+B$ {\cn 可知，}$W$ {\cn 在模} $Q$ {\cn 的商空间中的像至多为} $2j$ {\cn 维。这就证明了式} \eqref{diff}{\cn ，也包括} $j=0$ {\cn 的情形。两个候选行不必能以同一种方式补全。}
+
+\section{{\cn 避免对数损失的计数}}
+
+{\cn 下面证明定理}~\ref{gap}{\cn 。可逆行变换保持行空间，故在满足式} \eqref{tri} {\cn 的矩阵集合上诱导置换。对} $\F^k$ {\cn 中任一固定非零列向量，均匀随机的可逆行变换将它均匀映到所有非零向量上。其前} $d\le k$ {\cn 个坐标全为零的概率为}
+$(2^{k-d}-1)/(2^k-1)\le 2^{-d}${\cn 。}
+
+{\cn 若} $k>t${\cn ，由行空间自正交知列空间的维数} $r\le t/2${\cn 。变换后若前} $t$ {\cn 行不能张成行空间，就有某个原列空间中的非零向量在这些位置被映为零。并集界给出失败概率至多} $(2^r-1)2^{-t}<1/2${\cn 。对矩阵与变换构成的二元组作双重计数，可知至少一半的矩阵由其前} $t$ {\cn 行张成。确定这些行后，每一后续行至多有} $2^{t/2}$ {\cn 种选择。故}
+\[
+           N(k,t)\le2N(t,t)\,2^{(k-t)t/2}.
+\]
+{\cn 现设} $k\le t${\cn 。取} $K=\lfloor\sqrt t/4\rfloor${\cn 、}$L=\lceil4K+4\log(t+1)+8\rceil${\cn 。若} $K=0$ {\cn 或} $k<\max(16K,L)${\cn ，平凡界} $2^{kt}$ {\cn 已足以证明定理}~\ref{gap} {\cn 中的阶估计，包括} $k=0$ {\cn 的情形。以下详细计数假设} $K\ge1$ {\cn 且} $\max(16K,L)\le k\le t${\cn 。}
+
+\paragraph{{\cn 移除稠密列组}}
+{\cn 若一个由} $m$ {\cn 列组成的非空列组具有秩} $h\le4K${\cn ，且} $m\ge4h${\cn ，称其为稠密列组。按位置集合的固定次序逐次移除这样的列组，直至不再存在。零列也允许被移除。选择仅依赖位置和秩，故不随可逆行变换而改变。每列用移除步数标记，保留列标零。每步的秩再用一个符号记录，因而描述总数至多为} $(t+1)^{2t}${\cn 。}
+
+{\cn 此时尚未对任何列的取值作条件化。稍后对每个指定列组，由秩分解可知取值数至多为} $2^{h(k+m)}\le 2^{km/2}${\cn ，因为} $h\le k/4$ {\cn 且} $h\le m/4${\cn 。也可将} $h$ {\cn 一律替换为} $\min(4K,\lfloor m/4\rfloor)$ {\cn 并省略显式的秩记录，得到同样的界。}
+
+\newpage\paragraph{{\cn 良好前缀}}
+{\cn 对每个} $0\le j\le K${\cn ，要求原矩阵中任意} $h=4j+1$ {\cn 个线性无关的列限制到前} $L$ {\cn 行后，秩仍大于} $2j${\cn 。这个条件覆盖所有保留下来的列组。由基扩张可知，均匀随机的可逆行变换将线性无关的有序组均匀映到所有这样的有序组上。}
+
+{\cn 在} $\F^k$ {\cn 中，线性无关的有序} $h$ {\cn 元组所占比例至少为} $1/4${\cn 。事实上，前} $h-1$ {\cn 个向量线性无关的概率至少是} $1-\sum_{i=0}^{h-2}2^{i-k}\ge1/2${\cn ，最后一个向量落在其张成空间之外的概率至少为} $1/2${\cn 。对不加限制的有序组，前} $L\times h$ {\cn 子矩阵均匀分布。由秩分解可知，至多有} $2^{2j(L+h)}$ {\cn 个这样的矩阵的秩不超过} $2j${\cn 。对线性无关这一条件作条件化，至多付出四倍因子。因此失败概率不超过}
+\[
+      \sum_{j=0}^K 4 t^{4j+1} 2^{2j(4j+1)-L(2j+1)}
+                 \le\sum_{j=0}^K 2^{2-8(2j+1)}<1/2 .
+\]
+{\cn 双重计数表明，至少一半的合格矩阵满足全部这些条件。至此才固定已移除列的取值。剩下的} $m_0$ {\cn 个位置上，三重积之和已有指定值，等于已移除位置在} $\F$ {\cn 中的贡献，特别地，不必为零。}
+
+\paragraph{{\cn 平方空间的增长}}
+{\cn 用} $Lm_0$ {\cn 比特记录剩余矩阵的前} $L$ {\cn 行。对每一后续行，记录平方空间的维数增量} $j${\cn 。所有增量之和至多为} $m_0${\cn 。即使为每行都记录非负增量，也至多有} $\binom{m_0+k}k\le(k+1)^t$ {\cn 种可能。事实上，若} $a_i$ {\cn 表示前} $i$ {\cn 行之后的维数，则} $k$ {\cn 个整数} $i+a_i${\cn （}$1\le i\le k${\cn ）严格递增，且都落在} $\{1,\ldots,m_0+k\}$ {\cn 内。按每行} $m_0/2$ {\cn 比特的基准计算开销。}
+
+{\cn 若} $j\le K${\cn ，固定信息位置上的取值，并取一个可行补全的下一行} $y'$ {\cn 为参照。任何另一良好补全中的候选行} $y$ {\cn 都满足式} \eqref{diff}{\cn 。其差集} $D$ {\cn 在该补全中的最终列秩至多为} $4j${\cn ，否则可找出} $4j+1$ {\cn 个线性无关的列，与良好前缀条件矛盾。剩余矩阵不含该秩范围内的稠密列组，故} $|D|\le16j${\cn 。这也包括} $j=0$ {\cn 时} $D=\varnothing$ {\cn 的情形。于是选择数至多为}
+\[
+   \min\{2^{m_0-a},\,2^a(t+1)^{16j}\}
+       \le 2^{m_0/2+8j\log(t+1)}
+\]
+{\cn 种。对差集编码时，依次列出各位置，用一个未使用的符号补足长度。两个候选行可来自不同的良好补全。对信息位置的每一种可行取值，都在对应候选行中选参照。对实际补全所成的集合逐行投影计数，即可将各行上界相乘。低增量行的总额外开销至多为} $8t\log(t+1)${\cn 。}
+
+{\cn 若} $j>K${\cn ，采用界} $2^{m_0-a}${\cn 。在第} $i$ {\cn 个此类行之前，已有} $a\ge(i-1)(K+1)${\cn 。相对基准的额外开销之和至多为}
+\[
+   \sum_{i\ge0}\big(t/2-i(K+1)\big)_+
+                      \le \frac{t^2}{8(K+1)}+\frac t2 .
+\]
+{\cn 为证明最后一个不等式，令} $r_i=(t/2-i(K+1))_+${\cn 。则} $2(K+1)r_{i+1}\le r_i^2-r_{i+1}^2${\cn 。对此式求和并计入} $r_0$ {\cn 即可。因此在} $K\ge1${\cn 、}$\max(16K,L)\le k\le t$ {\cn 的范围内，总计有}
+\[
+ \log N(k,t)\le kt/2+Lt/2+\frac{t^2}{8(K+1)}+\frac t2
+                 +10t\log(t+1)+t\log(k+1)+1.
+\]
+\newpage\paragraph{{\cn 显式常数与最优阶}}
+{\cn 为另给一个含显式绝对常数的证明，重新设} $K=\lfloor\sqrt t\rfloor${\cn 、}$w=2(K+1)$ {\cn 和} $L=4K+4w+8${\cn 。于是} $t+1\le 2^w${\cn 、}$w\le 4K$ {\cn 且} $L\le28K${\cn 。若} $k<\max(16K,L)${\cn ，用平凡计数。若} $\max(16K,L)\le k\le t${\cn ，上述前缀论证仍然成立。为只用整数估计，取基准} $\lceil m_0/2\rceil${\cn ，并令} $D=\lfloor m_0/2\rfloor${\cn 。低增量的开销可在} $D$ {\cn 处截断，因为}
+\[
+ \min\{(D-a)_+,8wj\}\le8w\big[(D-a)_+-(D-a-j)_+\big].
+\]
+{\cn 包括初始前缀在内，高增量的开销至多为} $(L+K+1)t${\cn ，这是由于} $(K+1)^2>t${\cn 。记录列组大小与位置需要至多} $w+2wt$ {\cn 比特，其中包含终止时的大小字段。记录增量至多用} $t+k$ {\cn 比特。计入平均论证的因子，并给取整留出} $k$ {\cn 比特，超出} $\lfloor kt/2\rfloor$ {\cn 的开销至多为}
+\[
+ 1+w+2wt+k+8w\lfloor t/2\rfloor+(L+K+1)t+t+k\le100Kt .
+\]
+{\cn 平凡情形也满足该界。此前对} $k>t$ {\cn 的化归使常数至多增至} $101${\cn 。}
+
+{\cn 为证明阶最优，取} $k=\lfloor\sqrt t\rfloor$ {\cn 并令权重全为一。仅零多项式的贡献就有} $2^{kt-H_k}${\cn ，其中} $6H_k=6\sum_{i=0}^3\binom ki=k^3+5k+6${\cn 。记} $s=\sqrt t${\cn ，则}
+\[
+ 0\le \frac{t^{3/2}}3-\left(\frac{kt}2-H_k\right)
+ =\frac{(s-k)^2(2s+k)+5k+6}{6}\le 2s+1 .
+\]
+{\cn 这就证明了一致余项的阶最优。}\hfill$\square$
+
+\section{{\cn 保真度、码压缩与张量幂}}
+
+\paragraph{{\cn 从符号和到保真度}}
+{\cn 设} $u\ge1024${\cn ，令} $r=\lfloor u/512\rfloor${\cn 。取} $t=2r^2${\cn 。此时} $r\ge u/1024$ {\cn 且} $101\sqrt t\le u/2${\cn 。由} Markov {\cn 不等式，对所有} $k$ {\cn 一致地有}
+\begin{equation}\label{tail}
+ \Pr\big[|S|\ge2^{k/2+u}\big]\le 2^{101t^{3/2}-ut}
+ \le2^{-u^3/1048576}.
+\end{equation}
+
+{\cn 归一化稳定子向量} $s$ {\cn 的秩一投影等于其带符号} Pauli {\cn 校验的平均。取} $b$ {\cn 使} $s_b\ne0${\cn 。投影矩阵元} $s_a\overline{s_b}$ {\cn 只有当} $a-b$ {\cn 落在校验的平移空间内时才能非零。反之，每个此类校验都将非零坐标送至另一个模相等的非零坐标。因此，支撑恰为} $b+T${\cn ，其中} $T$ {\cn 是平移空间，其上的振幅模为} $|s_a|=2^{-k/2}${\cn ，这里} $k=\dim T${\cn 。}
+
+{\cn 将该仿射平面参数化为} $A(z)=b+Lz${\cn ，其中} $L$ {\cn 是单射线性映射。由于} $z_i^2=z_i${\cn ，拉回布尔多项式不会提高次数。系数空间上的拉回映射是线性的。利用} $A$ {\cn 的仿射左逆延拓可知该映射满射，因此各纤维等势。取} $c_z=2^{k/2}\overline{s_{A(z)}}${\cn ，则均匀模型中的重叠模平方为} $2^{-n-k}|S|^2${\cn 。}
+
+\paragraph{{\cn 射线数目}}
+{\cn 不同的稳定子射线数为}
+\[
+2^n\prod_{j=1}^n(2^j+1)<2^{n(n+3)/2+2}.
+\]
+{\cn 二元} Pauli {\cn 标签空间的每个拉格朗日子空间都有} $2^n$ {\cn 种相容符号赋值。事实上，任意两种赋值之比是一个特征标，同时对角化保证至少有一种赋值。由} Pauli {\cn 正交性，不同的极大带符号校验群对应不同的投影。}
+
+\newpage {\cn 已选出} $i$ {\cn 个线性无关且两两辛正交的向量后，下一个向量应在公共辛正交补中，且不在已选向量的张成空间内，共有} $2^{2n-i}-2^i$ {\cn 种选择。将各步的选择数相乘，再除以每个拉格朗日子空间的有序基数目} $\prod_{i<n}(2^n-2^i)${\cn ，即得上述公式。由归纳法可证} $\prod_{j=1}^n(1+2^{-j})\le3(1-2^{-n})${\cn （}$n\ge1${\cn ），故上界成立。}
+
+{\cn 当} $n\ge8$ {\cn 时取} $u=256n^{2/3}${\cn 。将式} \eqref{tail} {\cn 与并集界结合，式} \eqref{f} {\cn 中严格上界失效的概率至多为} $2^{-n^2}${\cn 。计算基给出下界。对固定的} $0<\beta<1${\cn ，取} $u=(1-\beta)n/2${\cn ，由于射线数的对数仅按二次增长，即得所述三次指数尾界。}
+
+\paragraph{{\cn 所有真子码的投影}}
+{\cn 在上述事件上，再排除第二个坏事件后，每个有} $a\ge1$ {\cn 个独立校验的码的投影质量都严格小于} $2^{-a/2}${\cn 。若} $n\ge2560^3${\cn ，由} $F$ {\cn 的上界得} $F<2^{-4n/5}${\cn 。若} $a\ge n/2${\cn ，在码的一个稳定子基上对重叠模平方求和，有}
+\[
+           \|\Pi x_P\|^2\le 2^{n-a}F(x_P)<2^{n/5-a}<2^{-a/2}.
+\]
+{\cn 校验较少时，考虑平移为} $v${\cn 、频率为} $z$ {\cn 的} Pauli {\cn 算符。它在} $x_P$ {\cn 上的期望值之模为}
+\[
+ 2^{-n}\left|\sum_y(-1)^{Q_v(y)+z\cdot y}\right|,
+ \qquad Q_v(y)=P(v+y)+P(y).
+\]
+{\cn 当} $v=0$ {\cn 且} $z\ne0$ {\cn 时，该式为零。对} $v\ne0${\cn ，令}
+$B_v(x,y)=Q_v(x+y)+Q_v(x)+Q_v(y)+Q_v(0)${\cn 。}
+{\cn 由于} $Q_v$ {\cn 的差分为仿射函数，这个交替型是双线性的。在} Walsh {\cn 和的模平方中，按两点之差} $x$ {\cn 分组。对} $y$ {\cn 求和，除非} $B_v(x,\cdot)=0${\cn ，否则和为零；若成立，和的模至多为} $2^n${\cn 。设} $r_v=\operatorname{rank}B_v${\cn ，则至多有} $2^{n-r_v}$ {\cn 个差值可能贡献非零项。因此，归一化后的模同时对每个} $z$ {\cn 都不超过} $2^{-r_v/2}${\cn 。}
+
+{\cn 对固定的} $v\ne0${\cn ，取将第一个标准基向量送到} $v$ {\cn 的可逆坐标变换。由} $Q_v(y+v)=Q_v(y)$ {\cn 知，}$B_v$ {\cn 可降到维数为} $m=n-1$ {\cn 的商空间上。取商前的根空间比取商后的根空间多一维。对角元恒为零，严格上三角元为相互独立的均匀比特。每个这样的元素对应一个三次单项式，由第一坐标及相应的另外两个坐标相乘得到。改变该单项式的系数只改变这一元素及其对称位置的元素。}
+
+{\cn 给定一个} $h$ {\cn 维子空间，要使它落在商空间交替型的根空间中，先将它的一组基变换到前} $h$ {\cn 个位置。此时恰有} $h(m-h)+\binom h2=\binom m2-\binom{m-h}2$ {\cn 个独立比特必须为零。类似第} 3 {\cn 节的有序基计数表明，这样的子空间至多有} $4\cdot 2^{h(m-h)}$ {\cn 个。因此，存在非零平移使商空间上根空间维数至少为} $h$ {\cn 的概率至多为}
+\begin{equation}\label{rad}
+                         4\cdot 2^{n-\binom h2}.
+\end{equation}
+{\cn 取} $h=\lfloor n/4\rfloor${\cn 。当} $n\ge256$ {\cn 时，式} \eqref{rad} {\cn 的上界至多为} $2^{-n^2/128}${\cn 。在坏事件的补集上，每个二元标签} $(v,z)$ {\cn 非零的} Pauli {\cn 算符的期望值之模都不超过} $s=2^{-(n-h)/2}${\cn 。这排除了恒等算符的一切标量相位。若} $a\ge1$ {\cn 且} $a+2\le n-h${\cn ，置} $b=2^{-a/2}${\cn 。此时} $s\le b/2$ {\cn 且} $(1+b)s<b${\cn 。对带符号的校验取平均，投影质量至多为} $b^2+(1-b^2)s<b${\cn 。在上述范围内，这特别适用于} $1\le a<n/2${\cn 。合并后失败概率至多为} $2^{-n^2/256}${\cn 。按秩} $2^{n-a}$ {\cn 归一化，即知每个真子码的分数严格低于全空间码取得的} $2^{-n/2}${\cn 。}
+
+\newpage\paragraph{{\cn 偶次张量幂的精确值}}
+{\cn 我们证明} $M(x\otimes y)=M(x)M(y)${\cn 。先忽略符号，考虑二元标签。一个码对应两个局部辛空间直和中的全迷向子空间。仅支撑在一侧的校验在该侧形成迷向子空间。把它的基扩充为辛基，再施加局域} Clifford {\cn 变换，将这些校验化成单站点} Z {\cn 标签。对两侧分别操作，冻结} $f$ {\cn 和} $g$ {\cn 个量子比特。其余生成元与这些} Z {\cn 标签对易，因而在冻结位置没有} X {\cn 分量。加上局部生成元即可消去这些位置上的} Z {\cn 分量。}
+
+{\cn 对剩余空间，向任一侧的投影都是单射，否则便有额外的局域校验。因此两侧的像由线性双射配对。在特征二的域中，两侧辛配对之和为零，故该双射保持限制辛形式。在一侧选取根空间的一个非退化补空间的辛基，再接上根空间的一组基，并把它们传到另一侧。分别将两组向量扩充为各自环境空间的辛基。局域} Clifford {\cn 变换把} $t$ {\cn 个辛对分别化为同一对量子比特上的} XX {\cn 与} ZZ {\cn 校验，从而固定一个} Bell {\cn 态。}$h$ {\cn 个根空间基向量各在一对新比特上给出一个共享} ZZ {\cn 校验。两侧余下的} $l,r$ {\cn 个比特均为自由位。}
+
+{\cn 为修正符号，取实际与所需符号赋值之比。这个校验空间上的特征标对应的线性泛函可延拓到全体标签。由环境辛配对的非退化性，该泛函可由某个} Pauli {\cn 标签表示，分别在两侧施加其局部分量即可修正符号。独立校验共有} $f+g+h+2t$ {\cn 个。共享的自由比特有} $h$ {\cn 个，另有} $l+r$ {\cn 个逻辑比特，故码秩为} $2^{l+r+h}${\cn 。允许空块。具体而言，变换后的码有如下标准正交基：}
+\[
+ 2^{-t/2}\sum_{z\in\F^t}
+    \ket{0^f,i,z,u}\otimes\ket{0^g,i,z,v},
+ \qquad (i,u,v)\in\F^h\times\F^l\times\F^r .
+\]
+{\cn 这些向量均为归一化校验的不动向量。不同} $(i,u,v)$ {\cn 对应的向量支撑互不相交，其总数恰为码秩。}
+
+{\cn 固定共享指标} $i${\cn ，令} $p_i,q_i$ {\cn 表示两侧在固定冻结位与共享位的取值之后、作} Bell {\cn 投影之前的局部范数平方。将两侧其余振幅写为矩阵} $A_i,B_i${\cn ，以} $2^t$ {\cn 个} Bell {\cn 指标为列。逐项应用} Cauchy{\cn –}Schwarz {\cn 不等式，得到该项贡献为} $2^{-t}\|A_iB_i^{\mathsf T}\|_{\mathrm{HS}}^2\le 2^{-t}p_iq_i${\cn 。在第一侧放开共享指标，在第二侧取最大值，对应局部码的秩分别为} $2^{l+h+t}$ {\cn 和} $2^{r+t}${\cn 。因此}
+\[
+ 2^{-t}\sum_i p_i q_i
+  \le 2^{-t} 2^{(l+h+t)/2} M(x)\,2^{(r+t)/2}M(y).
+\]
+{\cn 除以} $2^{(l+r+h)/2}$ {\cn 即得上界。对分别达到最大值的码作张量积便得反向不等式。上述纯态论证利用了文献}\cite[{\cn 第}~6~{\cn 节}]{BBC}{\cn 的码几何。}\par\begingroup\small\raggedright {\cn 配套形式化库中，带符号正规形见} \texttt{Common.Transport} {\cn （}\texttt{Code.signed\_normal}{\cn ），等距编码见} \texttt{Common.Encoding} {\cn （}\texttt{Code.bipartite}{\cn ），局部投影见} \texttt{Common.Vertical} {\cn （}\texttt{whole\_code}{\cn 、} \texttt{sector\_code}{\cn ）。纯态投影的特例见} \texttt{Common.Multiplicative} {\cn 中的} \texttt{codeM\_pure\_tensor}{\cn 。}\par\endgroup
+
+{\cn 对任意} $d$ {\cn 个量子比特上的实单位向量} $z${\cn ，归一化} Bell {\cn 向量与} $z^{\otimes2}$ {\cn 的重叠为} $2^{-d/2}\sum_a z_a^2=2^{-d/2}${\cn 。取} $z=x_P^{\otimes j}${\cn ，结合} $F\le M$ {\cn 与乘积界即得式} \eqref{m}{\cn 。对成功事件内的每个样本，论证都是确定性的，无须对} $j$ {\cn 再取并集界。当} $n>0$ {\cn 时，在成功事件上，两份态的} Bell {\cn 码与全空间码都能达到最优值。定理}~\ref{main} {\cn 中的唯一性仅限于单份态。}\hfill$\square$
+
+\newpage\section{{\cn 正则化}}
+{\cn 定义稳定子广度（}stabilizer extent{\cn ）}$\xi(x)$ {\cn 为所有有限稳定子展开的系数一范数平方的下确界。下面将证明，对本文考虑的态，这一下确界可以达到。根据文献}\cite[{\cn 命题}~2]{BBC}{\cn ，}Clifford {\cn 魔态满足} $\xi(x)=1/F(x)${\cn 。我们将此结论与相对熵公式一并证明。设} $x=V\ket{+}^{\otimes n}${\cn 、}$U_a=VX^aV^\dagger${\cn 。由生成平移的共轭算符均为} Clifford {\cn 可知，它们的乘积也是} Clifford{\cn ，且每个} $U_a$ {\cn 都固定} $x${\cn 。由于所有} $X^a$ {\cn 之和是全一矩阵，}
+\[
+  2^{-n}\sum_a U_a=\ket{x}\bra{x}.
+\]
+{\cn 选取与目标态重叠最大的稳定子向量} $s${\cn 。计算基下界保证重叠非零。将} $U_a s$ {\cn 平均后除以} $\langle x|s\rangle${\cn ，得到系数一范数为} $F(x)^{-1/2}$ {\cn 的稳定子展开。反过来，将任意展开与} $x$ {\cn 作内积，再用三角不等式即得下界。}
+
+{\cn 令} $D_{\rm mag}$ {\cn 为从} $\ket{x}\bra{x}$ {\cn 到秩一稳定子投影的凸组合的最小量子相对熵，以比特计。对} $U_a\ket{s}\bra{s}U_a^\dagger$ {\cn 取平均得到一个自由混合态，它以} $x$ {\cn 为本征向量，相应本征值为} $F(x)${\cn 。对于支撑包含} $x$ {\cn 的任意自由混合态} $\sigma${\cn ，由} Jensen {\cn 不等式有}
+$-\langle x|\log \sigma|x\rangle\ge-\log\langle x|\sigma|x\rangle\ge-\log F(x)${\cn 。}
+{\cn 若支撑条件不满足，则相对熵为正无穷。上述本征向量关系说明最小值} $-\log F(x)$ {\cn 可以达到。}
+
+Clifford {\cn 魔态的张量幂仍为} Clifford {\cn 魔态。因此对定理}~\ref{main} {\cn 的成功事件中任一} $x=x_P$ {\cn 及所有} $j\ge1${\cn ，都有}
+\[
+ -\log F(x^{\otimes 2j})=\log\xi(x^{\otimes 2j})
+                = D_{\rm mag}(x^{\otimes 2j})=jn.
+\]
+{\cn 固定该样本后，序列} $D_{\rm mag}(x^{\otimes k})$ {\cn 非负且次可加，故每份的极限存在。由偶数子序列知其为} $n/2$ {\cn 比特。刚才证明的等式表明其余两项的每份极限相同。三种单份代价均落在} $(n-512n^{2/3},n]$ {\cn 内。特别地，对同一个} $x$ {\cn 有} $F(x^{\otimes2})>F(x)^2$ {\cn 及} $\xi(x^{\otimes2})<\xi(x)^2${\cn 。同时，}$x^{\otimes2}$ {\cn 的正则化魔性相对熵等于} $x$ {\cn 的两倍。}
+
+\section{768 {\cn 个量子比特上的有限规模证书}}\label{finite}
+
+\begin{prop}
+{\cn 对} 768 {\cn 个变量的所有无重复三次单项式，独立均匀抽取系数。以严格大于} $1-2^{-357}$ {\cn 的概率，所得齐次三次相位态} $x$ {\cn 满足}
+\[
+            F(x)<2^{-416},\quad M(x)=2^{-384},\quad
+            F(x^{\otimes2})=2^{-768}>2^{64}F(x)^2 .
+\]
+\end{prop}
+
+\begin{proof}
+{\cn 下面单独给出算术估计，以免依赖从渐近证明中提取常数。取} $t=4096${\cn 、}$0\le k\le768${\cn 。直接对原} $k\times t$ {\cn 矩阵计数，不移除任何列。对} $0\le j\le14${\cn ，依次取长度} $L_j$ {\cn 为}
+\[
+       18,\ 39,\ 59,\ 77,\ 95,\ 112,\ 129,\ 145,\ 161,\ 177,\
+       192,\ 207,\ 222,\ 236,\ 251 .
+\]
+{\cn 只要} $L_j\le k${\cn ，就要求任意至多} $2j+1$ {\cn 列的二元和若非零，则限制到前} $L_j$ {\cn 行后仍非零。在均匀随机可逆行变换下，一个给定非零和在这些位置全为零的概率至多为} $2^{-L_j}${\cn 。由于}
+\[
+             32\sum_{h=1}^{2j+1}\binom{4096}h\le 2^{L_j}
+\]
+{\cn 对全部} 15 {\cn 个指标均成立，违反至少一项要求的比例至多为} $15/32${\cn 。由双重计数可知，良好矩阵严格超过半数。这里仍允许重复列。}
+
+\newpage
+{\cn 在加入第} $i+1$ {\cn 行之前，记} $b_i=\#\{j:L_j\le i\}${\cn 。若增量为} $j$ {\cn 且} $j<b_i${\cn ，则称该步为低开销步，此时} $L_j\le i${\cn 。记} $U$ {\cn 为当前前缀行空间。任取列集} $K${\cn ，其大小至多为} $2j+1${\cn 。任何良好补全中的候选行} $y$ {\cn 都满足} $y|_K\in U|_K${\cn 。事实上，这些前缀列之间的每个二元线性关系都得到保持，利用双重正交补即得结论。}
+
+{\cn 固定信息位置上的取值，并在相应非空候选集合内选一个参照行} $w${\cn 。对另一个候选行} $y${\cn ，记} $D$ {\cn 为它与} $w$ {\cn 的差集。选取} $J\subseteq D$ {\cn 作为} $U|_D$ {\cn 的信息坐标，式} \eqref{diff} {\cn 给出} $|J|\le 2j${\cn 。等价地，这些坐标是} $D$ {\cn 上前缀列的一组基的指标。我们证明} $J$ {\cn 唯一确定} $y${\cn 。若} $z$ {\cn 也为其差集} $D'$ {\cn 选了同一个} $J${\cn ，则在} $J$ {\cn 上有} $y=z${\cn ，因为两行在那里都异于} $w${\cn 。对} $a\in D$ {\cn 取} $K=J\cup\{a\}${\cn 。在} $K$ {\cn 上，差} $y+z$ {\cn 与某个在} $J$ {\cn 上为零的} $U$ {\cn 中向量一致，所以也在} $a$ {\cn 处为零。交换两者便可覆盖} $D'${\cn 。两差集之外，两行都等于} $w${\cn 。即使} $J$ {\cn 为空或两行来自不同的补全，唯一性仍然成立。}
+
+{\cn 因而选择数至多为} $\min(2^{t-a},2^a(t+1)^{2j})${\cn 。设} $d=(2048-a)_+${\cn ，则超出} 2048 {\cn 比特基准的开销至多为}
+\[
+ \min(d,13j)\le 13\big[d-(d-j)_+\big],
+\]
+{\cn 这里用到了} $4097\le 2^{13}${\cn 。即便只对低开销步计数，截断后的增量通过望远镜求和也至多为} 2048{\cn 。故这类步的总额外开销至多为} $26624$ {\cn 比特。}
+
+{\cn 对其余各步，按它们自身的次序，第} $i+1$ {\cn 步之前平方空间的维数已增加至少} $\sum_{l<i} b_l${\cn ，因为} $b_l$ {\cn 单调不减。因此额外开销至多为}
+\[
+                 \sum_{i=0}^{767}\left(2048-\sum_{l<i} b_l\right)_+
+                  =392382.
+\]
+{\cn 可作如下简算。令} $A(i)=\sum_{l<i}b_l=\sum_j(i-L_j)_+${\cn ，则} $A(277)=2035${\cn 、}$A(278)=2050${\cn 。上式之和为} $278\cdot2048-\sum_j\binom{278-L_j}{2}${\cn 。}
+{\cn 增量序列至多有} $\binom{t+k}k\le2^{4864}$ {\cn 种可能。计入前缀要求的因子后，超过} $2048k$ {\cn 的开销至多为} $1+26624+392382+4864=423871$ {\cn 比特。对} $k$ {\cn 维仿射支撑，符号和的失败阈值是} $2^{k/2+176}${\cn 。由} Markov {\cn 不等式，每条射线的失败概率至多为} $2^{-297025}${\cn 。射线数上界的指数为} $296066${\cn ，因此严格不等式} $F(x)<2^{-416}$ {\cn 失效的概率至多为}
+\[
+               2^{423871+296066-(768-416)2048}=2^{-959}.
+\]
+{\cn 对} $704\le a\le768$ {\cn 个独立校验，有}
+\[
+  \|\Pi x\|^2\le2^{768-a}F(x)<2^{352-a}\le2^{-a/2}.
+\]
+{\cn 最后一个不等式在} $a=704$ {\cn 时取等，严格性来自保真度上界。对} $1\le a<704${\cn ，在式} \eqref{rad} {\cn 中取} $h=48${\cn ，例外概率至多为} $2^{-358}${\cn ，其余样本对每个} $v\ne0$ {\cn 均有} $r_v\ge720${\cn 。由于} $1\le a<704$ {\cn 时} $a+2\le720${\cn ，小校验数估计适用。两项失败概率之和严格小于} $2^{-357}${\cn ，无须假设独立性。由} Clifford {\cn 不变性转到齐次模型，再应用} Bell {\cn 态论证。最后，}$2^{64}F(x)^2<2^{64-832}=2^{-768}${\cn 。}
+\end{proof}
+
+\paragraph{{\cn 复算说明}}
+{\cn 脚本} \texttt{finite.py} {\cn 核对整数运算。本构造给出一个概率分布和严格的失败概率上界，并未指定某个成功的多项式。有限规模的证明始终使用原有矩阵长度，不依赖大} $n$ {\cn 渐近结论中的常数。}
+
+\newpage\section{{\cn 与已有工作的关系}}
+{\cn 文献}\cite{BBC}{\cn 已给出高维} Haar {\cn 随机态论证和共轭配对机制。}Heimendahl {\cn 等人}\cite{Heim}{\cn 证明了一般态的稳定子广度不具有乘性。在本文的齐次三次模型中，只用彼此对易的} CCZ {\cn 门即可从加态制备目标态，次数至多为二的项仅额外引入由} Z {\cn 和} CZ {\cn 门组成的对角} Clifford {\cn 算符及整体相位。}
+
+{\cn 将多项式偏差的矩展开成低次求值为零的配置计数，是与} Reed--Muller {\cn 码重量估计相关的标准方法，包括} Ben-Eliezer{\cn 、}Hod {\cn 和} Lovett {\cn 的指数偏差估计}\cite{BHL}{\cn 。三正交空间与二元码之间的联系亦见文献}\cite{NH}{\cn 。式} \eqref{diff} {\cn 及其前后的两个行估计给出了接近平方根尺度的符号和界，偏差尾概率的指数为三次。本文用导数秩研究保真度和广度，与估计三均匀超图态的稳定子} R\'enyi {\cn 熵}\cite{KT}{\cn 有所区别。这里没有得到固定单比特魔态张量幂的近似稳定子秩尖锐界。}
+\section*{{\cn 形式化证明索引}}
+{\cn 以下声明均在} \texttt{QuantumPhase3.Cubic} {\cn 命名空间中。两条主声明分别使用全部系数和仅含互异三元组的模型，均在同一事件内涵盖所有偶数份数。按秩分组及不限制秩的物理投影最大值还用到了} \texttt{Common.EigenCode} {\cn 中的} \texttt{joint\_projection\_unique} {\cn 与} \texttt{joint\_projector\_iff}{\cn 。指数} $3/2$ {\cn 和} $2/3$ {\cn 中的除法均为实数除法。}
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+{\cn 数学内容} & {\cn Lean 声明}\\
+\midrule
+{\cn 物理投影与唯一性} & \texttt{joint\_score}, \texttt{physical\_max}, \texttt{physical\_unique}\\
+{\cn 按秩分类（BBC）} & \texttt{physical\_rank\_max}, \texttt{rankFid\_zero}, \texttt{alignment\_iff}\\
+{\cn 系数模型} & \texttt{full\_bits}, \texttt{triple\_bits}, \texttt{ccz\_circuit}\\
+{\cn 二次符号} & \texttt{delta\_synthesis}, \texttt{mixed\_factorization}\\
+{\cn 矩展开与行估计} & \texttt{moment\_expansion}, \texttt{diff\_rank\_le}, \texttt{candidate\_card\_le}\\
+{\cn 前缀与计数} & \texttt{vanish\_exact}, \texttt{draft\_exponent}, \texttt{moment\_bound}\\
+{\cn 最优阶与尾界} & \texttt{sharp\_error}, \texttt{cubic\_tail}, \texttt{homogeneous\_fixed}\\
+{\cn 仿射支撑与射线} & \texttt{stabilizer\_chart}, \texttt{uniform\_restriction}, \texttt{ray\_count}\\
+{\cn 二次差分} & \texttt{walsh\_rank}, \texttt{fixed\_radical}, \texttt{rank\_failure}\\
+{\cn 联合事件与倍率} & \texttt{main\_full}, \texttt{main\_homogeneous}, \texttt{fidelity\_ratio}\\
+{\cn 广度与相对熵} & \texttt{magic\_cost}, \texttt{magic\_bits\_eq}\\
+{\cn 单份与固定态极限} & \texttt{single\_cost}, \texttt{regularization}\\
+{\cn 有限规模命题} & \texttt{count\_4096}, \texttt{finite\_certificate}, \texttt{finite\_exists}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{thebibliography}{9}
+\bibitem{BBC} S. Bravyi, D. Browne, P. Calpin, E. Campbell, D. Gosset and M. Howard.
+\href{https://arxiv.org/abs/1808.00128v2}{Simulation of quantum circuits by low-rank stabilizer decompositions}.
+Quantum \textbf{3}, 181 (2019).
+\bibitem{Heim} A. Heimendahl, F. Montealegre-Mora, F. Vallentin and D. Gross.
+\href{https://arxiv.org/abs/2007.04363v3}{Stabilizer extent is not multiplicative}.
+\bibitem{BHL} I. Ben-Eliezer, R. Hod and S. Lovett.
+\href{https://eccc.weizmann.ac.il/report/2008/080/}{Random low degree polynomials are hard to approximate}.
+ECCC TR08-080, revision 1.
+\bibitem{NH} S. Nezami and J. Haah.
+\href{https://arxiv.org/abs/2107.09684}{Classification of small triorthogonal codes}.
+\bibitem{KT} D. Kagamihara and S. Tsuchiya.
+\href{https://arxiv.org/abs/2602.23687v2}{Stabilizer R\'enyi entropy of 3-uniform hypergraph states}.
+\end{thebibliography}
+\end{document}

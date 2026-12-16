@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{123C53}
+\definecolor{sea}{HTML}{006B62}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\hypersetup{pdftitle={Stabilizer fidelity is not multiplicative on Clifford magic states}}
+\setlength{\parindent}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Random cubic phases and stabilizer fidelity}
+\fancyhead[R]{\small\color{ink}17 December 2026\quad /\quad Preprint}
+\fancyfoot[C]{\small\thepage}
+\hypersetup{pdfauthor={Dongjun Fang},pdftitle={Stabilizer fidelity is not multiplicative on Clifford magic states},pdfsubject={Preprint in quantum information}}
+\begin{document}
+
+
+\noindent{\color{ink}\LARGE\bfseries Stabilizer fidelity is not multiplicative\\[2pt]on Clifford magic states\par}
+\smallskip
+\noindent{\color{ink}\large\bfseries Dongjun Fang}\quad{\small Beijing Institute of Technology, Beijing, China}\par
+\noindent{\small\sffamily\href{https://orcid.org/0009-0009-1430-4201}{ORCID 0009-0009-1430-4201}}\par
+\noindent{\footnotesize\itshape OpenAI Codex assisted with research, proofs, Lean formalization and writing.}\par\vspace{-4pt}
+
+\begin{abstract}
+We answer the multiplicativity and alignment questions of Bravyi, Browne, Calpin, Campbell, Gosset and Howard for Clifford magic states in the negative. With high probability a single draw of a binary cubic phase state $x$ on $n$ qubits satisfies $F(x)=2^{-n+O(n^{2/3})}$ and $F(x^{\otimes 2j})=2^{-nj}$ simultaneously for all integers $j\ge1$. On that event the full code uniquely maximizes the one-copy normalized code mass. For a random Boolean polynomial of degree at most three in $k$ variables, we bound each positive even absolute gap moment by $2^{kt/2+O(t^{3/2})}$, where $t$ is the moment order. The error has optimal order uniformly in $k$. A separate finite estimate proves existence already at 768 qubits.
+\end{abstract}
+
+\section{Two questions about Clifford magic states}
+
+For a unit vector $x$ on $n$ qubits, let
+\[
+ F(x)=\max_{s\ {\rm stabilizer}}|\langle s|x\rangle|^2,\qquad
+ M(x)=\max_{\Pi\ {\rm stabilizer\ code}}
+              \frac{\|\Pi x\|^2}{\sqrt{\operatorname{rank}\Pi}}.
+\]
+Here $s$ ranges over unit stabilizer vectors and $\Pi$ over orthogonal projectors onto nonzero simultaneous eigenspaces of commuting Paulis. The same eigenspace is obtained after dividing each check by its prescribed eigenvalue. These normalized checks are Hermitian Paulis fixing the code pointwise. Their group contains no nontrivial scalar, since it fixes a nonzero vector. The map to binary labels is therefore injective. The group average is self-adjoint, fixes the common fixed space, and takes every vector into it. Conversely every such signed-group average projects onto a stabilizer code. Repeated checks may be discarded since the Pauli group is finite and a compatible eigenvalue is unique.
+
+For $0\le m\le n$, let $F_m$ be the same maximum as $M$ restricted to rank $2^m$. In the notation of \cite[Definition~9]{BBC}, $F=F_0$, $M=\max_m F_m$, and alignment means $F_m\le F_0$ for every $m$, equivalently $M=F$. The whole space gives $F_n=2^{-n/2}$. As in \cite[Definition~5]{BBC}, a Clifford magic state is $V\ket{+}^{\otimes n}$ for a diagonal unitary $V$ with $VX_iV^\dagger$ Clifford at each site.
+
+Bravyi et al.~\cite[Sections~5.3 and 6.3]{BBC} ask whether stabilizer fidelity is multiplicative on this class and whether every member is aligned. Examples for unrestricted states, including their Haar argument, leave this restriction open.
+
+Choose a Boolean polynomial $P$ uniformly by independent fair coefficients of all square-free monomials of degree at most three. Put
+\[
+       x_P=2^{-n/2}\sum_{z\in\F^n}(-1)^{P(z)}|z\rangle .
+\]
+The state is real and normalized. Conjugating $X^u$ by the diagonal sign of $P$ gives $X^u$ times the sign of $P(u+z)+P(z)$. Differencing cancels the top term of each monomial, so the latter sign is a product of Z and CZ gates up to an overall phase. This makes $x_P$ Clifford magic.
+
+Deleting terms of degree below three applies a Clifford, preserving $F$ and permuting the codes of each rank. The same fidelity and code bounds therefore hold with the same probabilities in the homogeneous model, where each chosen triple contributes one CCZ.
+
+\begin{theorem}\label{main}
+For an absolute $C$ and all sufficiently large $n$, with probability $1-2^{-\Omega(n^2)}$,
+\begin{align}
+ 2^{-n}\le F(x_P)&<2^{-n+C n^{2/3}},\label{f}\\
+ M(x_P)&=2^{-n/2},\qquad
+ F(x_P^{\otimes 2j})=2^{-nj}\quad(j\ge1).\label{m}
+\end{align}
+On this event only the full code attains the one-copy maximum $M(x_P)$. For each fixed $0<\beta<1$ the probability of $F(x_P)\ge2^{-\beta n}$ is at most $2^{-\Omega_\beta(n^3)}$.
+\end{theorem}
+One explicit choice is $C=512$, $n\ge 2560^3$ and failure probability at most $2^{-n^2/256}$. This deliberately large cutoff concerns the asymptotic estimate only.
+Already $F(x_P)<2^{-n/2}$ suffices for both questions, since the real state has squared overlap $2^{-n}$ with the normalized Bell vector on two copies. On the same event Theorem~\ref{main} gives the exact two-copy fidelity, and hence
+\[
+ \frac{F(x_P^{\otimes 2})}{F(x_P)^2}>2^{\,n-1024n^{2/3}}.
+\]
+This exact value is a property of the successful draws. For example, the zero polynomial gives a stabilizer vector even after squaring. Section~\ref{finite} provides a separate finite bound.
+
+\section{A gap moment bound}
+
+All logarithms are to base two. For $k\ge0$ and a uniform degree-at-most-three Boolean polynomial $P$ on $\F^k$, allow fixed complex coefficients $|c_z|\le1$ and write $S=\sum_z c_z(-1)^{P(z)}$.
+\begin{theorem}\label{gap}
+For every positive even integer $t$,
+\[
+                \E|S|^t\le 2^{kt/2+O(t^{3/2})},
+\]
+where the error can be taken to be $101t^{3/2}$ independently of $k$ and the weights. For $c_z=1$ the uniform order of the error cannot be reduced to $o(t^{3/2})$.
+\end{theorem}
+
+\paragraph{Moment matrices.}
+Every prescribed pattern on $d$ coefficient positions has probability $2^{-d}$. The square-free representation is unique, since evaluation on the indicator of a set recovers its coefficient after subtracting those of its proper subsets.
+
+Expand $S^{t/2}\bar S^{t/2}$. An ordered tuple $(z_1,\ldots,z_t)$ has coefficient
+$\prod_{i\le t/2}c_{z_i}\prod_{i>t/2}\overline{c_{z_i}}$, of modulus at most one.
+Averaging over each fair bit gives zero unless the corresponding monomial has even sum on the tuple. When all such sums are even, the averaged sign is one. Write the points as columns of a binary $k\times t$ matrix. Its rows obey
+\begin{equation}\label{tri}
+   \sum_{i=1}^t u_i v_i w_i=0
+            \qquad\text{for all rows }u,v,w,\text{ with repetitions allowed}.
+\end{equation}
+The repeated arguments impose the conditions in degrees one and two. The constant condition holds since $t$ is even. By trilinearity the row space is triorthogonal and in particular self-orthogonal. Write $N(k,t)$ for the number of such matrices, including matrices with repeated columns and dependent rows. For unit weights $c_z=1$ the moment equals $N(k,t)$.
+
+\newpage\paragraph{The two estimates for a new row.}
+For a prefix of rows with row space $U$ on $m$ positions, write $U^{(2)}$ for the span of all coordinatewise products of two vectors of $U$, of dimension $a$. Suppose the values in \eqref{tri} on these positions have been prescribed for each triple of row indices. This allows a fixed contribution from positions already removed. For the next row $y$, its inner products with $U^{(2)}$ are prescribed, so there are at most $2^{m-a}$ choices. Indeed, if $z$ is any solution to these linear equations, their solution set is $z+(U^{(2)})^\perp$. Inconsistent data yield no candidates.
+
+Here is a complementary bound. Fix $a$ information positions for $U^{(2)}$, so restriction to them is injective. Suppose two possible next rows $y,y'$ coincide there and each increases the dimension of the square space by at most $j$. If $D$ is their difference support, then
+\begin{equation}\label{diff}
+                    \operatorname{rank}(U|_D)\le 2j .
+\end{equation}
+Choose the information positions by taking pivot columns of a generator matrix of $U^{(2)}$. Write $Q=U^{(2)}$ and $A,B$ for the square spaces after adjoining $y,y'$ separately. Then $Q\subseteq A\cap B$ and
+\[
+ \dim(A+B)\le (a+j)+(a+j)-a=a+2j .
+\]
+The space $W=(y+y')U$ has the same dimension as $U|_D$. Every vector of $W$ vanishes on the information positions, hence $W\cap Q=0$. Since $Q+W\subseteq A+B$, the image of $W$ modulo $Q$ has dimension at most $2j$. This proves \eqref{diff} even when $j=0$. No common continuation of the two rows is required.
+
+\section{Counting without a logarithmic loss}
+
+We prove Theorem~\ref{gap}. An invertible row transformation preserves the row space and hence permutes the matrices in \eqref{tri}. For any fixed nonzero column vector in $\F^k$ the transformed vector is uniform on nonzero vectors. Its first $d\le k$ positions vanish with probability
+$(2^{k-d}-1)/(2^k-1)\le 2^{-d}$.
+
+For $k>t$ the column space has dimension $r\le t/2$ by self-orthogonality of the row space. If the first $t$ rows fail to span after transformation, some nonzero vector in the original column space maps to zero on those positions. A union bound gives failure probability at most $(2^r-1)2^{-t}<1/2$. Double counting the pairs of a matrix and a transformation shows that at least half the matrices are spanned by their first $t$ rows. Once these are known, each later row has at most $2^{t/2}$ choices. Consequently
+\[
+           N(k,t)\le2N(t,t)\,2^{(k-t)t/2}.
+\]
+Assume $k\le t$. Set $K=\lfloor\sqrt t/4\rfloor$ and $L=\lceil4K+4\log(t+1)+8\rceil$. In the cases $K=0$ or $k<\max(16K,L)$ the trivial bound $2^{kt}$ suffices for the order estimate in Theorem~\ref{gap}, including $k=0$. For the detailed budget below assume $K\ge1$ and $\max(16K,L)\le k\le t$.
+
+\paragraph{Removing dense column sets.}
+A nonempty group of $m$ columns is dense if it has rank $h\le4K$ and $m\ge4h$. Remove such groups until none remains, always using the same order on sets of positions. Zero columns are eligible. The decisions use only positions and ranks, hence are unchanged by invertible row operations. Each column can be marked by its removal step or by zero for retention. Each step's rank uses one further symbol, so at most $(t+1)^{2t}$ descriptions suffice.
+
+No column values have yet been conditioned on. Later, for any specified group, rank factorization bounds its values by $2^{h(k+m)}\le 2^{km/2}$ since $h\le k/4$ and $h\le m/4$. Equivalently, one may use the same bound with $h$ replaced throughout by $\min(4K,\lfloor m/4\rfloor)$ and omit the explicit rank field.
+
+\newpage\paragraph{A good prefix.}
+For every $0\le j\le K$ require that any independent $h=4j+1$ columns of the \emph{original} matrix have rank greater than $2j$ on the first $L$ rows. This includes all surviving groups of columns. Under a uniform invertible row transformation an ordered independent tuple is uniform on such tuples, by extending a basis.
+
+The fraction of ordered $h$-tuples in $\F^k$ that are independent is at least $1/4$. Indeed the first $h-1$ vectors are independent with probability at least $1-\sum_{i=0}^{h-2}2^{i-k}\ge1/2$, and the final vector avoids their span with probability at least $1/2$. In an unrestricted tuple the leading $L\times h$ array is uniform. At most $2^{2j(L+h)}$ such arrays have rank at most $2j$, by rank factorization. Conditioning on independence costs at most a factor four. Thus the failure probability is bounded by
+\[
+      \sum_{j=0}^K 4 t^{4j+1} 2^{2j(4j+1)-L(2j+1)}
+                 \le\sum_{j=0}^K 2^{2-8(2j+1)}<1/2 .
+\]
+By double counting, at least half of the admissible matrices satisfy all these conditions. Only now do we fix the removed column values. On the $m_0$ remaining positions the triples have prescribed sums, equal to the contributions from the removed positions over $\F$. In particular they need not vanish.
+
+\paragraph{Growing the square space.}
+Spend $Lm_0$ bits on the first $L$ rows of the residual array. For each later row record the increase $j$ in its square dimension. These increases sum to at most $m_0$. Even recording a nonnegative increment on every row costs at most $\binom{m_0+k}k\le(k+1)^t$ choices. Indeed, if $a_i$ is the dimension after $i$ rows, the $k$ integers $i+a_i$ for $1\le i\le k$ are strictly increasing in $\{1,\ldots,m_0+k\}$. Compare each row with a baseline of $m_0/2$ bits.
+
+When $j\le K$, fix the entries on the information positions and one possible completion's next row $y'$. Any other candidate $y$ in a good completion satisfies \eqref{diff}. Therefore $D$ has final column rank at most $4j$ in that completion, since otherwise $4j+1$ independent columns contradict the good prefix. The remaining matrix has no dense column set of such rank, so $|D|\le16j$, including $D=\varnothing$ for $j=0$. This gives at most
+\[
+   \min\{2^{m_0-a},\,2^a(t+1)^{16j}\}
+       \le 2^{m_0/2+8j\log(t+1)}
+\]
+choices. To encode the difference set, list its positions in order and pad with an unused symbol. The two candidates may occur in different good completions. The bound holds in each nonempty information bucket, taking the reference inside that bucket. Multiplication of row bounds is justified by counting successive projections of the family of actual completions. The total excess on low increments is at most $8t\log(t+1)$.
+
+When $j>K$, use $2^{m_0-a}$. Before the $i$th such row one has $a\ge(i-1)(K+1)$. The excess costs sum to at most
+\[
+   \sum_{i\ge0}\big(t/2-i(K+1)\big)_+
+                      \le \frac{t^2}{8(K+1)}+\frac t2 .
+\]
+For the last inequality let $r_i=(t/2-i(K+1))_+$. Then $2(K+1)r_{i+1}\le r_i^2-r_{i+1}^2$. Sum this inequality and include $r_0$. Thus in the regime $K\ge1$, $\max(16K,L)\le k\le t$, the combined budget is
+\[
+ \log N(k,t)\le kt/2+Lt/2+\frac{t^2}{8(K+1)}+\frac t2
+                 +10t\log(t+1)+t\log(k+1)+1.
+\]
+\newpage\paragraph{Explicit constant and sharpness.}
+For a separate proof with an explicit absolute constant, reset the parameters to $K=\lfloor\sqrt t\rfloor$, $w=2(K+1)$ and $L=4K+4w+8$. Then $t+1\le 2^w$, $w\le 4K$ and $L\le28K$. Use the trivial count when $k<\max(16K,L)$. For $\max(16K,L)\le k\le t$ the preceding prefix argument still holds. To see a bound using only integers, take a baseline of $\lceil m_0/2\rceil$ and let $D=\lfloor m_0/2\rfloor$. The low-increment charge can be truncated at $D$ using
+\[
+ \min\{(D-a)_+,8wj\}\le8w\big[(D-a)_+-(D-a-j)_+\big].
+\]
+The high-increment charge, including the initial prefix, is at most $(L+K+1)t$, since $(K+1)^2>t$. The group sizes and positions cost at most $w+2wt$ bits, including one terminal size field. The increment record costs at most $t+k$ bits. Including the averaging factor and allowing $k$ bits for roundings, the excess over $\lfloor kt/2\rfloor$ is at most
+\[
+ 1+w+2wt+k+8w\lfloor t/2\rfloor+(L+K+1)t+t+k\le100Kt .
+\]
+The trivial cases obey this bound too. The earlier reduction for $k>t$ increases the constant to at most $101$.
+
+For sharpness take $k=\lfloor\sqrt t\rfloor$ and unit weights. The zero polynomial alone contributes $2^{kt-H_k}$, where $6H_k=6\sum_{i=0}^3\binom ki=k^3+5k+6$. Writing $s=\sqrt t$ gives
+\[
+ 0\le \frac{t^{3/2}}3-\left(\frac{kt}2-H_k\right)
+ =\frac{(s-k)^2(2s+k)+5k+6}{6}\le 2s+1 .
+\]
+This proves the uniform order claim. \hfill$\square$
+
+\section{Fidelity, compression and tensor powers}
+
+\paragraph{From gaps to fidelity.}
+Let $u\ge1024$ and $r=\lfloor u/512\rfloor$. Take $t=2r^2$. We have $r\ge u/1024$ and $101\sqrt t\le u/2$. By Markov's inequality, uniformly in $k$,
+\begin{equation}\label{tail}
+ \Pr\big[|S|\ge2^{k/2+u}\big]\le 2^{101t^{3/2}-ut}
+ \le2^{-u^3/1048576}.
+\end{equation}
+
+A normalized stabilizer vector $s$ has a rank-one projector equal to the average over its signed Pauli checks. Fix $b$ with $s_b\ne0$. The projector entry $s_a\overline{s_b}$ can be nonzero only when $a-b$ is in the space of translations of the checks. Conversely each such check sends one occupied coordinate to another of equal modulus. Hence the support is exactly $b+T$ for that translation space $T$, and $|s_a|=2^{-k/2}$ there for $k=\dim T$.
+
+Write the plane as $A(z)=b+Lz$ for an injective linear $L$. The pullback of Boolean polynomials preserves the degree bound, since products reduce by $z_i^2=z_i$. The pullback map on coefficient spaces is linear and surjective, by extending via an affine left inverse of $A$. All fibres are equipotent. With $c_z=2^{k/2}\overline{s_{A(z)}}$, the squared overlap is therefore $2^{-n-k}|S|^2$ under the uniform model.
+
+\paragraph{The number of rays.}
+The number of distinct stabilizer rays is
+\[
+2^n\prod_{j=1}^n(2^j+1)<2^{n(n+3)/2+2}.
+\]
+Each Lagrangian in the binary Pauli label space has $2^n$ compatible signings. Indeed the ratio of two signings is a character, and a signing exists by simultaneous diagonalization. Distinct signed maximal check groups have distinct projectors by Pauli orthogonality.
+
+After $i$ independent isotropic vectors have been chosen, the next lies in their common orthogonal complement but outside their span. This gives $2^{2n-i}-2^i$ choices. Dividing the product by the number $\prod_{i<n}(2^n-2^i)$ of ordered bases of each Lagrangian gives the stated formula. By induction $\prod_{j=1}^n(1+2^{-j})\le3(1-2^{-n})$ for $n\ge1$, which suffices for the inequality.
+
+For $n\ge8$ take $u=256n^{2/3}$. The union bound using \eqref{tail} gives failure at most $2^{-n^2}$ for the strict upper bound in \eqref{f}. The computational basis gives the lower bound. For fixed $0<\beta<1$, taking $u=(1-\beta)n/2$ gives the stated cubic tail since the logarithm of the ray count grows only quadratically.
+
+\paragraph{All proper code projectors.}
+On the above event every code with $a\ge1$ independent checks will have mass strictly below $2^{-a/2}$ once a second bad event is excluded. For $n\ge2560^3$ the upper bound on $F$ gives $F<2^{-4n/5}$. If $a\ge n/2$, sum the squared overlaps in a stabilizer basis of the code to get
+\[
+           \|\Pi x_P\|^2\le 2^{n-a}F(x_P)<2^{n/5-a}<2^{-a/2}.
+\]
+For fewer checks consider the Pauli with translation $v$ and frequency $z$. The absolute expectation at $x_P$ is
+\[
+ 2^{-n}\left|\sum_y(-1)^{Q_v(y)+z\cdot y}\right|,
+ \qquad Q_v(y)=P(v+y)+P(y).
+\]
+It vanishes for $v=0$ and $z\ne0$. For $v\ne0$, write
+$B_v(x,y)=Q_v(x+y)+Q_v(x)+Q_v(y)+Q_v(0)$.
+This alternating form is bilinear because the differences of $Q_v$ are affine. In the squared sum, group pairs by their difference $x$. Summation over $y$ then vanishes unless $B_v(x,\cdot)=0$, in which case its magnitude is at most $2^n$. With $r_v=\operatorname{rank}B_v$, there are $2^{n-r_v}$ possible contributing differences. This bounds the normalized magnitude by $2^{-r_v/2}$ simultaneously for every $z$.
+
+For fixed $v\ne0$ use invertible coordinates sending the first standard vector to $v$. We have $Q_v(y+v)=Q_v(y)$, hence $B_v$ descends to the quotient of dimension $m=n-1$. Its radical before quotienting has one more dimension than the quotient radical. The diagonal is zero. The strictly upper-triangular entries are independent uniform bits. Each has a cubic witness, the monomial on the first coordinate and the corresponding pair of other coordinates. That monomial changes precisely this entry and its symmetric counterpart.
+
+For any fixed $h$-space to lie in the quotient radical, send a basis of it to the first $h$ positions. Exactly $h(m-h)+\binom h2=\binom m2-\binom{m-h}2$ independent bits must vanish. There are at most $4\cdot 2^{h(m-h)}$ such subspaces by counting ordered bases as in Section~3. Thus the probability that some nonzero translation has quotient radical dimension at least $h$ is at most
+\begin{equation}\label{rad}
+                         4\cdot 2^{n-\binom h2}.
+\end{equation}
+Take $h=\lfloor n/4\rfloor$. For $n\ge256$ the bound in \eqref{rad} is at most $2^{-n^2/128}$. On its complement every Pauli with nonzero binary label $(v,z)$ has expectation of magnitude at most $s=2^{-(n-h)/2}$. This excludes all scalar phases of the identity. Whenever $a\ge1$ and $a+2\le n-h$, put $b=2^{-a/2}$. Then $s\le b/2$ and $(1+b)s<b$. The signed check average bounds the mass by $b^2+(1-b^2)s<b$. In particular this applies to $1\le a<n/2$ in the stated regime. The combined failure probability is at most $2^{-n^2/256}$. The rank-$2^{n-a}$ normalization of the score now gives strict inequality for every proper code, whereas the whole space gives $2^{-n/2}$.
+
+\newpage\paragraph{Why the even powers are exact.}
+We prove $M(x\otimes y)=M(x)M(y)$. Work first with unsigned binary labels. A code gives an isotropic subspace of the direct sum of the two local symplectic spaces. The checks supported entirely on one side form an isotropic space there. Extend their basis to a symplectic basis and apply a local Clifford taking these checks to single-site Z labels. Do this on both sides, freezing $f$ and $g$ qubits, respectively. The remaining generators commute with these Z labels and hence have no X components there. Adding local generators clears their remaining Z components on the frozen positions.
+
+In the residual space each projection to one side is injective, since a vector in its kernel would be a further local check. Thus the two images are matched by a linear bijection. The matching preserves their restricted symplectic forms because the sum of the two pairings vanishes in characteristic two. Choose a symplectic basis of a nondegenerate complement to the radical on one side, followed by a basis of the radical, and transport this list to the other side. Extend both lists to ambient symplectic bases. Local Clifford changes then turn each of the $t$ symplectic pairs into an XX and a ZZ check on the same pair of qubits, fixing a Bell state. Each of the $h$ radical vectors gives a shared ZZ check on a fresh pair. The remaining $l,r$ qubits are free.
+
+To correct signs, take the ratio of the actual and desired signings. This character on the check space extends to a linear functional on all labels. Nondegeneracy of the ambient symplectic pairing represents the functional by a Pauli label, whose two local parts implement the sign correction. The total number of independent checks is $f+g+h+2t$. There are $h$ free shared bits and $l+r$ other logical bits, so the code rank is $2^{l+r+h}$. Empty blocks are allowed. Explicitly, the transformed code has an orthonormal basis
+\[
+ 2^{-t/2}\sum_{z\in\F^t}
+    \ket{0^f,i,z,u}\otimes\ket{0^g,i,z,v},
+ \qquad (i,u,v)\in\F^h\times\F^l\times\F^r .
+\]
+Every displayed vector is fixed by the normalized checks. The vectors have disjoint supports for different $(i,u,v)$, and their number equals the rank.
+
+At a fixed shared index $i$, let $p_i,q_i$ be the local squared norms after imposing the frozen and shared values and before Bell projection. Arrange the remaining amplitudes on each side as matrices $A_i,B_i$ with the $2^t$ Bell indices as columns. The contribution is $2^{-t}\|A_iB_i^{\mathsf T}\|_{\mathrm{HS}}^2\le 2^{-t}p_iq_i$ by entrywise Cauchy--Schwarz. Free the shared index on the first side and maximize on the second. The local codes then have ranks $2^{l+h+t}$ and $2^{r+t}$, respectively. Hence
+\[
+ 2^{-t}\sum_i p_i q_i
+  \le 2^{-t} 2^{(l+h+t)/2} M(x)\,2^{(r+t)/2}M(y).
+\]
+Divide by $2^{(l+r+h)/2}$ to get the upper bound. Tensoring maximizing codes gives the reverse inequality. This pure-state argument uses the code geometry of \cite[Section~6]{BBC}. The accompanying library gives the signed normal form in \texttt{Common.Transport} (\texttt{Code.signed\_normal}), the isometric encoding in \texttt{Common.Encoding} (\texttt{Code.bipartite}), and the local projections in \texttt{Common.Vertical} (\texttt{whole\_code}, \texttt{sector\_code}). The pure-projector specialization is \texttt{codeM\_pure\_tensor} in \texttt{Common.Multiplicative}.
+
+For any real unit vector $z$ on $d$ qubits the normalized Bell overlap with $z^{\otimes2}$ is $2^{-d/2}\sum_a z_a^2=2^{-d/2}$. Apply this to $z=x_P^{\otimes j}$ and use $F\le M$ and the product bound to get \eqref{m}. This is a deterministic argument for each sample in the success event. It needs no union bound over $j$. For $n>0$ on the success event the two-copy Bell code and the whole two-copy space both attain the optimum. Uniqueness in Theorem~\ref{main} concerns one copy only. \hfill$\square$
+
+\newpage\section{Regularization}
+Define the stabilizer extent $\xi(x)$ as the infimum of the squared coefficient one-norm over finite stabilizer expansions. The following argument proves attainment for the class considered here. For a Clifford magic state, $\xi(x)=1/F(x)$ by \cite[Proposition~2]{BBC}. We give the argument together with the relative-entropy calculation. Let $x=V\ket{+}^{\otimes n}$ and $U_a=VX^aV^\dagger$. Products of the generating shifts are Clifford and every $U_a$ fixes $x$. Since the sum of the $X^a$ is the all-ones matrix,
+\[
+  2^{-n}\sum_a U_a=\ket{x}\bra{x}.
+\]
+Choose a nearest stabilizer vector $s$. The overlap is nonzero by the computational basis bound. Averaging $U_a s$ and dividing by $\langle x|s\rangle$ gives a stabilizer expansion of coefficient one-norm $F(x)^{-1/2}$. The reverse inequality follows by pairing any expansion with $x$ and using the triangle inequality.
+
+Let $D_{\rm mag}$ be the minimum quantum relative entropy, in bits, from $\ket{x}\bra{x}$ to a convex mixture of rank-one stabilizer projectors. Averaging $U_a\ket{s}\bra{s}U_a^\dagger$ gives a free mixture with eigenvector $x$ and eigenvalue $F(x)$. For any free mixture $\sigma$ supporting $x$, Jensen's inequality gives
+$-\langle x|\log \sigma|x\rangle\ge-\log\langle x|\sigma|x\rangle\ge-\log F(x)$.
+If the support condition fails, the relative entropy is infinite. The displayed eigenvector proves attainment at $-\log F(x)$.
+
+Tensor powers remain Clifford magic states. For every $x=x_P$ in the event of Theorem~\ref{main}, for all $j\ge1$,
+\[
+ -\log F(x^{\otimes 2j})=\log\xi(x^{\otimes 2j})
+                = D_{\rm mag}(x^{\otimes 2j})=jn.
+\]
+For this fixed sample the sequence $D_{\rm mag}(x^{\otimes k})$ is subadditive and nonnegative, so the per-copy limit exists. The even subsequence fixes it at $n/2$ bits. The equalities just proved give the same limit for the other two costs. All three one-copy costs lie in $(n-512n^{2/3},n]$. In particular $F(x^{\otimes2})>F(x)^2$ and $\xi(x^{\otimes2})<\xi(x)^2$ for the very same $x$. The regularized relative entropy of $x^{\otimes2}$ is twice that of $x$.
+
+\section{A finite certificate at 768 qubits}\label{finite}
+
+\begin{prop}
+Choose the coefficients of all distinct triples of 768 variables independently and uniformly. With probability greater than $1-2^{-357}$, the corresponding homogeneous cubic phase state $x$ satisfies
+\[
+            F(x)<2^{-416},\quad M(x)=2^{-384},\quad
+            F(x^{\otimes2})=2^{-768}>2^{64}F(x)^2 .
+\]
+\end{prop}
+
+\begin{proof}
+We give the arithmetic separately so that this example does not require extracting constants from the asymptotic proof. Use $t=4096$ and $0\le k\le768$. Count the original $k\times t$ matrices without removing any columns. For $0\le j\le14$ take the following lengths $L_j$ in order.
+\[
+       18,\ 39,\ 59,\ 77,\ 95,\ 112,\ 129,\ 145,\ 161,\ 177,\
+       192,\ 207,\ 222,\ 236,\ 251 .
+\]
+Whenever $L_j\le k$, require that every binary sum of at most $2j+1$ columns that is nonzero remain nonzero on the first $L_j$ rows. Under a uniform invertible row transformation a given nonzero sum vanishes there with probability at most $2^{-L_j}$. Since
+\[
+             32\sum_{h=1}^{2j+1}\binom{4096}h\le 2^{L_j}
+\]
+for all fifteen indices, the fraction failing any requirement is at most $15/32$. Double counting therefore gives strictly more than half good matrices. Repeated columns are still allowed.
+
+\newpage
+Before row $i+1$ set $b_i=\#\{j:L_j\le i\}$. A step of increment $j$ is inexpensive if $j<b_i$, so that $L_j\le i$. Let $U$ be the current prefix space. On every set $K$ of at most $2j+1$ columns, a candidate $y$ in any good completion satisfies $y|_K\in U|_K$. Indeed every binary linear relation on those prefix columns is protected. Orthogonality to all such relations gives the assertion by double orthogonal complementation.
+
+Fix an information readout and one reference candidate $w$ from the same nonempty bucket. For another candidate $y$, write $D$ for its difference support with $w$. Choose information coordinates $J\subseteq D$ of $U|_D$, so $|J|\le 2j$ by \eqref{diff}. Equivalently these are indices of a basis of the prefix columns on $D$. We claim $J$ determines $y$. If $z$ uses the same $J$ for its own difference set $D'$, then $y=z$ on $J$, since both differ there from $w$. For $a\in D$ take $K=J\cup\{a\}$. On $K$ the difference $y+z$ agrees with a member of $U$ vanishing on $J$, and therefore vanishes at $a$. Reversing the roles covers $D'$. Off both difference sets the rows equal $w$. This proves uniqueness even for empty $J$ and for different completions.
+
+The number of choices is at most $\min(2^{t-a},2^a(t+1)^{2j})$. With $d=(2048-a)_+$ the excess above the baseline of 2048 bits is bounded by
+\[
+ \min(d,13j)\le 13\big[d-(d-j)_+\big],
+\]
+because $4097\le 2^{13}$. The truncated increments telescope to at most 2048 even if just the inexpensive steps are counted. Their total excess is at most $26624$ bits.
+
+For the other steps, the $i+1$st such step in their own order starts after a square-dimension increase of at least $\sum_{l<i} b_l$, because $b_l$ is nondecreasing. Hence their extra cost is at most
+\[
+                 \sum_{i=0}^{767}\left(2048-\sum_{l<i} b_l\right)_+
+                  =392382.
+\]
+For a short check, $A(i)=\sum_{l<i}b_l=\sum_j(i-L_j)_+$ has $A(277)=2035$, $A(278)=2050$. The sum above is $278\cdot2048-\sum_j\binom{278-L_j}{2}$.
+The sequence of increases has at most $\binom{t+k}k\le2^{4864}$ choices. Including the prefix factor, the excess above $2048k$ is at most $1+26624+392382+4864=423871$ bits. On a $k$-dimensional affine support the failure threshold for the gap is $2^{k/2+176}$. Thus Markov's inequality gives $2^{-297025}$ per ray. The ray bound has exponent $296066$, so the failure probability for the strict inequality $F(x)<2^{-416}$ is at most
+\[
+               2^{423871+296066-(768-416)2048}=2^{-959}.
+\]
+For $704\le a\le768$ independent checks,
+\[
+  \|\Pi x\|^2\le2^{768-a}F(x)<2^{352-a}\le2^{-a/2}.
+\]
+The last inequality is equality at $a=704$. Strictness comes from the fidelity bound. For $1\le a<704$ use $h=48$ in \eqref{rad}. The exceptional probability is at most $2^{-358}$, and the remaining samples have $r_v\ge720$ for every $v\ne0$. Since $a+2\le720$ for $1\le a<704$, the small-check estimate applies. The sum of the two failure bounds is strictly below $2^{-357}$, without an independence assumption. Pass to the homogeneous model by Clifford invariance and apply the Bell argument. Finally $2^{64}F(x)^2<2^{64-832}=2^{-768}$.
+\end{proof}
+
+\paragraph{Reproducibility.}
+The script \texttt{finite.py} checks the integer arithmetic. The construction gives a distribution and a strict failure bound, without identifying a particular successful polynomial. The finite proof uses the original matrix length and none of the large-$n$ constants.
+
+\newpage\section{Relation to earlier work}
+The large-dimensional Haar argument and the conjugate-pair mechanism in \cite{BBC} are prior inputs to the question studied here. Nonmultiplicativity of extent for general states was established by Heimendahl et al.~\cite{Heim}. In the homogeneous cubic model, commuting CCZ gates alone prepare the states from plus states. Terms of degree at most two contribute a diagonal Clifford built from Z and CZ gates up to global phase.
+
+The standard expansion of polynomial bias moments as counts of vanishing low-degree evaluations is related to Reed--Muller weight estimates, including the exponential bias estimates of Ben-Eliezer, Hod and Lovett~\cite{BHL}. See also the relation between triorthogonal spaces and binary codes in \cite{NH}. The two row bounds in \eqref{diff} and the surrounding argument yield the near-square-root gap scale with a cubic deviation exponent. Our use of derivative ranks is distinct from estimating a stabilizer R\'enyi entropy, a related problem for three-uniform hypergraph states~\cite{KT}. The present argument concerns fidelity and extent. It gives no sharp approximate stabilizer rank bound for powers of a fixed one-qubit magic state.
+\section*{Formal proof index}
+The following names are in \texttt{QuantumPhase3.Cubic}. The two main declarations put all copy counts inside one event. The first uses all coefficients and the second uses only distinct triples. The rank-grouped and unrestricted physical maxima use \texttt{Common.EigenCode} (\texttt{joint\_projection\_unique}, \texttt{joint\_projector\_iff}). Exponents $3/2$ and $2/3$ denote real division throughout.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declarations\\
+\midrule
+Physical score and uniqueness & \texttt{joint\_score}, \texttt{physical\_max}, \texttt{physical\_unique}\\
+BBC rank classes & \texttt{physical\_rank\_max}, \texttt{rankFid\_zero}, \texttt{alignment\_iff}\\
+Coefficient model & \texttt{full\_bits}, \texttt{triple\_bits}, \texttt{ccz\_circuit}\\
+Quadratic signs & \texttt{delta\_synthesis}, \texttt{mixed\_factorization}\\
+Moment expansion and row bounds & \texttt{moment\_expansion}, \texttt{diff\_rank\_le}, \texttt{candidate\_card\_le}\\
+Prefix and counting & \texttt{vanish\_exact}, \texttt{draft\_exponent}, \texttt{moment\_bound}\\
+Sharpness and tails & \texttt{sharp\_error}, \texttt{cubic\_tail}, \texttt{homogeneous\_fixed}\\
+Affine supports and rays & \texttt{stabilizer\_chart}, \texttt{uniform\_restriction}, \texttt{ray\_count}\\
+Quadratic derivatives & \texttt{walsh\_rank}, \texttt{fixed\_radical}, \texttt{rank\_failure}\\
+Joint event and ratio & \texttt{main\_full}, \texttt{main\_homogeneous}, \texttt{fidelity\_ratio}\\
+Extent and relative entropy & \texttt{magic\_cost}, \texttt{magic\_bits\_eq}\\
+One copy and fixed-state limits & \texttt{single\_cost}, \texttt{regularization}\\
+Finite proposition & \texttt{count\_4096}, \texttt{finite\_certificate}, \texttt{finite\_exists}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{thebibliography}{9}
+\bibitem{BBC} S. Bravyi, D. Browne, P. Calpin, E. Campbell, D. Gosset and M. Howard.
+\href{https://arxiv.org/abs/1808.00128v2}{Simulation of quantum circuits by low-rank stabilizer decompositions}.
+Quantum \textbf{3}, 181 (2019).
+\bibitem{Heim} A. Heimendahl, F. Montealegre-Mora, F. Vallentin and D. Gross.
+\href{https://arxiv.org/abs/2007.04363v3}{Stabilizer extent is not multiplicative}.
+\bibitem{BHL} I. Ben-Eliezer, R. Hod and S. Lovett.
+\href{https://eccc.weizmann.ac.il/report/2008/080/}{Random low degree polynomials are hard to approximate}.
+ECCC TR08-080, revision 1.
+\bibitem{NH} S. Nezami and J. Haah.
+\href{https://arxiv.org/abs/2107.09684}{Classification of small triorthogonal codes}.
+\bibitem{KT} D. Kagamihara and S. Tsuchiya.
+\href{https://arxiv.org/abs/2602.23687v2}{Stabilizer R\'enyi entropy of 3-uniform hypergraph states}.
+\end{thebibliography}
+\end{document}

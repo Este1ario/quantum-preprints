@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cn{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\emergencystretch=2em
+\linespread{1.18}
+\renewcommand{\abstractname}{\cn 摘要}
+\AtBeginDocument{\renewcommand{\proofname}{\cn 证明}}
+\renewcommand{\refname}{\cn 参考文献}
+
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,xcolor,fancyhdr,hyperref}
+\theoremstyle{definition}
+\definecolor{ink}{HTML}{123C53}
+\definecolor{sea}{HTML}{006B62}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}\pdfstringdefDisableCommands{\def\cn{}}
+\newtheorem{thm}{\cn 定理}
+\newtheorem{lem}[thm]{\cn 引理}
+\newtheorem{cor}[thm]{\cn 推论}
+\newcommand{\Cl}{\mathrm{Cliff}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{id}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\hypersetup{pdfauthor={Dongjun Fang},pdftitle={纯单比特魔态渐近可逆转换的刚性},pdfsubject={中文译稿}}
+\setlength{\parindent}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\cn 纯单比特魔态的渐近转换}
+\fancyhead[R]{\small\color{ink}\cn 2026 年 12 月 17 日\quad / \quad 中文译稿}
+\fancyfoot[C]{\small\thepage}
+\begin{document}
+\noindent{\color{ink}\LARGE\bfseries {\cn 纯单比特魔态渐近可逆转换的刚性}\par}
+\noindent{\color{sea}\normalsize Rigidity of asymptotically reversible pure qubit magic conversions\par}
+\vspace{3pt}
+\noindent{\color{ink}\large\bfseries Dongjun Fang}\quad{\cn 北京理工大学，中国北京}\par
+\noindent{\small\sffamily\href{https://orcid.org/0009-0009-1430-4201}{ORCID\enspace 0009-0009-1430-4201}}\par
+\vspace{1pt}
+\noindent{\small\cn 研究、证明、Lean 形式化和写作由 OpenAI Codex 辅助完成。以英文稿为准。}\par
+\vspace{-4pt}
+\begin{abstract}
+{\cn 两个固定的纯单比特非稳定子态在稳定子操作下渐近可逆，当且仅当它们属于同一单比特} Clifford {\cn 轨道。若轨道不同，则在接近单位速率时，两个方向上的联合分数} $J$ {\cn 均指数衰减。该分数等于成功概率与成功时整个输出对目标态的保真度平方之积。分类与衰减结论也适用于完全保持稳定子的信道。我们用输出的全部二分切分约束} Clifford {\cn 的二元辛作用，得到乘积态重叠界，进而给出异质乘积态的匹配代价界、线性规模与不限规模近似催化剂之间的区别，以及临界窗口中的极限转换曲线。}
+\end{abstract}
+
+\section{{\cn 操作模型与主要结论}}
+{\cn 全文对数以} 2 {\cn 为底。纯态用相差整体相位的单位向量表示，作为算符时则用秩一投影。每个输入规模下，稳定子操作（}SO{\cn ）是有有限经典记录的有限自适应电路。电路规模和记录数可随输入增长。允许免费稳定子辅助态、}Clifford {\cn 门、}Pauli {\cn 测量、经典随机性、前馈和丢弃。接受的记录定义迹非增完全正映射} $\Lambda_s${\cn 。}
+
+{\cn 对完全保持稳定子的信道（}CSP{\cn ），}$\Lambda_s$ {\cn 取整个保迹信道。将其与任意有限比特参考寄存器的恒等映射作张量积后，仍保持纯稳定子投影的凸包。}Choi {\cn 分解中的项仅用于估计，不可单独后选。对} $n$ {\cn 份输入和} $m$ {\cn 份目标定义}
+\[
+ J=\tr[\phi^{\otimes m}\Lambda_s(\psi^{\otimes n})].
+\]
+{\cn 记} $\sigma=\Lambda_s(\psi^{\otimes n})${\cn 、}$p=\tr\sigma${\cn 。若} $p>0${\cn ，该分数等于} $pF${\cn ，其中} $F$ {\cn 是} $\sigma/p$ {\cn 与整个目标的保真度平方。若} $p=0${\cn ，令} $J=0${\cn 。迹距离} $T$ {\cn 取差的迹范数的一半。对纯目标有} $1-F\le T\le\sqrt{1-F}${\cn 。由} $1-J=(1-p)+p(1-F)$ {\cn 可知，}$J\to1$ {\cn 等价于} $p\to1$ {\cn 且} $T\to0${\cn 。对每类操作分别定义速率} $R(\psi\to\phi)${\cn ，即满足下列条件的} $a\ge0$ {\cn 的上确界：固定输出长度} $m=\lfloor an\rfloor$ {\cn 时可以实现} $J\to1${\cn 。除非另有说明，不提供额外魔态。}
+
+\paragraph{SO {\cn 的产量阈值}}
+{\cn 在每个输入规模下，将量子输出补到共同的} $N$ {\cn 位有限寄存器，另存经典记录。记录} $i$ {\cn 报告最后} $\ell_i\le N$ {\cn 位。记} $\sigma_i$ {\cn 为迹掉未报告部分后得到的次归一态，其迹包含记录} $i$ {\cn 的概率。设目标} $v$ {\cn 占} $m$ {\cn 位，合格记录多出的部分以归一化目标} $u_i$ {\cn 表示，占} $\ell_i-m$ {\cn 位。记} $A_m$ {\cn 为满足} $\ell_i\ge m$ {\cn 的成功记录集合。当} $m\le N$ {\cn 时，仅接受} $A_m$ {\cn 并保留最后} $m$ {\cn 位，就得到允许的} SO {\cn 成功映射} $\Lambda_{\ge m}${\cn 。其得分满足}
+\[
+ J_{\rm rep}=\sum_{i\in A_m}\tr[(\ket{u_i}\bra{u_i}\otimes\ket v\bra v)\sigma_i]
+ \le\sum_{i\in A_m}\tr[(I\otimes\ket v\bra v)\sigma_i]
+ =J(\Lambda_{\ge m}).
+\]
+{\cn 不等式来自} $\ket{u_i}\bra{u_i}\le I${\cn 。若} $m>N${\cn ，报告分数为零，总是拒绝的电路有相同得分。定长} SO {\cn 的各个上界均适用于报告分数。若} $J_{\rm rep}\to1${\cn ，筛选后的定长分数也趋于一。反之，定长仪器按原长度报告即可保留得分。所以可达的向下取整阈值及其上确界都与定长} SO {\cn 一致。这里考察报告产量的阈值，不给出期望产量的速率公式。}
+
+\begin{thm}\label{main}
+{\cn 对两个固定的纯单比特非稳定子态} $\psi,\phi${\cn ，以下三个条件等价：}
+\[
+ \phi\in\Cl_1\psi,\qquad R(\psi\to\phi)=1,\qquad
+ R(\psi\to\phi)R(\phi\to\psi)=1 .
+\]
+{\cn 轨道按射影意义理解。若轨道不同，则存在} $\epsilon,c>0${\cn ，使得在任一方向上，对所有充分大的} $n${\cn 、所有} $m\ge(1-\epsilon)n$ {\cn 及所有允许的操作，都有} $J\le2^{-cn}${\cn 。上述等价与指数界分别适用于} SO {\cn 和} CSP {\cn 信道。}
+\end{thm}
+
+{\cn 例如取} $r_0=\sqrt{14}${\cn 、}$a=\sqrt{(r_0+3)/(2r_0)}${\cn 、}$b_0=(2r_0a)^{-1}${\cn 。归一化向量} $(a,(1\pm2i)b_0)$ {\cn 的} Bloch {\cn 坐标为} $(1,\pm2,3)/r_0${\cn 。其} Pauli {\cn 期望的绝对值完全相同，但联系二者的唯一带符号置换的行列式为} $-1${\cn 。}
+
+{\cn 为说明定向的作用，记} $\sigma_0=X,\sigma_1=Y,\sigma_2=Z${\cn 。共轭作用将三轴作带符号置换。由} $XYZ=iI$ {\cn 知行列式必为} $+1${\cn 。反之，}$X$ {\cn 与} $Z$ {\cn 的指定像为两个不同的非零二元向量，故构成辛基。单比特} Clifford {\cn 可实现该基变换，再由} Pauli {\cn 共轭分别修正两个符号，}$Y$ {\cn 的符号随之确定。由} Pauli {\cn 展开，三个期望和迹唯一确定密度矩阵。这回答了文献}\cite[Sec.~7, question 2]{bev}{\cn 中非精确转换问题的一个比特版本。定理未确定小于一的最优速率。}
+
+\section{Clifford {\cn 重叠的定量上界}}
+{\cn 对} $N$ {\cn 位乘积输入} $x=\bigotimes_i\psi_i$ {\cn 和乘积目标} $y=\bigotimes_i\phi_i${\cn ，定义}
+\[
+ d(u,v)=-\log\max_{L\in\Cl_1}|\langle v|L|u\rangle|,
+ \qquad D=\min_\pi\sum_i d(\psi_i,\phi_{\pi(i)}).
+\]
+{\cn 因} Clifford {\cn 在} Pauli {\cn 算符上的作用只有有限种，且决定共轭后的投影，最大值存在。若其为零，则} $\ket{v}\bra{u}$ {\cn 的展开中每个} Pauli {\cn 项在} $u$ {\cn 和} $v$ {\cn 之间的跃迁振幅均为零，矛盾。故} $d$ {\cn 有限且非负，恰在同一射影轨道上为零。置换最小值也能达到。假设} $0<\delta\le1${\cn ，且每个输入有两条不同的} Bloch {\cn 轴，其坐标平方均至少为} $\delta${\cn 。本节允许目标因子是稳定子态。令}
+\[
+ b=-\tfrac1{16}\log(1-\delta^2(1-2^{-1/2})),\quad C=568620,\quad h=b/(b+C/2).
+\]
+{\cn 约定} $\delta\le1$ {\cn 也涵盖空积。}Clifford {\cn 算符} $U$ {\cn 对厄米} Pauli {\cn 串的共轭在忽略符号后诱导辛映射} $S${\cn ，作用空间为} $E=(\F^2)^N${\cn 。用} $s$ {\cn 表示它到} $D_{\rm loc}\Pi$ {\cn 的最小秩距离，其中} $\Pi$ {\cn 是站点置换，}$D_{\rm loc}$ {\cn 是由二阶可逆块构成的块对角矩阵。在} $\F$ {\cn 上，每个二阶可逆块行列式为一，从而是辛矩阵。若} $N=0${\cn ，则} $s=D=0${\cn ，对任意有限的} $b,h${\cn ，重叠及各界均为一。}
+
+\begin{thm}\label{overlap}
+{\cn 对每个} $N$ {\cn 和每个} $U\in\Cl_N${\cn ，有}
+\[
+ |\langle y|U|x\rangle|\le \min\{2^{-bs/C},\,2^{-D+s/2}\}\le 2^{-hD}.
+\]
+\end{thm}
+
+{\cn 记} $J_0$ {\cn 为按站点排列的辛形式矩阵，各块为}
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)${\cn 。令} $P_A$ {\cn 保留} $A$ {\cn 上的坐标，其余坐标置零。设}
+\[
+ Q_A=S^{-1}P_A S,\qquad B_A=J_0 Q_A=S^T J_0 P_A S,\qquad
+ r=\max_{A,\ I\cap H=\varnothing}\rk (B_A)_{I,H}.
+\]
+{\cn 下标选取整个站点。以} $Q_A$ {\cn 计算得到同一最大值。}
+
+\begin{lem}\label{purity}
+$|\langle y|U|x\rangle|\le2^{-br}${\cn 。}
+\end{lem}
+\begin{proof}
+{\cn 在每个输入站点按} Bloch {\cn 坐标平方给出的概率独立选一条轴，以这些单站标签为} $V$ {\cn 的列。任意} Pauli {\cn 标签的输入期望平方恰为该标签属于} $\operatorname{im}V$ {\cn 的概率。若} $\rho_A$ {\cn 是} $Ux$ {\cn 在} $A$ {\cn 上的约化态，}Pauli {\cn 正交性给出}
+\[
+ \tr\rho_A^2=\E\,2^{\dim(L\cap E_A)-|A|}
+             =\E\,2^{-\rk(V^T B_A V)/2},\qquad L=S\operatorname{im}V.
+\]
+{\cn 事实上，}$L$ {\cn 是拉格朗日子空间。在} $E_A$ {\cn 内，}$P_A L$ {\cn 的辛正交补为} $L\cap E_A${\cn ，它包含于} $P_A L${\cn 。因而限制辛形式的秩为} $2(|A|-\dim(L\cap E_A))${\cn 。沿列坐标的满射拉回保持秩。}
+
+{\cn 固定达到最大值的三元组} $A,I,H${\cn 。每个站点取两条概率至少为} $\delta$ {\cn 的轴作基。这些局域换基保持交叉块秩。按行轴与列轴的两种选择，将交叉矩阵拆为四个标量矩阵。各矩阵补零后相加得到所选基下的原矩阵。由秩的次可加性，其中一片的秩} $q\ge r/4${\cn 。该片每个行站点仅占一行，每个列站点仅占一列。先取} $q$ {\cn 个独立行，再在这些行上选} $q$ {\cn 个独立列。所得可逆子式的} $2q$ {\cn 条指定轴分属不同站点。}
+
+{\cn 先揭示行轴。若命中} $l$ {\cn 个指定行，则这些行在} $q$ {\cn 列上线性无关，可选出} $l$ {\cn 列使相应子式可逆。这个选择只用行信息。在此条件下，所选各列仍独立抽样，每条指定轴的概率仍至少为} $\delta${\cn 。若其中命中} $j$ {\cn 个，则} $\rk(V^T B_A V)\ge j${\cn 。取} $z=2^{-1/2}${\cn ，对每次独立命中先按列再按行乘上因子} $1-p(1-z)${\cn （命中概率为} $p${\cn ），得到}
+\[
+ \tr\rho_A^2\le\E(1-\delta(1-z))^l\le(1-\delta^2(1-z))^q .
+\]
+{\cn 按此切分将} $Ux$ {\cn 重排成振幅矩阵} $R${\cn ，于是} $\rho_A=RR^\dagger${\cn 。对归一化目标} $u\otimes v${\cn ，由} Cauchy--Schwarz {\cn 不等式，重叠模平方至多为} $\|R^\dagger u\|_2^2=\bra{u}\rho_A\ket{u}${\cn 。再次应用该不等式得} $|\bra{u}\rho_A\ket{u}|^2\le\tr\rho_A^2${\cn 。开四次方并使用} $q\ge r/4${\cn ，便得到因子} $1/16${\cn ，也即} $b$ {\cn 中的系数。}
+\end{proof}
+
+\begin{lem}\label{diag}
+{\cn 若二元矩阵中所有行列站点互不相交的交叉块的秩均至多为} $k${\cn ，则该矩阵与某个按站点分块的块对角矩阵之差的秩至多为} $9k${\cn 。}
+\end{lem}
+\begin{proof}
+{\cn 逐个主元使用} Schur {\cn 补。若} $M$ {\cn 已为块对角矩阵则停止。否则选一个非同站点的非零元} $M_{u,v}=1${\cn ，减去} $M_{:,v}M_{u,:}${\cn ，这一步只改变一个秩。再将两个主元站点上的行列全部清零，至多涉及四个标量行和四个标量列。}
+
+{\cn 对余矩阵任一不交交叉块，先去除清零的站点。在原矩阵取对应的块，将主元行站点加入行集，主元列站点加入列集，两集仍不交。减去秩一项后秩严格下降，因为新列都在旧列空间中，且在第} $u$ {\cn 行为零，旧列} $v$ {\cn 则不然。再限制不会增秩。于是余下不交交叉块的秩都至多为} $k-1${\cn ，而} $k=0$ {\cn 已蕴含块对角性。归纳得总秩代价至多为} $9k${\cn 。块宽为} $p$ {\cn 时，同理得} $(1+4p)k${\cn 。}
+\end{proof}
+
+\begin{lem}\label{boolean}
+$s\le Cr${\cn 。}
+\end{lem}
+\begin{proof}
+{\cn 每个} $Q_A$ {\cn 对辛形式自伴且幂等。用引理}~\ref{diag} {\cn 以块对角矩阵} $B$ {\cn 逼近，误差秩为} $k\le9r${\cn 。则}
+\[
+ \rk(B^2-B)\le3k,\qquad \rk(B+J_0^{-1}B^TJ_0)\le2k.
+\]
+{\cn 第二式中的每块等于} $B$ {\cn 对应块的迹乘单位矩阵。故至多} $k$ {\cn 块迹非零，至多} $3k$ {\cn 块不幂等。迹为零的块} $\left(\begin{smallmatrix}a&b'\\c'&a\end{smallmatrix}\right)$ {\cn 的平方的非对角元为零；若幂等则} $b'=c'=0${\cn 。将每块换成左上角元素乘单位矩阵，至多增加} $2(k+3k)$ {\cn 的秩代价。因此存在一个站点投影，其秩距离至多为} $9k${\cn ，这里比较的对象是} $Q_A${\cn 。将集合等同于示性向量，得到映射} $f$ {\cn 满足}
+\[
+ \rk(Q_x-P_{f(x)})\le L=81r\quad\text{\cn 对所有 }x.
+\]
+
+{\cn 以} $d_H$ {\cn 表示未归一化的} Hamming {\cn 距离。由可加性得}
+$d_H(f(x+y),f(x)+f(y))\le3L/2${\cn 。对一个输出比特，记加法检验的平均失败概率为} $\eta${\cn ，其中} $x,y$ {\cn 独立均匀。置} $g=(-1)^{f_i}${\cn 。用归一化} Walsh {\cn 系数有}
+\[
+ 1-2\eta=\E g(x)g(y)g(x+y)=\sum_a\widehat g(a)^3\le\max_a\widehat g(a).
+\]
+Fourier {\cn 反演给出上述三次恒等式，}Parseval {\cn 恒等式给出} $\sum_a\widehat g(a)^2=1${\cn 。因此有一个线性比特与此比特不同的概率至多为} $\eta${\cn 。将各线性比特组成} $F${\cn 。逐比特相加得} $\E d_H(f,F)\le3L/2${\cn 。对每个固定的} $x$ {\cn 和任意} $y${\cn ，}
+\[
+ d_H(f(x),F(x))\le 3L/2+d_H(f(x+y),F(x+y))+d_H(f(y),F(y)).
+\]
+{\cn 平移不改变} $y$ {\cn 的均匀分布，故左端至多为} $9L/2${\cn ，对每个} $x$ {\cn 成立。由} $\rk(P_u-P_v)=2d_H(u,v)$ {\cn 得} $\rk(Q_x-P_{F(x)})\le K=10L${\cn 。}
+
+{\cn 乘法逐坐标进行。由} $Q_{xy}=Q_xQ_y$ {\cn 可知}
+$d_H(F(xy),F(x)F(y))\le3K/2${\cn 。重量至少为二的行} $a$ {\cn 有非零双线性缺陷} $B(x,y)=x^T(\operatorname{diag}(a)+aa^T)y${\cn 。选} $u,v$ {\cn 使} $B(u,v)=1${\cn 。在} $\{x,x+u\}\times\{y,y+v\}$ {\cn 上四个函数值之和在} $\F$ {\cn 中为一，故平均失败概率至少为} $1/4${\cn 。这样的行至多有} $6K$ {\cn 个。将它们清零得到部分复制映射} $G${\cn ，投影的秩误差至多为} $13K${\cn 。把它作用于从未被复制的输入的示性向量，其像为零，而共轭投影的秩是这些输入数目的两倍。因此至多缺少} $13K/2$ {\cn 个输入。每个已出现的输入保留一份，再按双射补齐剩余位置。整个构造仅用到} $G${\cn ，所得站点置换} $\Pi$ {\cn 满足}
+\[
+ \rk(Q_x-\Pi^{-1}P_x\Pi)\le26K=260L\quad\text{\cn 对每个 }x.
+\]
+{\cn 令} $M=S\Pi^{-1}${\cn 。它和} $P_x$ {\cn 的交换子在相差一个符号的意义下为} $S(Q_x-\Pi^{-1}P_x\Pi)\Pi^{-1}${\cn 。对不交集合} $I,H${\cn ，取} $x$ {\cn 为} $I$ {\cn 的示性向量。此时} $I,H$ {\cn 子块在交换子} $P_x M-M P_x$ {\cn 中恰为} $M_{I,H}${\cn ，其秩至多是} $260L${\cn 。由引理}~\ref{diag}{\cn ，存在块对角近似} $D_{\rm loc}${\cn ，秩误差为} $j\le9\cdot260L${\cn 。由于} $M$ {\cn 可逆，}$2N-\rk D_{\rm loc}\le j${\cn 。每个奇异块至少贡献一个单位的秩亏。将它们全换成单位阵至多再付} $2j${\cn 。右乘} $\Pi$ {\cn 保持秩，得到} $s\le27\cdot260\cdot81r=568620r${\cn 。}
+\end{proof}
+
+\begin{proof}[{\cn 定理}~\ref{overlap} {\cn 的证明}]
+{\cn 第一项上界由引理}~\ref{purity} {\cn 和}~\ref{boolean} {\cn 给出。选一个局域} Clifford {\cn 与置换的复合} $W$ {\cn 达到} $s${\cn ，令} $R=UW^\dagger${\cn 。其辛作用} $T$ {\cn 满足} $\rk(T-I)=s${\cn 。对每个} $v\in F=\ker(T-I)${\cn ，将} $R$ {\cn 用厄米} Pauli {\cn 算符} $P_v$ {\cn 共轭，所得是} $R$ {\cn 的标量倍数。在展开} $R=\sum_a c_a P_a$ {\cn 中，系数为} $c_a=2^{-N}\tr(P_a R)${\cn 。上述标量等于} $(-1)^{[v,a]}${\cn ，对一切满足} $c_a\ne0$ {\cn 的} $a$ {\cn 均成立。固定一个这样的} $a_0${\cn ，其余标签满足} $a+a_0\in F^\perp${\cn 。辛形式非退化，故} $\dim F^\perp=s${\cn （参见文献}\cite{weyl}{\cn ）。由归一化迹正交性得} $\sum_a|c_a|^2=1${\cn ，再由} Cauchy--Schwarz {\cn 得} $\sum_a|c_a|\le 2^{s/2}${\cn 。每个} $P_a W$ {\cn 仍是局域} Clifford {\cn 与置换的复合，振幅至多为} $2^{-D}${\cn 。用三角不等式得第二项上界。若} $s\ge CD/(b+C/2)${\cn ，第一项给出} $2^{-hD}${\cn ；若} $s\le CD/(b+C/2)${\cn ，第二项给出同一界。}
+\end{proof}
+
+\section{{\cn 从} Clifford {\cn 重叠到物理转换}}
+{\cn 设输入} $N$ {\cn 位、输出} $M$ {\cn 位。本节} $\Lambda$ {\cn 表示} SO {\cn 成功映射或完整的} CSP {\cn 信道。将} $\Lambda$ {\cn 作用于归一化} Bell {\cn 向量} $2^{-N/2}\sum_z\ket{z}\ket{z}$ {\cn 的前半部分。所得} Choi {\cn 算符是归一化纯稳定子投影} $s_js_j^\dagger$ {\cn 以非负权重} $w_j$ {\cn 所作的和。对} SO{\cn ，这来自免费的} Bell {\cn 输入与分支细化；对} CSP{\cn ，直接来自完全保持性}\cite{csp}{\cn 。由迹非增得} $\sum_j w_j\le1${\cn 。按输出在前、输入参考在后的顺序，令}
+\[
+ K_j=\sqrt{w_j2^N}\,\operatorname{unvec}(s_j),
+ \qquad \operatorname{unvec}(s)_{u,v}=s_{u,v}.
+\]
+{\cn 逐个比较输入矩阵单位对应的} Choi {\cn 元素，得到} $\Lambda(X)=\sum_j K_j X K_j^\dagger${\cn 。对归一化} $x$ {\cn 定义} $p_j=\|K_jx\|_2^2${\cn 。由} $x$ {\cn 上的迹非增性得} $\sum_j p_j\le1${\cn 。特别地，}$J=\sum_j |\langle y|K_j|x\rangle|^2${\cn 。此分解只用于分析。}
+
+{\cn 为避免与交叉秩混淆，记} $s_j$ {\cn 的} Schmidt {\cn 秩的对数为} $r_j${\cn 。稳定子正规形给出} $0\le r_j\le\min(M,N)${\cn ，且}
+\[
+K_j=\sqrt{w_j2^{N-r_j}}\,U_M
+(\ket{0^{M-r_j}}\bra{0^{N-r_j}}\otimes I_{2^{r_j}})V_N .
+\]
+{\cn 两侧的冻结位都排在前面。用导线置换作共轭，即得到冻结位在后的等价约定。为得到此形式，将仅作用于一方的稳定子映到局部} $Z$ {\cn 生成元。分离冻结位后，由稳定子投影公式可知余下的两个边缘态都是最大混合态。两个坐标投影的核都平凡，故联合标签组成辛同构的图。撤销一侧的辛同构，并用} Pauli {\cn 修正符号，留下} $r_j$ {\cn 个} Bell {\cn 对}\cite{fattal}{\cn 。所得向量为}
+\[
+ 2^{-r_j/2}\sum_{z\in\F^{r_j}}\ket{0^{M-r_j},z}\ket{0^{N-r_j},z}.
+\]
+{\cn 两个映射将这} $2^{r_j}$ {\cn 个基向量等距嵌入相应空间，故反向量化所得矩阵的秩恰为} $2^{r_j}${\cn 。局域作用} $U\otimes W$ {\cn 在反向量化下将} $A$ {\cn 变为} $UAW^T${\cn 。转置} $W^T$ {\cn 仍是} Clifford {\cn 算符。由此得到上述系数，包含了输入归一化因子。}
+
+{\cn 对每项令} $k=M-r_j${\cn 。下文的转换界均假定输入满足定理}~\ref{overlap} {\cn 的分离条件，并固定} $1/2\le g<1$ {\cn 作为所有实际目标因子} $\phi_i$ {\cn 的稳定子保真度平方上界。目标非空时可取其最大值。对} Bloch {\cn 向量为} $v$ {\cn 的归一化单比特态，遍历各} Pauli {\cn 的两个本征态可知该值为} $(1+\max_i|v_i|)/2${\cn 。}
+
+{\cn 每项的像都由输出码的投影} $P$ {\cn 逐点固定，该码有} $k$ {\cn 个约束。在标准坐标中，此投影为冻结寄存器上所有} $Z$ {\cn 串的平均。用} $U_M$ {\cn 共轭得到带符号的} Pauli {\cn 平均，其标签由定义在} $\F^k$ {\cn 上的单射线性映射给出。投向} $X$ {\cn 与} $Z$ {\cn 坐标的两个映射的秩之和至少为} $k${\cn 。取秩较大的一个，从它的坐标泛函中取一组基。这给出} $q\ge k/2$ {\cn 个位于不同站点的比特。由满射性，均匀群标签在} $\F^q$ {\cn 上的投影均匀，所选比特独立且均匀。每个取一的比特迫使该站点出现非平凡} Pauli{\cn ，期望模至多贡献因子} $2g-1${\cn 。平均得}
+\[
+ \langle y|P|y\rangle\le\left(\frac{1+(2g-1)}2\right)^q
+ \le g^{k/2}.
+\]
+{\cn 由} Cauchy--Schwarz {\cn 不等式，}$|\langle y|K_j|x\rangle|^2\le p_j g^{k/2}${\cn 。特别地，若} $M>N${\cn ，则} $J\le g^{(M-N)/2}${\cn ，因为} $k\ge M-N${\cn 。}
+
+{\cn 当} $M\le N$ {\cn 时，令} $D_0$ {\cn 为每个目标匹配不同输入的最小代价。在输出左侧补} $N-M$ {\cn 个零比特。略去标量，补零后的} Kraus {\cn 算符为}
+\[
+(I_{2^{N-M}}\otimes U_M)
+  (\ket{0^{N-r_j}}\bra{0^{N-r_j}}\otimes I_{2^{r_j}})V_N .
+\]
+{\cn 补零是等距映射，若对目标也补零，跃迁振幅保持不变。将中间的投影展开为} $Z$ {\cn 串的均匀平均。补零的代价非负，因此恢复两侧} Clifford {\cn 后，由定理}~\ref{overlap}{\cn ，每项振幅模至多为} $2^{-hD_0}${\cn 。当} $k\le K$ {\cn 时，标量平方为} $w_j2^{N-M+k}\le w_j2^{N-M+K}${\cn ；当} $k>K$ {\cn 时，用} $p_jg^{(K+1)/2}${\cn 。求和得，对任意整数} $K\ge0${\cn ，}
+\begin{equation}\label{split}
+ J\le 2^{N-M+K-2hD_0}+g^{(K+1)/2}.
+\end{equation}
+
+\begin{proof}[{\cn 定理}~\ref{main} {\cn 的证明}]
+{\cn 不同轨道有} $d=d(\psi,\phi)>0${\cn 。当} $N=n,M=m\le n$ {\cn 时，}$D_0=md${\cn 。若} $\Delta=(1+2hd)m-n>0${\cn ，取} $K=\lfloor\Delta/2\rfloor${\cn 。这时} $K-\Delta\le-\Delta/2$ {\cn 且} $K+1>\Delta/2${\cn ，故} $J\le2^{-\Delta/2}+g^{\Delta/4}${\cn 。若} $m>n${\cn ，只保留} $n$ {\cn 个目标，分数不会降低。记} $u=1/(1+2hd)${\cn 。对任意固定} $a>u${\cn ，上界对全部} $m\ge an$ {\cn 一致指数小，因为把} $m$ {\cn 换成} $\min(m,n)$ {\cn 后有} $\Delta\ge((1+2hd)\min(a,1)-1)n${\cn 。对充分大的} $n${\cn ，略减指数即可吸收两个指数项求和产生的因子二。}
+
+{\cn 对任意} $a'>u${\cn ，取} $a$ {\cn 严格介于} $u$ {\cn 与} $a'$ {\cn 之间。最终} $\lfloor a'n\rfloor\ge an${\cn ，故排除} $a'${\cn 。无须假设可达上确界，就有上确界至多为} $u<1${\cn 。两个方向分别应用上述论证，再选较大阈值与较小衰减指数。同轨道时局域门达到速率一，长输出码界排除更高速率。两个方向的速率均不超过一，故其积为一当且仅当二者均为一。对有限} SO {\cn 仪器的有界报告，前述阈值化归对} $J_{\rm rep}$ {\cn 给出同一长度范围的同一指数界和上确界约束。}
+\end{proof}
+
+\section{{\cn 匹配与催化}}
+\begin{cor}\label{matching}
+{\cn 假设输入满足定理}~\ref{overlap} {\cn 的分离条件，且取} $1/2\le g<1${\cn ，使每个实际目标比特均满足} $F_{\rm stab}(\phi_i)\le g${\cn ，这里使用保真度平方。对任一操作类，以} $J^*$ {\cn 表示给定有限任务可达分数的上确界。记} $\ell=-\frac12\log g${\cn 。当} $M\le N$ {\cn 时有}
+\[
+ \frac{\ell}{1+\ell}\big(2hD_0-(N-M)\big)_+
+ \le -\log J^*\le 2D_0.
+\]
+\end{cor}
+\begin{proof}
+{\cn 可选的指派有限，故最小代价单射存在。将所选输入置换到保留的位置，丢弃其余输入，再在每个保留位置施加最优单比特} Clifford{\cn 。此确定协议得分为} $2^{-2D_0}>0${\cn 。若} $\Delta=2hD_0-(N-M)>0${\cn ，在式} \eqref{split} {\cn 中取} $K=\lfloor\Delta/(1+\ell)\rfloor${\cn ，则两项均不超过} $2^{-\ell\Delta/(1+\ell)}${\cn 。}
+
+{\cn 将两个列表各复制} $t$ {\cn 份。给原目标列表补入代价为零的虚拟位置，使长度为} $N${\cn 。用这些位置将复制列表的最优单射延拓为置换。按原端点统计边数，得到每行每列和均为} $t$ {\cn 的非负整数矩阵。任取} $s$ {\cn 行，其} $st$ {\cn 条边落在容量均为} $t$ {\cn 的列中，故相邻列至少有} $s$ {\cn 个（}$t>0${\cn ）。由} Hall {\cn 定理，正元支撑上存在完美匹配。每个匹配位置减一后重复，共得到} $t$ {\cn 个匹配，每个代价至少为} $D_0${\cn 。复制原最优解可达等号。这里补虚拟位置仅用于组合计数，与前文物理补零不同。}
+
+{\cn 对得分为} $J$ {\cn 的任一固定协议，在同一操作类内独立运行} $t$ {\cn 份，得分为} $J^t${\cn 。}SO {\cn 对不交寄存器组合仪器，只在全部成功时接受。}CSP {\cn 则利用带空闲寄存器的完全保持性、交换和复合。因此} $J^t\le2(2^{-\ell\Delta/(1+\ell)})^t${\cn 。取相应次方根再令} $t\to\infty${\cn ，即在取上确界前约束了每个} $J${\cn 。当} $\Delta\le0$ {\cn 时用} $J\le1$ {\cn 即可。}
+\end{proof}
+
+\begin{cor}\label{hetero}
+{\cn 设} $X,Y$ {\cn 分别为} $a,b'$ {\cn 个非稳定子比特组成的固定乘积态，且} $a,b'>0${\cn 。两种模型下均有} $R(X\to Y)\le a/b'${\cn 。此上界可达当且仅当各单比特} Clifford {\cn 轨道的归一化频率相同。若频率不同，速率上确界本身就严格更小。}
+\end{cor}
+\begin{proof}
+{\cn 记} $p,q$ {\cn 为两种轨道分布，令} $v=\max_E(p(E)-q(E))$ {\cn 为总变差距离，其中取遍两支撑之并的所有子集。写} $N=an${\cn 、}$M=b'm${\cn 。码界排除一切超过} $a/b'$ {\cn 的速率。若} $p=q$ {\cn 且} $M\le N${\cn ，每个轨道上可用的输入数均不少于所需目标数，因此可在轨道内精确匹配。这包括} $m=\lfloor an/b'\rfloor${\cn 。}
+
+{\cn 否则} $v>0${\cn 。设保留} $R_0\le\min(N,M)$ {\cn 个目标并作单射匹配。取达到最大值的} $E${\cn 。至少} $Np(E)-(N-R_0)$ {\cn 个匹配输入属于} $E${\cn ，但至多} $Mq(E)$ {\cn 个匹配目标属于} $E${\cn 。故失配数至少为}
+\[
+ Nv-(N-R_0)-(M-N)_+ .
+\]
+{\cn 以} $d_*>0$ {\cn 作为两个固定列表间各正跨轨道代价的下界。令} $\epsilon=\min(v/2,hd_*v/2)${\cn 。若} $|M-N|\le\epsilon N${\cn ，丢弃到} $R_0=\min(N,M)${\cn 。余下代价至少为} $d_* Nv/2${\cn ，所以} $2hD_0-(N-R_0)\ge hd_*vN/2${\cn 。由推论}~\ref{matching} {\cn 得指数衰减。当} $M-N\ge\epsilon N$ {\cn 时直接用码界。这证明即使允许输出比输入长，速率仍有严格缺口。}
+\end{proof}
+
+\begin{cor}\label{catalysis}
+{\cn 对定理}~\ref{main} {\cn 中的异轨单比特态和推论}~\ref{hetero} {\cn 中频率不同的乘积块，任意独立的} $o(n)$ {\cn 比特辅助寄存器仍保持近单位和近满长度区域的指数衰减。常数可在选取规模序列之前确定，对辅助态和协议一致。若有} $O(n)$ {\cn 比特催化剂且联合返还误差趋零，可靠速率仍受相同上界约束。若不限催化剂规模，则稳定子操作可以精确提供任意纯目标块，同时返还一个与输出独立、距初始催化剂任意近的催化剂。}
+\end{cor}
+\begin{proof}
+{\cn 对} $k$ {\cn 个辅助比特，设} $\tau$ {\cn 是任意密度算符。由} $\tau\le I=2^k(I/2^k)$ {\cn 与正性可知，使用} $\tau$ {\cn 的分数至多为} $2^k$ {\cn 乘以使用} $I/2^k$ {\cn 的分数。后者是免费计算基态的混合。因此，在定理}~\ref{main} {\cn 的任一方向，无辅助界} $2^{-cn}$ {\cn 至多放宽为} $2^{-cn/2}${\cn ，只要} $k\le cn/2${\cn 。在推论}~\ref{hetero} {\cn 中用} $N=an$ {\cn 代替上述估计中的} $n${\cn 。对每个} $k=o(n)${\cn ，相应规模条件最终均成立。}
+
+{\cn 对第二项结论，设} $\sigma$ {\cn 为包含返还寄存器的次归一成功输出。要求}
+\[
+ e_n=\|\sigma-Y^{\otimes m}\otimes\tau\|_1\longrightarrow0 .
+\]
+{\cn 这里} $Y$ {\cn 表示目标投影。若} $p=\tr\sigma${\cn ，则} $|1-p|\le e_n${\cn 。若} $p>0${\cn ，则} $\|\sigma-\sigma/p\|_1=1-p${\cn 。故该条件等价于成功率趋于一且联合系统的条件迹距离趋零。应在目标与返还寄存器的联合态上衡量误差。}
+
+{\cn 对} $t$ {\cn 个独立输入块复用同一寄存器，保留此前全部输出。与密度算符作张量积保持迹范数，每个成功映射在厄米输入上收缩迹范数。用三角不等式归纳，总误差至多为} $te_n${\cn 。丢弃催化剂后，联合分数至少为} $1-te_n${\cn 。对严格超过已证上界的速率，取略小的速率仍有指数为} $c>0$ {\cn 的强逆。当} $n$ {\cn 足够大时，重复后比值} $m/n$ {\cn 仍在禁区。由第一项论证得}
+\[
+  1-te_n\le 2^{k-ctn}.
+\]
+{\cn 固定} $t$ {\cn 使} $ct>\limsup k/n${\cn ，再令} $n\to\infty${\cn ，即排除了可靠转换。线性规模且需要返还的催化剂结论仅涉及可靠速率。}
+
+{\cn 对最后一项，设纯目标块} $Y$ {\cn 有} $m$ {\cn 个比特，}$Z$ {\cn 为} $m$ {\cn 比特全零态投影。令} $B_j=Y^{\otimes j}\otimes Z^{\otimes(L-j)}${\cn ，取催化剂} $\tau=L^{-1}\sum_{j=1}^{L}B_j${\cn 。取出首块、平移并补一个零块，恰得} $Y\otimes\tau'${\cn ，其中} $\tau'=L^{-1}\sum_{j=0}^{L-1}B_j${\cn 。于是} $\tau-\tau'=(B_L-B_0)/L${\cn ，故催化剂的迹距离及联合返还迹距离均至多为} $1/L${\cn 。该构造使用} $Lm$ {\cn 个催化比特。}
+\end{proof}
+
+\section{{\cn 局部临界窗口}}
+\begin{thm}
+{\cn 设} $\psi_n,\phi_n$ {\cn 是一致远离稳定子射线的归一化单比特态。等价地，可以固定} $\mu<1$ {\cn 作为输入} Bloch {\cn 坐标绝对值上界，}$g<1$ {\cn 作为目标稳定子保真度平方上界。对无辅助的等长情形} $n\ge2${\cn ，记} $f_n=\max_{V\in\Cl_1}|\langle\phi_n|V|\psi_n\rangle|^2${\cn 、}$D'=-n\log f_n${\cn 。对任意固定实数} $p>0${\cn ，存在仅依赖于} $p$ {\cn 和分离程度的正常数} $A>0${\cn ，使两种模型下都有}
+\[
+2^{-D'}\le J_n^*\le 2^{-D'}\left[2^{A D'(D'+\log n)^2/n}+7n^{-p}\right].
+\]
+{\cn 特别地，}$J_n^*/f_n^n\to1$ {\cn 在} $D'=o(n^{1/3})$ {\cn 时成立。若} $n(1-f_n)\to\alpha\in[0,\infty]${\cn ，则} $J_n^*\to e^{-\alpha}${\cn 。}
+\end{thm}
+\begin{proof}
+{\cn 这里} $D'$ {\cn 是保真度平方的代价，所以} $D'=2D_0${\cn 。较小的两个输入坐标平方和至少为} $1-\mu^2${\cn ，故可取} $\delta=(1-\mu^2)/2$ {\cn 并有统一的} $b>0${\cn 。令}
+\[
+ H=D'+(p+2)\log n,\quad K=\left\lceil\frac{2H}{-\log g}\right\rceil,\quad
+ S_0=\left\lceil\frac{C(K+H)}{2b}\right\rceil .
+\]
+{\cn 满足} $k>K$ {\cn 的分支得分至多为} $p_j g^{(K+1)/2}${\cn ，总计不超过} $2^{-H}${\cn 。去掉标量后，分支为} $B=\Pi U${\cn ，其中} $\Pi$ {\cn 是码投影，}$U$ {\cn 为} Clifford {\cn 算符。考虑} $k\le K$ {\cn 且辛距离} $s>S_0$ {\cn 的} $U${\cn 。展开} $\Pi$ {\cn 后，左乘每个} Pauli {\cn 不改变二元作用。故由定理}~\ref{overlap}{\cn ，这些分支合计至多为} $2^K2^{-2bS_0/C}\le2^{-H}${\cn ，这里用了} $\sum_jw_j\le1${\cn 。}
+
+{\cn 对每个剩余分支，固定} $x=\psi_n^{\otimes n}${\cn 、}$y=\phi_n^{\otimes n}${\cn 。在此输入上写作}
+\[
+ Bx=\sum_j c_j P_j W x ,
+\]
+{\cn 其中} $P_j$ {\cn 为厄米} Pauli {\cn 算符，}$W$ {\cn 为此分支固定的站点置换后接局域} Clifford {\cn 的乘积。}$UW^\dagger$ {\cn 的展开系数绝对值之和至多为} $2^{s/2}${\cn ，支撑位于维数为} $s$ {\cn 的仿射空间。投影平均引入来自} $k$ {\cn 维子空间的} Pauli {\cn 因子，将乘法相位并入} $c_j${\cn 。新标签因此位于维数至多为} $S_0+K$ {\cn 的仿射空间，且} $\sum_j|c_j|\le2^{S_0/2}${\cn 。令} $\theta=\sqrt{(1+\mu)/2}<1${\cn ，并取}
+\[
+ L=\left\lceil\frac{2(H+K+S_0)}{-\log\theta}\right\rceil .
+\]
+
+{\cn 起初不排除任何站点。只要差空间在剩余站点的限制中存在站点重量小于} $L$ {\cn 的非零字，就排除其余下的支撑。每步都使限制映射的核严格增大，故最终排除集合} $E$ {\cn 的大小至多为} $(S_0+K)L${\cn 。按标签在} $E$ {\cn 外是否一致分组。每组内各向量} $P_jWx$ {\cn 在} $E$ {\cn 外具有相同的张量因子。}
+
+{\cn 组间至少有} $L$ {\cn 个站点不同。在每个这样的站点，候选向量} $u,v$ {\cn 在忽略相位后相差一个非平凡} Pauli {\cn 算符，因而} $|\langle u|v\rangle|\le\mu${\cn 。对归一化目标} $w${\cn ，反射算符} $2\ket{w}\bra{w}-I$ {\cn 为酉算符，故有}
+\[
+  2|\langle u|w\rangle\langle w|v\rangle|\le 1+|\langle u|v\rangle|.
+\]
+{\cn 取乘积，组间重叠至多为} $\mu^L${\cn ，两个目标振幅模的乘积至多为} $\theta^{2L}${\cn 。}
+
+{\cn 先不计权重，选取目标振幅模最大的单项。令} $z$ {\cn 为其所在组的加权和，}$v=Bx-z${\cn 。组外每项的振幅模至多为} $\theta^L${\cn ，因为其平方不超过该模与最大模的乘积。因此}
+\[
+ |\langle y|v\rangle|\le2^{S_0/2}\theta^L,\quad
+ |\langle z|v\rangle|\le 2^{S_0}\mu^L,\quad
+ |\langle y|z\rangle|^2\le f_n^{n-|E|}\|z\|^2 .
+\]
+{\cn 最后一式来自组内加权和的分解：在} $E$ {\cn 上取任意向量，在} $E$ {\cn 外取公共归一化乘积因子。后者对重叠模平方的贡献至多为} $f_n^{n-|E|}${\cn 。特别地，}$\|z\|^2\le\|Bx\|^2+2^{S_0+1}\mu^L${\cn 。又有} $\|z\|\le2^{S_0/2}${\cn 。展开} $z+v$ {\cn 的振幅模平方，混合项和} $v$ {\cn 的振幅模平方总计至多为} $3\cdot2^{S_0}\theta^L${\cn 。因} $\mu\le\theta${\cn ，范数修正至多再付} $2\cdot2^{S_0}\theta^L${\cn 。所以}
+\[
+ |\langle y|Bx\rangle|^2\le
+ f_n^{(n-(S_0+K)L)_+}\|Bx\|^2+5\cdot2^{S_0}\theta^L .
+\]
+{\cn 乘以} Choi {\cn 标量的平方} $w_j2^{k_j}$ {\cn 后，主项含} $p_j${\cn ，故使用} $\sum_j p_j\le1${\cn 。误差项用} $2^{k_j}\le2^K$ {\cn 与} $\sum_j w_j\le1${\cn 。加上另外两类分支得}
+\[
+ J\le 2^{-D'+D'(S_0+K)L/n}+5\cdot2^{K+S_0}\theta^L+2\cdot2^{-H}.
+\]
+{\cn 由} $L$ {\cn 的定义有} $2^{K+S_0}\theta^L\le 2^{-H}${\cn 。因} $H\ge1${\cn ，各上取整公式给出} $(S_0+K)L\le A_0 H^2${\cn ，其中} $A_0$ {\cn 对两态一致。再用} $H\le(p+2)(D'+\log n)$ {\cn 和} $7\cdot2^{-H}=7\cdot2^{-D'} n^{-(p+2)}$ {\cn 即得所述界，取} $A=A_0(p+2)^2$ {\cn 即可。逐位施加最优局域} Clifford {\cn 即达下界} $f_n^n=2^{-D'}${\cn 。}
+
+{\cn 当} $D'=o(n^{1/3})$ {\cn 时，}$\log n=o(n^{1/3})${\cn ，故相对上界趋于一。若} $n(1-f_n)\to\alpha<\infty${\cn ，则} $f_n^n\to e^{-\alpha}>0${\cn 。特别地，}$D'=-\log(f_n^n)$ {\cn 有界，得到所称极限，包括} $\alpha=0$ {\cn 的情形。若} $n(1-f_n)\to\infty${\cn ，推论}~\ref{matching} {\cn 给出}
+\[
+ J_n^*\le (f_n^n)^{h\ell/(1+\ell)}
+ \le \exp\!\left(-\frac{h\ell}{1+\ell}\,n(1-f_n)\right)\longrightarrow0.
+\]
+\end{proof}
+
+\clearpage
+\section*{{\cn 形式化声明索引}}
+\begingroup\small\raggedright {\cn 除} \texttt{Common.pureJ\_trace} {\cn 属于} \texttt{QuantumPhase3.Common} {\cn 外，下表各声明均位于} \texttt{QuantumPhase3.Rigidity}{\cn 。两类操作为} \texttt{Mode.SO} {\cn 和} \texttt{Mode.CSP}{\cn 。}$J$ {\cn 表示含成功概率权重的完整分数。配套声明索引显式标出数字的类型，以区分自然数幂与实数指数。}\par\endgroup
+
+\medskip
+\noindent{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\toprule
+{\cn 命题} & {\cn Lean 声明}\\
+\midrule
+{\cn 操作判据} & \texttt{reliable\_iff}, \texttt{rate\_SO}, \texttt{Common.pureJ\_trace}\\
+{\cn 有限报告} & \texttt{thresholdScore}, \texttt{variableYield}, \texttt{thresholdAllowed}, \texttt{fixedReportScore}, \texttt{reportConditional}\\
+{\cn SO产量阈值} & \texttt{yieldAchievable\_iff}, \texttt{yieldRate\_eq}, \texttt{yieldRateCutoff}, \texttt{yieldTwoWayStrong}, \texttt{yieldBlockStrong}\\
+{\cn 射影轨道} & \texttt{orbit\_iff\_rotation}, \texttt{mirrorDifferent}\\
+{\cn 切分计算} & \texttt{purityRankIdentity}, \texttt{cliffordPurityBound}\\
+{\cn 秩与置换} & \texttt{disjointSiteApproximation}, \texttt{simultaneousCuts}, \texttt{symplecticRigidity}\\
+{\cn Clifford重叠} & \texttt{affineSupport}, \texttt{cliffordMatrix}, \texttt{cliffordOverlap}\\
+{\cn 空积} & \texttt{secondBound\_half}, \texttt{decayPositiveIff}, \texttt{emptyLogBreak}, \texttt{emptyOverlap}, \texttt{overlapOnDomain}\\
+{\cn Choi分解与分数界} & \texttt{schmidtNormalForm}, \texttt{physicalDecomposition}, \texttt{longerBound}, \texttt{splitBound}\\
+{\cn 速率分类} & \texttt{splitAtHalf}, \texttt{splitAtBalance}, \texttt{absorbTwo}, \texttt{strictRate}, \texttt{reversibleIff}, \texttt{twoWayStrong}\\
+{\cn 异质乘积} & \texttt{repeatedCost}, \texttt{optimalSandwich}, \texttt{fullMatchExact}, \texttt{fullLengthBound}, \texttt{blockClassification}, \texttt{unequalProfileRate}\\
+{\cn 独立辅助} & \texttt{expBlock\_one}, \texttt{expBlock\_length}, \texttt{sublinearBlocks}, \texttt{sublinearQubitGap}, \texttt{sublinearProfileGap}\\
+{\cn 催化返还} & \texttt{reliableReturnIff}, \texttt{linearCatalyst}, \texttt{catalystClassification}, \texttt{unrestrictedBorrow}\\
+{\cn 临界窗口} & \texttt{shortExpansion}, \texttt{packetBound}, \texttt{windowCutsExist}, \texttt{uniformWindow}, \texttt{relativeWindowLittleO}, \texttt{zeroEndpoint}, \texttt{finiteEndpoint}, \texttt{infiniteEndpoint}\\
+\bottomrule
+\end{tabular}\par}
+
+\begin{thebibliography}{9}
+\bibitem{bev} M. Beverland, E. Campbell, M. Howard and V. Kliuchnikov.
+\href{https://arxiv.org/abs/1904.01124}{Lower bounds on the non-Clifford resources for quantum computations}.
+\bibitem{fattal} D. Fattal et al. \href{https://arxiv.org/abs/quant-ph/0406168}{Entanglement in the stabilizer formalism}.
+\bibitem{csp} A. Heimendahl, M. Heinrich and D. Gross.
+\href{https://arxiv.org/abs/2011.11651}{The axiomatic and the operational approaches to resource theories of magic do not coincide}.
+\bibitem{weyl} T. Pllaha et al. \href{https://arxiv.org/abs/2006.14040}{Un-Weyl-ing the Clifford Hierarchy}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{array}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{123F49}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Magic interconversion \quad / \quad Preprint}
+\fancyhead[R]{\small 17 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\Cl}{\mathrm{Cliff}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={Dongjun Fang},pdftitle={Rigidity of asymptotically reversible pure qubit magic conversions},pdfsubject={Preprint in quantum information}}
+\begin{document}
+\noindent{\LARGE\bfseries\color{ink}Rigidity of asymptotically reversible\\[4pt] pure qubit magic conversions\par}
+\smallskip
+\noindent{\color{ink}\large\bfseries Dongjun Fang}\quad{\small Beijing Institute of Technology, Beijing, China}\par
+\noindent{\small\sffamily\href{https://orcid.org/0009-0009-1430-4201}{ORCID 0009-0009-1430-4201}}\par
+\noindent{\footnotesize\itshape OpenAI Codex assisted with research, proofs, Lean formalization and writing.}\par\vspace{-5pt}
+\begin{abstract}
+Two fixed pure nonstabilizer qubits admit asymptotically reversible conversion under stabilizer operations exactly when they belong to the same one-qubit Clifford orbit. For distinct orbits the joint score $J$ decays exponentially near unit rate in either direction. This score is the success probability times the conditional squared fidelity of the entire output. The same classification and decay hold for completely stabilizer-preserving channels. We prove a product-state overlap bound using all output bipartitions to constrain the binary symplectic action of a Clifford. We derive a matching-cost comparison for heterogeneous products, distinguish linear from unrestricted approximate catalysts, and determine the limiting local conversion curve in the critical window.
+\end{abstract}
+
+\section{Operational statement}
+All logarithms are binary. We identify pure states with unit vectors up to global phase, or with rank-one projectors when used as operators. For each input size a stabilizer operation (SO) is a finite adaptive circuit with a finite classical record. Circuit size and record count may grow with input size. We allow free stabilizer ancillas, Clifford gates, Pauli measurements, classical randomness, feedforward and discarding. The accepted records define a trace-nonincreasing completely positive map $\Lambda_s$.
+
+For completely stabilizer-preserving (CSP) channels we take $\Lambda_s$ to be the entire trace-preserving channel. Its extension by the identity on any finite qubit reference register preserves the convex hull of pure stabilizer projectors. The terms in a Choi decomposition are used for bounds only and cannot be postselected in this model. For an input of $n$ copies and a target of $m$ copies define
+\[
+ J=\tr[\phi^{\otimes m}\Lambda_s(\psi^{\otimes n})].
+\]
+Write $\sigma=\Lambda_s(\psi^{\otimes n})$ and $p=\tr\sigma$. At $p>0$ this score is $pF$, where $F$ is the squared fidelity of $\sigma/p$ with the entire target. At $p=0$ set $J=0$. With trace distance $T$ equal to half the trace norm of the difference, $1-F\le T\le\sqrt{1-F}$ for a pure target. Since $1-J=(1-p)+p(1-F)$, convergence $J\to1$ is equivalent to $p\to1$ and $T\to0$. For each operation class the rate $R(\psi\to\phi)$ is the supremum of $a\ge0$ for which the fixed output length $m=\lfloor an\rfloor$ is achievable with $J\to1$. We assume no magic assistance unless stated otherwise.
+
+\paragraph{Yield thresholds for SO.}
+At each input size pad the quantum outputs to a common finite register of $N$ sites and keep the record separately. Record $i$ reports the last $\ell_i\le N$ sites. Let $\sigma_i$ be their subnormalized state after tracing out unreported sites, so its trace includes the probability of record $i$. For a prescribed target $v$ of $m$ sites, let $u_i$ be the normalized surplus target of $\ell_i-m$ sites on eligible records. Write $A_m$ for the successful records with $\ell_i\ge m$. For $m\le N$, accepting just $A_m$ and retaining the last $m$ sites defines an allowed SO success map $\Lambda_{\ge m}$. Its score satisfies
+\[
+ J_{\rm rep}=\sum_{i\in A_m}\tr[(\ket{u_i}\bra{u_i}\otimes\ket v\bra v)\sigma_i]
+ \le\sum_{i\in A_m}\tr[(I\otimes\ket v\bra v)\sigma_i]
+ =J(\Lambda_{\ge m}).
+\]
+The inequality follows from $\ket{u_i}\bra{u_i}\le I$. When $m>N$, the reported sum is zero and a circuit rejecting every outcome has the same score. Thus every fixed-length SO upper bound carries over to the reported sum. If $J_{\rm rep}\to1$, the thresholded fixed-length scores tend to one as well. Conversely a fixed-length instrument may always report that length, preserving its score. The achievable floor thresholds and their supremum therefore agree with the fixed-length SO rates. This statement concerns a threshold on the reported yield and gives no rate formula in terms of its expectation.
+
+\begin{thm}\label{main}
+For fixed pure nonstabilizer qubits $\psi,\phi$, the following three conditions are equivalent.
+\[
+ \phi\in\Cl_1\psi,\qquad R(\psi\to\phi)=1,\qquad
+ R(\psi\to\phi)R(\phi\to\psi)=1 .
+\]
+Orbits are projective. For distinct orbits there exist $\epsilon,c>0$ such that in either direction, for all sufficiently large $n$, every $m\ge(1-\epsilon)n$ and every allowed operation satisfy $J\le2^{-cn}$. The equivalences and the exponential bound hold separately for SO and for CSP channels.
+\end{thm}
+
+For example, put $r_0=\sqrt{14}$, $a=\sqrt{(r_0+3)/(2r_0)}$, $b_0=(2r_0a)^{-1}$. The normalized vectors $(a,(1\pm2i)b_0)$ have Bloch coordinates $(1,\pm2,3)/r_0$. Their absolute Pauli data agree, but the unique signed permutation relating these coordinates has determinant $-1$.
+
+To see the role of orientation, write $\sigma_0=X,\sigma_1=Y,\sigma_2=Z$. Conjugation permutes the three axes up to signs. The identity $XYZ=iI$ forces the signed permutation to have determinant $+1$. Conversely, the prescribed images of the $X$ and $Z$ labels are two distinct nonzero binary vectors, hence a symplectic basis. A one-qubit Clifford realizes this basis change. Conjugation by a Pauli corrects the two signs independently, and the $Y$ sign is then forced. The three expectations together with the trace determine the density matrix by Pauli expansion. This addresses a qubit version of the inexact-conversion question in \cite[Sec.~7, question 2]{bev}. The theorem does not determine the optimal subunit rates.
+
+\section{A quantitative Clifford overlap bound}
+For $N$ input qubits $x=\bigotimes_i\psi_i$ and product target $y=\bigotimes_i\phi_i$, put
+\[
+ d(u,v)=-\log\max_{L\in\Cl_1}|\langle v|L|u\rangle|,
+ \qquad D=\min_\pi\sum_i d(\psi_i,\phi_{\pi(i)}).
+\]
+The maximum exists since the Clifford action on Pauli operators has finite image and determines the conjugated projector. If the maximum were zero, every Pauli term in the expansion of $\ket{v}\bra{u}$ would have zero transition amplitude between $u$ and $v$, which is impossible. Thus $d$ is finite, nonnegative and zero exactly on the same projective orbit. The permutation minimum is attained. Assume $0<\delta\le1$ and that each input has two distinct Bloch axes whose squared coordinates are each at least $\delta$. Target factors in this section may include stabilizers. Set
+\[
+ b=-\tfrac1{16}\log(1-\delta^2(1-2^{-1/2})),\quad C=568620,\quad h=b/(b+C/2).
+\]
+The convention $\delta\le1$ also covers the empty product. A Clifford $U$ induces a symplectic map $S$ on $E=(\F^2)^N$ by conjugation of Hermitian Pauli strings up to sign. Write $s$ for its minimum rank distance to $D_{\rm loc}\Pi$, where $\Pi$ permutes sites and $D_{\rm loc}$ is an invertible block diagonal matrix with two-by-two blocks. Over $\F$ every invertible two-by-two block has determinant one and hence is symplectic. For $N=0$, $s=D=0$ and the overlap and all bounds equal one for arbitrary finite $b,h$.
+
+\begin{thm}\label{overlap}
+For every $N$ and every $U\in\Cl_N$,
+\[
+ |\langle y|U|x\rangle|\le \min\{2^{-bs/C},\,2^{-D+s/2}\}\le 2^{-hD}.
+\]
+\end{thm}
+
+Let $J_0$ be the matrix of the symplectic form in site order, with blocks
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. Let $P_A$ retain the sites of $A$ and erase the other coordinates. Set
+\[
+ Q_A=S^{-1}P_A S,\qquad B_A=J_0 Q_A=S^T J_0 P_A S,\qquad
+ r=\max_{A,\ I\cap H=\varnothing}\rk (B_A)_{I,H}.
+\]
+Subscripts here select whole sites. The same maximum results with $Q_A$.
+
+\begin{lem}\label{purity}
+$|\langle y|U|x\rangle|\le2^{-br}$.
+\end{lem}
+\begin{proof}
+Independently pick one axis per input site with probabilities given by its squared Bloch coordinates. Put the chosen site-supported labels into the columns of $V$. For any Pauli label, its squared input expectation is exactly its probability of lying in $\operatorname{im}V$. If $\rho_A$ is the reduction of $Ux$ to $A$, Pauli orthogonality yields
+\[
+ \tr\rho_A^2=\E\,2^{\dim(L\cap E_A)-|A|}
+             =\E\,2^{-\rk(V^T B_A V)/2},\qquad L=S\operatorname{im}V.
+\]
+Indeed, $L$ is Lagrangian. Inside $E_A$ the symplectic orthogonal of $P_A L$ equals $L\cap E_A$, which lies in $P_A L$. The restricted form therefore has rank $2(|A|-\dim(L\cap E_A))$. Pulling back along the surjection from the column coordinates preserves rank.
+
+Fix a maximizing triple $A,I,H$. At every site use two axes of probabilities at least $\delta$ as a basis. The local changes of basis preserve the cross rank. Split the cross matrix by the two row-axis choices and the two column-axis choices. After padding each of these four scalar matrices by zeros, their sum is the original matrix in the chosen basis. Rank subadditivity gives one slice of rank $q\ge r/4$. This slice has one row per row site and one column per column site. Choose $q$ independent rows and then $q$ independent columns on those rows. This gives an invertible minor whose $2q$ prescribed axes are on distinct sites.
+
+Reveal the row axes first. If $l$ prescribed rows are hit, these are independent on the $q$ columns, so choose $l$ columns on which those rows form an invertible minor. This choice only uses row information. Given that information, the selected columns are independent samples and every specified axis still has probability at least $\delta$. If $j$ of those axes are hit then $\rk(V^T B_A V)\ge j$. For $z=2^{-1/2}$, multiplying the factors $1-p(1-z)$ for independent hits of probability $p$ first on the columns and then on the rows gives
+\[
+ \tr\rho_A^2\le\E(1-\delta(1-z))^l\le(1-\delta^2(1-z))^q .
+\]
+Reshape $Ux$ as the amplitude matrix $R$ for this cut, so $\rho_A=RR^\dagger$. For a normalized target $u\otimes v$ the squared overlap is at most $\|R^\dagger u\|_2^2=\bra{u}\rho_A\ket{u}$ by Cauchy--Schwarz. Another Cauchy--Schwarz inequality gives $|\bra{u}\rho_A\ket{u}|^2\le\tr\rho_A^2$. Taking the fourth root and using $q\ge r/4$ gives the factor $1/16$ in $b$.
+\end{proof}
+
+\begin{lem}\label{diag}
+If every disjoint-site cross block of a binary matrix has rank at most $k$, the matrix differs from a site-block diagonal matrix by rank at most $9k$.
+\end{lem}
+\begin{proof}
+Here is the Schur-complement argument one pivot at a time. If $M$ is already block diagonal, stop. Otherwise choose an off-site nonzero entry $M_{u,v}=1$. Subtract $M_{:,v}M_{u,:}$, a rank-one change, then zero all rows and columns at both pivot sites. This last step costs at most four scalar rows and four scalar columns.
+
+For any disjoint cross block of the remainder, first remove these zeroed sites. Adjoin the pivot row site to its row sites and the pivot column site to its column sites in the original matrix. The enlarged block still uses disjoint sites. The rank-one subtraction strictly reduces rank because each new column belongs to the old column space and vanishes on row $u$, whereas the old column $v$ did not. Restricting back cannot increase rank. Thus every remaining disjoint cross rank is at most $k-1$, and $k=0$ already forces block diagonality. Induction costs at most $9k$ in total. The same argument for blocks of width $p$ costs $(1+4p)k$.
+\end{proof}
+
+\begin{lem}\label{boolean}
+$s\le Cr$.
+\end{lem}
+\begin{proof}
+Each $Q_A$ is a symplectically self-adjoint idempotent. By Lemma~\ref{diag} approximate it by a block diagonal $B$ with error of rank $k\le9r$. Then
+\[
+ \rk(B^2-B)\le3k,\qquad \rk(B+J_0^{-1}B^TJ_0)\le2k.
+\]
+Each block in the second expression equals the trace of the corresponding block of $B$ times the identity. Hence at most $k$ blocks have nonzero trace, and at most $3k$ fail idempotence. For a trace-zero block $\left(\begin{smallmatrix}a&b'\\c'&a\end{smallmatrix}\right)$ the off-diagonal entries of its square vanish. Idempotence forces $b'=c'=0$. Replacing each block by its upper-left entry times the identity therefore costs at most $2(k+3k)$ in additional rank. This gives a site projection within rank $9k$ of $Q_A$. Identifying sets with indicator vectors, we have a function $f$ with
+\[
+ \rk(Q_x-P_{f(x)})\le L=81r\quad\text{for all }x.
+\]
+
+Write $d_H$ for unnormalized Hamming distance. Additivity gives
+$d_H(f(x+y),f(x)+f(y))\le3L/2$. For an output bit with average failure probability $\eta$ over uniform independent $x,y$, put $g=(-1)^{f_i}$. With normalized Walsh coefficients,
+\[
+ 1-2\eta=\E g(x)g(y)g(x+y)=\sum_a\widehat g(a)^3\le\max_a\widehat g(a).
+\]
+Indeed, Fourier inversion gives the cubic identity and Parseval gives $\sum_a\widehat g(a)^2=1$. Thus a linear bit differs from this bit with probability at most $\eta$. Collect the linear bits in $F$. Summing the bitwise estimates gives $\E d_H(f,F)\le3L/2$. For every fixed $x$ and every $y$,
+\[
+ d_H(f(x),F(x))\le 3L/2+d_H(f(x+y),F(x+y))+d_H(f(y),F(y)).
+\]
+Translation preserves the uniform law of $y$, so the left side is at most $9L/2$ for every $x$. Since $\rk(P_u-P_v)=2d_H(u,v)$, this gives $\rk(Q_x-P_{F(x)})\le K=10L$.
+
+Products are coordinatewise. As $Q_{xy}=Q_xQ_y$,
+$d_H(F(xy),F(x)F(y))\le3K/2$. A row $a$ of weight at least two has nonzero bilinear defect $B(x,y)=x^T(\operatorname{diag}(a)+aa^T)y$. Choose $u,v$ with $B(u,v)=1$. The four values at $\{x,x+u\}\times\{y,y+v\}$ sum to one over $\F$, so averaging bounds the failure probability below by $1/4$. There are at most $6K$ such rows. Zeroing them gives a partial copying map $G$ with rank error at most $13K$ for the projections. Apply it to the indicator of the inputs never copied. Its image is zero, whereas the conjugated projection has rank twice the number of these inputs. Thus at most $13K/2$ are missing. Retain one copy of every represented input and fill the remaining slots bijectively. This construction uses only the map $G$, so the resulting site permutation $\Pi$ satisfies
+\[
+ \rk(Q_x-\Pi^{-1}P_x\Pi)\le26K=260L\quad\text{for every }x.
+\]
+Let $M=S\Pi^{-1}$. Its commutator with $P_x$ equals $S(Q_x-\Pi^{-1}P_x\Pi)\Pi^{-1}$, up to sign. For disjoint sets $I,H$, take $x$ to indicate $I$. The $I,H$ block of $P_x M-M P_x$ is precisely $M_{I,H}$, so its rank is at most $260L$. Lemma~\ref{diag} gives a block diagonal approximation $D_{\rm loc}$ within rank $j\le9\cdot260L$. Since $M$ is invertible, $2N-\rk D_{\rm loc}\le j$. Each singular block accounts for at least one unit of this deficit. Replacing all such blocks by identities adds at most $2j$. Right multiplication by $\Pi$ preserves rank, giving $s\le27\cdot260\cdot81r=568620r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{overlap}]
+The first bound follows from Lemmas~\ref{purity} and~\ref{boolean}. Choose a local Clifford times permutation $W$ attaining $s$ and put $R=UW^\dagger$. Its symplectic action $T$ satisfies $\rk(T-I)=s$. For every $v\in F=\ker(T-I)$, conjugation of $R$ by the Hermitian Pauli $P_v$ gives a scalar multiple of $R$. In the expansion $R=\sum_a c_a P_a$ with $c_a=2^{-N}\tr(P_a R)$ this same scalar equals $(-1)^{[v,a]}$ for every $a$ with $c_a\ne0$. Fix any one such label $a_0$. Every other such label satisfies $a+a_0\in F^\perp$. The symplectic form is nondegenerate, so $\dim F^\perp=s$ (compare \cite{weyl}). Normalized trace orthogonality gives $\sum_a|c_a|^2=1$ and Cauchy--Schwarz gives $\sum_a|c_a|\le 2^{s/2}$. Each $P_a W$ is a true local Clifford times a permutation, hence has amplitude at most $2^{-D}$. The triangle inequality gives the second bound. For $s\ge CD/(b+C/2)$ the first exponent yields $2^{-hD}$, and for $s\le CD/(b+C/2)$ the second one does.
+\end{proof}
+
+\section{From Clifford overlap to physical conversion}
+Consider $N$ input and $M$ output qubits. For the rest of this section $\Lambda$ denotes either an SO success map or a whole CSP channel. Apply $\Lambda$ to the first half of the normalized Bell vector $2^{-N/2}\sum_z\ket{z}\ket{z}$. Its Choi operator is a sum of normalized pure stabilizer projectors $s_js_j^\dagger$ with nonnegative weights $w_j$. This follows for SO from the free Bell input and branch refinement and for CSP directly from complete preservation \cite{csp}. Trace nonincrease on the Bell input gives $\sum_j w_j\le1$. Order the output before the input reference and put
+\[
+ K_j=\sqrt{w_j2^N}\,\operatorname{unvec}(s_j),
+ \qquad \operatorname{unvec}(s)_{u,v}=s_{u,v}.
+\]
+Comparing Choi entries on each input matrix unit gives $\Lambda(X)=\sum_j K_j X K_j^\dagger$. For normalized $x$ define $p_j=\|K_jx\|_2^2$. Trace nonincrease on $x$ gives $\sum_j p_j\le1$. In particular $J=\sum_j |\langle y|K_j|x\rangle|^2$. We use this decomposition only for analysis.
+
+To avoid confusion with the cross rank, denote the log Schmidt rank of $s_j$ by $r_j$. The stabilizer normal form gives $0\le r_j\le\min(M,N)$ and
+\[
+K_j=\sqrt{w_j2^{N-r_j}}\,U_M
+(\ket{0^{M-r_j}}\bra{0^{N-r_j}}\otimes I_{2^{r_j}})V_N .
+\]
+Here the frozen wires are first on both sides. Conjugating by wire permutations gives the equivalent convention with the frozen wires last. To obtain the form, map the stabilizers confined to each party to local $Z$ generators. After factoring out these frozen qubits, the remaining marginals are maximally mixed by the stabilizer projector formula. The joint labels on the remaining qubits form the graph of a symplectic isomorphism, since each coordinate projection has trivial kernel. Undoing it on one party and correcting signs by a Pauli leaves $r_j$ Bell pairs \cite{fattal}. Explicitly the resulting vector is
+\[
+ 2^{-r_j/2}\sum_{z\in\F^{r_j}}\ket{0^{M-r_j},z}\ket{0^{N-r_j},z}.
+\]
+The two embeddings of these $2^{r_j}$ basis vectors are isometries, so the unvectorized matrix has rank exactly $2^{r_j}$. Unvectorizing a local action $U\otimes W$ sends $A$ to $UAW^T$. The transpose $W^T$ is Clifford. This proves the coefficient including the input normalization.
+
+For an individual term put $k=M-r_j$. Throughout the conversion bounds assume a separated input as in Theorem~\ref{overlap} and fix $1/2\le g<1$ bounding the squared stabilizer fidelities of all actual targets $\phi_i$. This includes the maximum when there is at least one target. For a normalized qubit with Bloch vector $v$, that fidelity is $(1+\max_i|v_i|)/2$, by maximizing over the two eigenstates of each Pauli.
+
+The branch image is fixed by the projector $P$ onto the output code with $k$ constraints. In standard coordinates this projector averages the $Z$ strings on the frozen register. Conjugating by $U_M$ yields a signed Pauli average with an injective linear label map from $\F^k$. The two projections of that map onto the $X$ and $Z$ coordinates have ranks summing to at least $k$. Choose the larger and retain a basis of its coordinate functionals. These give $q\ge k/2$ bits at different sites. Uniform group labels project uniformly onto $\F^q$ by surjectivity, so the bits are independent and fair. Each retained bit equal to one forces a nonidentity Pauli at its site and contributes at most $2g-1$ in expectation modulus. Averaging gives
+\[
+ \langle y|P|y\rangle\le\left(\frac{1+(2g-1)}2\right)^q
+ \le g^{k/2}.
+\]
+By Cauchy--Schwarz, $|\langle y|K_j|x\rangle|^2\le p_j g^{k/2}$. In particular $M>N$ implies $J\le g^{(M-N)/2}$, since $k\ge M-N$.
+
+For $M\le N$, let $D_0$ be the minimum cost of matching each target to a distinct input. Pad the output on the left by $N-M$ zero qubits. Apart from its scalar, the padded Kraus operator equals
+\[
+(I_{2^{N-M}}\otimes U_M)
+  (\ket{0^{N-r_j}}\bra{0^{N-r_j}}\otimes I_{2^{r_j}})V_N .
+\]
+This padding is an isometry, so it preserves the transition amplitude when applied to the target as well. Expand the middle projector as a uniform average of $Z$ strings. Each term after restoring both Cliffords has amplitude at most $2^{-hD_0}$ by Theorem~\ref{overlap}, since padding costs are nonnegative. At $k\le K$ the squared scalar is $w_j2^{N-M+k}\le w_j2^{N-M+K}$. At $k>K$ use $p_jg^{(K+1)/2}$. Summing gives, for every integer $K\ge0$,
+\begin{equation}\label{split}
+ J\le 2^{N-M+K-2hD_0}+g^{(K+1)/2}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For distinct orbits $d=d(\psi,\phi)>0$. With $N=n,M=m\le n$ we have $D_0=md$. If $\Delta=(1+2hd)m-n>0$, take $K=\lfloor\Delta/2\rfloor$. Then $K-\Delta\le-\Delta/2$ and $K+1>\Delta/2$, giving $J\le2^{-\Delta/2}+g^{\Delta/4}$. If $m>n$, discard down to $n$ targets, which can only increase this score. Write $u=1/(1+2hd)$. For every fixed $a>u$ the bound is exponentially small, uniformly at all $m\ge an$, since replacing $m$ by $\min(m,n)$ gives $\Delta\ge((1+2hd)\min(a,1)-1)n$. The factor two in a sum of two exponentials is absorbed by reducing the exponent for sufficiently large $n$.
+
+For every $a'>u$, choose $a$ strictly between $u$ and $a'$. Eventually $\lfloor a'n\rfloor\ge an$, so $a'$ is excluded. Thus the supremum is at most $u<1$ without an attainment assumption. Apply the argument in both directions and use the larger threshold and smaller decay exponent. For identical orbits local gates achieve one and the long-output code bound excludes every greater rate. Since each directional rate is at most one, their product is one exactly when both are one. For bounded reports from finite SO instruments the preceding threshold reduction gives the same exponential bound for $J_{\rm rep}$ on the same range of lengths, with the same supremum bound.
+\end{proof}
+
+\section{Matching and catalysis}
+\begin{cor}\label{matching}
+Assume the input separation condition of Theorem~\ref{overlap} and $1/2\le g<1$ with $F_{\rm stab}(\phi_i)\le g$ for every actual target qubit, using squared fidelity. For either operation class let $J^*$ be the supremum of its achievable scores for the given finite task. With $\ell=-\frac12\log g$, for $M\le N$ we have
+\[
+ \frac{\ell}{1+\ell}\big(2hD_0-(N-M)\big)_+
+ \le -\log J^*\le 2D_0.
+\]
+\end{cor}
+\begin{proof}
+A minimizing injection is attained since there are finitely many assignments. Permute the chosen inputs into the retained slots, discard the rest and apply an optimal one-qubit Clifford in each retained slot. This deterministic protocol earns $2^{-2D_0}>0$. For $\Delta=2hD_0-(N-M)>0$, choose $K=\lfloor\Delta/(1+\ell)\rfloor$ in \eqref{split}. Both summands are at most $2^{-\ell\Delta/(1+\ell)}$.
+
+Now replicate both lists $t$ times. Combinatorially pad the base target list to length $N$ with dummy slots of cost zero. Extend an optimal injection of the replicated lists to a permutation using these slots. Counting its edges by their original endpoints gives a nonnegative integer matrix with every row and column sum $t$. For any $s$ rows, their $st$ edges land in columns with capacity $t$ each, so at least $s$ neighbors are needed for $t>0$. Hall's theorem gives a perfect matching on the positive entries. Subtract one copy of it and repeat. Each of the resulting $t$ matchings costs at least $D_0$, and replication of one optimal base matching gives equality. This use of zero-cost slots is separate from the physical padding above.
+
+For any fixed protocol of score $J$, $t$ independent copies have score $J^t$ and are allowed in the same class. For SO, compose the instruments on disjoint registers and accept only when all succeed. For CSP, use the complete preservation property with idle registers, together with wire swaps and composition. Thus $J^t\le2(2^{-\ell\Delta/(1+\ell)})^t$. Taking roots, then $t\to\infty$, bounds every $J$ before taking the supremum. If $\Delta\le0$ use $J\le1$. This proves the claim.
+\end{proof}
+
+\begin{cor}\label{hetero}
+Let $X,Y$ be fixed products of $a,b'$ nonstabilizer qubits, respectively, with $a,b'>0$. In either model $R(X\to Y)\le a/b'$. This upper bound is attained exactly when the normalized frequencies of the one-qubit Clifford orbits coincide. For unequal frequencies the supremum itself is strictly smaller.
+\end{cor}
+\begin{proof}
+Write $p,q$ for the two orbit distributions, and $v=\max_E(p(E)-q(E))$ for their total variation distance. The maximum is over subsets of their finite union of supports. Put $N=an$ and $M=b'm$. The code bound excludes all rates above $a/b'$. When $p=q$ and $M\le N$, the available count in every orbit dominates its requested count, so a matching inside each orbit gives exact conversion. This covers $m=\lfloor an/b'\rfloor$.
+
+Otherwise $v>0$. Suppose $R_0\le\min(N,M)$ targets are retained and matched injectively. Choose a maximizing $E$. At least $Np(E)-(N-R_0)$ matched inputs are in $E$, and at most $Mq(E)$ matched targets are in $E$. Hence the number of mismatches is at least
+\[
+ Nv-(N-R_0)-(M-N)_+ .
+\]
+Let $d_*>0$ lower-bound the positive cross-orbit costs in the two fixed lists. Take $\epsilon=\min(v/2,hd_*v/2)$. If $|M-N|\le\epsilon N$, discard to $R_0=\min(N,M)$. The remaining cost is at least $d_* Nv/2$, so $2hD_0-(N-R_0)\ge hd_*vN/2$. Corollary~\ref{matching} gives exponential decay. For $M-N\ge\epsilon N$ the code bound suffices. This proves a strict rate gap even allowing outputs longer than the input.
+\end{proof}
+
+\begin{cor}\label{catalysis}
+For the distinct qubit orbits of Theorem~\ref{main} and the unequal frequencies of Corollary~\ref{hetero}, an arbitrary independent auxiliary register of $o(n)$ qubits preserves exponential decay in the respective near-unit and near-full-length regions. The constants can be chosen before the size sequence, uniformly over the auxiliary states and protocols. With $O(n)$ qubits of catalyst and vanishing joint return error, the same upper bounds on reliable rates hold. With unrestricted catalyst size a stabilizer operation can supply an arbitrary pure target block exactly and return an independent catalyst with arbitrarily small trace distance.
+\end{cor}
+\begin{proof}
+For $k$ auxiliary qubits let $\tau$ be any density operator. The bound $\tau\le I=2^k(I/2^k)$ and positivity imply that the score with $\tau$ is at most $2^k$ times the score with $I/2^k$. The latter is a free mixture of computational basis states. In either direction of Theorem~\ref{main} the unassisted bound $2^{-cn}$ therefore becomes at most $2^{-cn/2}$ once $k\le cn/2$. In Corollary~\ref{hetero} use $N=an$ in place of $n$ throughout this estimate. Both size conditions hold eventually for each $k=o(n)$.
+
+For the second assertion let $\sigma$ be the subnormalized successful output, including the returned register. Require
+\[
+ e_n=\|\sigma-Y^{\otimes m}\otimes\tau\|_1\longrightarrow0 .
+\]
+Here $Y$ denotes a target projector. If $p=\tr\sigma$, then $|1-p|\le e_n$. For $p>0$, $\|\sigma-\sigma/p\|_1=1-p$. Thus this condition is equivalent to success tending to one and vanishing conditional trace distance on the joint system. The register must be returned jointly with the targets.
+
+Reuse the same register on $t$ independent input blocks, retaining all earlier outputs. Tensoring with a density operator preserves trace norm, while each successful map contracts it on Hermitian inputs. Induction by the triangle inequality bounds the total error by $te_n$. After discarding the catalyst the joint score is at least $1-te_n$. A rate strictly above the proved bound admits an exponential converse with exponent $c>0$ at a slightly smaller rate. For large $n$ the ratio $m/n$ remains in this forbidden range after repetition. The first argument gives
+\[
+  1-te_n\le 2^{k-ctn}.
+\]
+Fix $t$ with $ct>\limsup k/n$, then send $n\to\infty$. This excludes reliable conversion. The claim for linearly sized returning catalysts concerns reliable rates only.
+
+For the last assertion take a pure target block $Y$ on $m$ qubits, and let $Z$ be the all-zero projector on $m$ qubits. Put $B_j=Y^{\otimes j}\otimes Z^{\otimes(L-j)}$ and take the catalyst $\tau=L^{-1}\sum_{j=1}^{L}B_j$. Extracting the first block, shifting, and appending a zero block gives exactly $Y\otimes\tau'$ where $\tau'=L^{-1}\sum_{j=0}^{L-1}B_j$. Consequently $\tau-\tau'=(B_L-B_0)/L$, and the trace distance of the catalysts, also the joint return distance, is at most $1/L$. The construction uses $Lm$ catalyst qubits.
+\end{proof}
+
+\section{The local critical window}
+\begin{thm}
+Let $\psi_n,\phi_n$ be normalized qubits staying uniformly away from stabilizer rays. Equivalently, take fixed upper bounds $\mu<1$ on the absolute input Bloch coordinates and $g<1$ on the target stabilizer fidelities. At equal lengths $n\ge2$, without assistance, write $f_n=\max_{V\in\Cl_1}|\langle\phi_n|V|\psi_n\rangle|^2$, $D'=-n\log f_n$. For every fixed real $p>0$ there is $A>0$ depending only on $p$ and the separation, such that in either model
+\[
+2^{-D'}\le J_n^*\le 2^{-D'}\left[2^{A D'(D'+\log n)^2/n}+7n^{-p}\right].
+\]
+In particular $J_n^*/f_n^n\to1$ when $D'=o(n^{1/3})$. If $n(1-f_n)\to\alpha\in[0,\infty]$, then $J_n^*\to e^{-\alpha}$.
+\end{thm}
+\begin{proof}
+We use $D'$ for the squared-fidelity cost, so here $D'=2D_0$. The two smaller squared input coordinates sum to at least $1-\mu^2$, giving $\delta=(1-\mu^2)/2$ and a uniform $b>0$. Set
+\[
+ H=D'+(p+2)\log n,\quad K=\left\lceil\frac{2H}{-\log g}\right\rceil,\quad
+ S_0=\left\lceil\frac{C(K+H)}{2b}\right\rceil .
+\]
+Branches with $k>K$ have scores at most $p_j g^{(K+1)/2}$, hence total at most $2^{-H}$. After removing its scalar, a branch is $B=\Pi U$ with $\Pi$ a code projector and $U$ Clifford. For $k\le K$ and symplectic distance $s>S_0$ of $U$, expand $\Pi$ as a signed Pauli average. Left multiplication by each Pauli leaves the binary action unchanged. Thus Theorem~\ref{overlap} bounds these branches together by $2^K2^{-2bS_0/C}\le2^{-H}$, using $\sum_jw_j\le1$.
+
+For each remaining branch fix $x=\psi_n^{\otimes n}$ and $y=\phi_n^{\otimes n}$. On this input write
+\[
+ Bx=\sum_j c_j P_j W x ,
+\]
+where $P_j$ are Hermitian Paulis and $W$ is one fixed site permutation followed by a product of local Cliffords for the branch. The expansion of $UW^\dagger$ has absolute coefficient sum at most $2^{s/2}$ and lies on an affine support of dimension $s$. The projector average multiplies by Paulis from a $k$-dimensional subspace, absorbing the multiplication phases into $c_j$. The new labels therefore lie in an affine space of dimension at most $S_0+K$ and $\sum_j|c_j|\le2^{S_0/2}$. Set $\theta=\sqrt{(1+\mu)/2}<1$ and
+\[
+ L=\left\lceil\frac{2(H+K+S_0)}{-\log\theta}\right\rceil .
+\]
+
+Start with no excluded sites. While the difference space restricted to the remaining sites contains a nonzero word of site weight below $L$, exclude the remaining support of that word. The kernel of restriction strictly grows at each step, so the final excluded set $E$ has size at most $(S_0+K)L$. Group the terms by agreement of labels outside $E$. Within each group the vectors $P_jWx$ share a common factor outside $E$.
+
+Across groups at least $L$ sites differ. At each such site the candidate vectors $u,v$ differ by a nonidentity Pauli up to phase, so $|\langle u|v\rangle|\le\mu$. For a normalized target $w$, the reflection $2\ket{w}\bra{w}-I$ is unitary, giving
+\[
+  2|\langle u|w\rangle\langle w|v\rangle|\le 1+|\langle u|v\rangle|.
+\]
+Taking products bounds cross-group overlaps by $\mu^L$ and the product of the two target amplitude moduli by $\theta^{2L}$.
+
+Let $z$ be the weighted sum of the group containing the individual term of largest target amplitude modulus before weighting, and set $v=Bx-z$. Every term outside this group has amplitude modulus at most $\theta^L$. Indeed, its square is bounded by its product with the maximum. Hence
+\[
+ |\langle y|v\rangle|\le2^{S_0/2}\theta^L,\quad
+ |\langle z|v\rangle|\le 2^{S_0}\mu^L,\quad
+ |\langle y|z\rangle|^2\le f_n^{n-|E|}\|z\|^2 .
+\]
+The last inequality follows by factoring the weighted sum within the group as an arbitrary vector on $E$ times the common normalized product outside $E$. The latter contributes at most $f_n^{n-|E|}$ in squared overlap. In particular $\|z\|^2\le\|Bx\|^2+2^{S_0+1}\mu^L$. Also $\|z\|\le2^{S_0/2}$. When expanding the squared amplitude of $z+v$, the mixed term and the squared amplitude of $v$ cost at most $3\cdot2^{S_0}\theta^L$ together. Since $\mu\le\theta$, the norm correction costs at most another $2\cdot2^{S_0}\theta^L$. Thus
+\[
+ |\langle y|Bx\rangle|^2\le
+ f_n^{(n-(S_0+K)L)_+}\|Bx\|^2+5\cdot2^{S_0}\theta^L .
+\]
+Multiply by the squared Choi scalar $w_j2^{k_j}$. The main term now contains $p_j$, so use $\sum_j p_j\le1$. The error uses $2^{k_j}\le2^K$ and $\sum_j w_j\le1$. Adding the other two branch classes gives
+\[
+ J\le 2^{-D'+D'(S_0+K)L/n}+5\cdot2^{K+S_0}\theta^L+2\cdot2^{-H}.
+\]
+The definition of $L$ gives $2^{K+S_0}\theta^L\le 2^{-H}$. Since $H\ge1$, the ceiling formulas give $(S_0+K)L\le A_0 H^2$ with $A_0$ uniform in both states. Use $H\le(p+2)(D'+\log n)$ and $7\cdot2^{-H}=7\cdot2^{-D'} n^{-(p+2)}$ to obtain the stated bound with $A=A_0(p+2)^2$. A tensor product of optimal local Cliffords achieves $f_n^n=2^{-D'}$.
+
+When $D'=o(n^{1/3})$, also $\log n=o(n^{1/3})$, so the relative upper bound tends to one. If $n(1-f_n)\to\alpha<\infty$, then $f_n^n\to e^{-\alpha}>0$. In particular $D'=-\log(f_n^n)$ stays bounded, giving the claimed limit including $\alpha=0$. If instead $n(1-f_n)\to\infty$, Corollary~\ref{matching} gives
+\[
+ J_n^*\le (f_n^n)^{h\ell/(1+\ell)}
+ \le \exp\!\left(-\frac{h\ell}{1+\ell}\,n(1-f_n)\right)\longrightarrow0.
+\]
+\end{proof}
+
+\clearpage
+\section*{Guide to the formal statements}
+Names in the table belong to \texttt{QuantumPhase3.Rigidity}, except that \texttt{Common.pureJ\_trace} belongs to \texttt{QuantumPhase3.Common}. The two operation classes are \texttt{Mode.SO} and \texttt{Mode.CSP}. The symbol $J$ denotes the full, probability-weighted score. The rate is a supremum and the Choi decomposition is used only inside inequalities. The accompanying statement index prints the types of numerical literals to distinguish natural powers from real exponents.
+
+\medskip
+\noindent{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\toprule
+Claim & Lean declarations\\
+\midrule
+Operational criterion & \texttt{reliable\_iff}, \texttt{rate\_SO}, \texttt{Common.pureJ\_trace}\\
+Finite reports & \texttt{thresholdScore}, \texttt{variableYield}, \texttt{thresholdAllowed}, \texttt{fixedReportScore}, \texttt{reportConditional}\\
+SO yield thresholds & \texttt{yieldAchievable\_iff}, \texttt{yieldRate\_eq}, \texttt{yieldRateCutoff}, \texttt{yieldTwoWayStrong}, \texttt{yieldBlockStrong}\\
+Projective orbits & \texttt{orbit\_iff\_rotation}, \texttt{mirrorDifferent}\\
+Cut calculation & \texttt{purityRankIdentity}, \texttt{cliffordPurityBound}\\
+Rank and permutation & \texttt{disjointSiteApproximation}, \texttt{simultaneousCuts}, \texttt{symplecticRigidity}\\
+Clifford overlap & \texttt{affineSupport}, \texttt{cliffordMatrix}, \texttt{cliffordOverlap}\\
+Empty product & \texttt{secondBound\_half}, \texttt{decayPositiveIff}, \texttt{emptyLogBreak}, \texttt{emptyOverlap}, \texttt{overlapOnDomain}\\
+Choi decomposition and score bounds & \texttt{schmidtNormalForm}, \texttt{physicalDecomposition}, \texttt{longerBound}, \texttt{splitBound}\\
+Rate classification & \texttt{splitAtHalf}, \texttt{splitAtBalance}, \texttt{absorbTwo}, \texttt{strictRate}, \texttt{reversibleIff}, \texttt{twoWayStrong}\\
+Heterogeneous products & \texttt{repeatedCost}, \texttt{optimalSandwich}, \texttt{fullMatchExact}, \texttt{fullLengthBound}, \texttt{blockClassification}, \texttt{unequalProfileRate}\\
+Independent assistance & \texttt{expBlock\_one}, \texttt{expBlock\_length}, \texttt{sublinearBlocks}, \texttt{sublinearQubitGap}, \texttt{sublinearProfileGap}\\
+Catalyst return & \texttt{reliableReturnIff}, \texttt{linearCatalyst}, \texttt{catalystClassification}, \texttt{unrestrictedBorrow}\\
+Critical window & \texttt{shortExpansion}, \texttt{packetBound}, \texttt{windowCutsExist}, \texttt{uniformWindow}, \texttt{relativeWindowLittleO}, \texttt{zeroEndpoint}, \texttt{finiteEndpoint}, \texttt{infiniteEndpoint}\\
+\bottomrule
+\end{tabular}\par}
+
+\begin{thebibliography}{9}
+\bibitem{bev} M. Beverland, E. Campbell, M. Howard and V. Kliuchnikov.
+\href{https://arxiv.org/abs/1904.01124}{Lower bounds on the non-Clifford resources for quantum computations}.
+\bibitem{fattal} D. Fattal et al. \href{https://arxiv.org/abs/quant-ph/0406168}{Entanglement in the stabilizer formalism}.
+\bibitem{csp} A. Heimendahl, M. Heinrich and D. Gross.
+\href{https://arxiv.org/abs/2011.11651}{The axiomatic and the operational approaches to resource theories of magic do not coincide}.
+\bibitem{weyl} T. Pllaha et al. \href{https://arxiv.org/abs/2006.14040}{Un-Weyl-ing the Clifford Hierarchy}.
+\end{thebibliography}
+\end{document}
