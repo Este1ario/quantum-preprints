@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{123C53}
+\definecolor{sea}{HTML}{006B62}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Five-qubit stabilizer fidelity}
+\fancyhead[R]{\small\color{ink}16 December 2026\quad /\quad Preprint}
+\fancyfoot[C]{\small\thepage}
+\begin{document}
+\noindent{\color{sea}\sffamily\footnotesize\bfseries QUANTUM INFORMATION \quad / \quad RESEARCH MANUSCRIPT}\par
+\vspace{4pt}
+\noindent{\color{ink}\LARGE\bfseries Stabilizer alignment through five qubits\\[2pt]via two outcomes of a common basis\par}
+\smallskip
+\noindent{\small\itshape Preprint. Research and writing assisted by OpenAI Codex.}\par
+
+\begin{abstract}
+Every five-qubit pure state has squared overlap greater than $177/1000$ with some stabilizer state. This exceeds $2^{-5/2}$ and implies stabilizer alignment through five qubits. Such a pure factor preserves multiplicativity of stabilizer fidelity and extent against an arbitrary pure state. The proof samples two distinct rays from a common stabilizer basis. Conditioning on their span produces the six signed Bloch coordinates of a pure logical qubit. Conditioning on the first ray gives identities at arbitrarily high degree. We combine these identities with joint moments through degree seven, computed from the Gross--Nezami--Walter stabilizer moment formula. An exact certificate checks a polynomial inequality on two continuous boxes using integer arithmetic.
+\end{abstract}
+
+\section{The threshold}
+A pure stabilizer state is a common eigenvector of a maximal commuting Pauli subgroup. All state vectors below are complex unit vectors. Write
+\[
+ F(\psi)=\max_{s\ \mathrm{stabilizer}}|\langle s|\psi\rangle|^2,\qquad
+ f_n=\min_{\psi\ \mathrm{on}\ n\ \mathrm{qubits}} F(\psi).
+\]
+\begin{theorem}\label{main}
+One has $f_5>177/1000>2^{-5/2}$.
+\end{theorem}
+
+Following Bravyi et al.~\cite{BBC}, a state is \emph{stabilizer-aligned} if
+$\langle\psi|\Pi|\psi\rangle\le 2^{j/2} F(\psi)$ for every rank-$2^j$ stabilizer code projector $\Pi$. A stabilizer code is a simultaneous eigenspace of commuting Pauli operators. Projecting and decoding a nonzero component gives a $j$-qubit state. A maximizing stabilizer ray for that state encodes back into a stabilizer ray. Consequently the code mass times $f_j$ is at most $F(\psi)$.
+
+\begin{cor}\label{cor}
+All pure states of at most five qubits are stabilizer-aligned. For any such $\phi$ and any finite-qubit positive operator $G$, write $h(G)=\max_s\langle s|G|s\rangle$ over stabilizer rays. Then
+\[
+       h(|\phi\rangle\langle\phi|\otimes G)=F(\phi)h(G).
+\]
+In particular, stabilizer fidelity and extent are multiplicative for any number of these factors together with one arbitrary finite-qubit pure state.
+\end{cor}
+\begin{proof}
+For $j\le 3$ use the small-code bound in \cite[Sec.~6]{BBC}. For $j=4$ the short moment test below gives $f_4>1/4$, and for $j=5$ use Theorem~\ref{main}. For the stronger assertion with $G$, a bipartite stabilizer is $(A\otimes B)|\Phi_{2^j}\rangle$ for Clifford encodings $A,B$ and a normalized Bell vector, with $j\le5$ \cite[Sec.~6]{BBC}. The squared norm of $A^\dagger\phi$ is at most $F(\phi)/f_j$ (set $f_0=1$). Likewise $\|B^\dagger G B\|_{\mathrm{op}}\le h(G)/f_j$, by testing a top eigenvector against its nearest logical stabilizer. Bell contraction gives at most $2^{-j}F(\phi)h(G)/f_j^2\le F(\phi)h(G)$. Product tests attain the bound.
+
+For extent, the square root of extent is the minimum coefficient $\ell_1$ norm in a stabilizer expansion. Its dual norm at $v$ is $\max_s|\langle s|v\rangle|$. Tensor the optimal dual witnesses. Their tensor product remains dual feasible by the fidelity identity, applied one small factor at a time. Tensoring primal expansions gives the reverse inequality.
+\end{proof}
+
+The result concerns arbitrary factors of the stated sizes. Larger factors can violate alignment, and extent is not multiplicative in general~\cite{Heim}. We do not determine the least size of a violation.
+
+\section{Two ways to condition the same sample}
+Set $D=2^n$. Choose a maximal unsigned commuting Pauli label space uniformly, then choose an ordered pair of distinct rays $s,t$ in its joint eigenbasis uniformly. Put
+\[
+       X=D|\langle s|\psi\rangle|^2,\quad Y=D|\langle t|\psi\rangle|^2,
+       \qquad z=(X+Y)/6 .
+\]
+Each stabilizer ray determines its unsigned label space uniquely. Given $s$, the other $D-1$ columns have total rescaled weight $D-X$. For all integers $k\ge0$,
+\begin{equation}\label{mean}
+                 \E[X^k(X+(D-1)Y-D)]=0.
+\end{equation}
+
+Alternatively condition on the two-dimensional span. The two eigenvalue characters agree on a codimension-one subgroup. Their span is its signed code, which encodes one qubit. A fixed such code has three maximal extensions, the three logical Pauli axes, with two orderings per axis. Each of these six pairs has the same probability. At nonzero projection mass, normalizing the projection of $\psi$ gives a pure logical state with Bloch vector $(r_1,r_2,r_3)$. Conditional on the code, $z$ is fixed and
+\[
+                   R=\frac{X-Y}{X+Y}
+    \quad\text{is uniform on the list}\quad (\pm r_1,\pm r_2,\pm r_3).
+\]
+At zero mass use any unit Bloch vector, since all positive-degree homogeneous terms used below vanish there. If $F(\psi)\le M/D$, every code satisfies
+\begin{equation}\label{cap}
+        \sum_j r_j^2=1,\qquad \frac1{\sqrt3}\le p=\max_j|r_j|\le1,
+        \qquad 0\le z\le\frac{M}{3(1+p)} .
+\end{equation}
+We construct a polynomial whose expectation is positive by moment identities, yet whose six-point average is negative throughout \eqref{cap}.
+
+\section{Mixed moments from the stabilizer moment operator}
+For $h\ge2$ let $\mathcal L_h$ consist of the $h$-dimensional subspaces $L$ of $\F^h\oplus\F^h$ containing the all-ones pair $\Omega$, with $|x|\equiv|y|\pmod4$ for $(x,y)\in L$. Here $|x|$ is binary weight. They are self-dual for the ordinary binary dot product by polarization. Write $A_L$ for the zero-one matrix with support $L$ and
+\[
+ m_L=\langle\psi^{\otimes h}| A_L^{\otimes n}|\psi^{\otimes h}\rangle,\qquad
+ Z_h=\prod_{i=0}^{h-2}(1+2^i/D),
+\]
+with tensor factors reordered by physical site. The stabilizer moment identity of Gross, Nezami and Walter~\cite[Thm.~5.3]{GNW} gives $Z_h\E X^h=\sum_L m_L$. It holds here even when $h-1>n$. No linear independence of the relation operators is needed.
+
+\begin{lemma}\label{joint}
+For $0<j<h$, fix any weight-$j$ word $u$ and put $e=(u,u)$. Then
+\[
+ Z_h\E[X^{h-j}Y^j]=
+       \frac{(D+2^{h-2})\sum_{L\ni e}m_L-\sum_L m_L}{D-1}.
+\]
+\end{lemma}
+\begin{proof}
+Conjugate the copies indicated by $u$ by the same uniform Pauli. The second ray now ranges uniformly over the original basis, including the first ray. At each physical site, averaging the Z bit restricts $L$ to $e^\perp$, and averaging the X bit takes the mean of its indicator and the translate by $e$. If $e\in L$ the operator is unchanged. Otherwise the result on all sites is $D^{-1}A_{L'}^{\otimes n}$ with $L'=(L\cap e^\perp)+\langle e\rangle$.
+
+For fixed $L'$ containing $e$, there are $2^{h-2}$ choices of a hyperplane $H\subset L'$ containing $\Omega$ and missing $e$. Each admits exactly one other extension in $\mathcal L_h$. Indeed $H^\perp/H$ is a binary symplectic plane. The quadratic form $(|x|-|y|)/2\bmod 2$ descends to it, since $\Omega\in H$, and its polarization is the dot product. The image of $e$ spans a singular line. Of two vectors pairing to one with $e$, exactly one has quadratic value zero since they differ by $e$. This gives the unique other extension. The total multiplier for $L'$ is thus $1+2^{h-2}/D$. Subtract the repeated-ray contribution with probability $1/D$ and normalize.
+\end{proof}
+
+\section{The six invariants through degree seven}
+Choose Hermitian Pauli representatives $P_v$ with $P_0=I$ and set $b_v=\langle\psi|P_v|\psi\rangle$. Use
+\begin{align*}
+ U&=D^{-1}\sum_v b_v^4,& V&=D^{-1}\sum_v b_v^6,\\
+ W&=\left\|D^{-1}\sum_v b_v^2(P_v\psi)^{\otimes2}\right\|^2,&
+ T&=\left\|D^{-1}\sum_v b_v^3 P_v\psi\right\|^2 .
+\end{align*}
+An additional invariant $Y_0$ is specified below. We give the orbit calculation to make the finite certificate reproducible.
+
+A doubly even binary code $C$ and a linear map $B$ preserving weight modulo four determine the relation $y\in C^\perp,\ x\in B(y+C)$. Use $B=I$ or $B=J$, where $J$ adds the all-ones word on the first six positions when their parity is odd. Independent permutations on the two sides preserve $m_L$. The representatives and orbit sizes are as follows. Digits specify supports, with zeros appended at higher orders.
+\begin{center}
+\small
+\begin{tabular}{@{}clcrrrr@{}}
+\toprule
+$m_L$ & generators of $C$ & $B$ & $h=4$ & $h=5$ & $h=6$ & $h=7$\\
+\midrule
+$1$ & none & $I$ &24&120&720&5040\\
+$U$ & 1234 & $I$ &6&150&2700&44100\\
+$V$ & none & $J$ & & &720&35280\\
+$W$ & 1234,3456 & $I$ & & &450&22050\\
+$T$ & 1237 & $J$ & & & &44100\\
+$Y_0$ & 1357,2367,4567 & $I$ & & & &900\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $h=2,3$ only the first row occurs with size $h!$. The dimensions of the defect codes and the counts of pairs of weight one on each side distinguish the rows at a fixed order. A pair of permutations preserves the relation precisely when it preserves the two defects $C,B C$ and induces matching permutations on $C^\perp/C$ after transport by $B$. The checker enumerates the two lists of induced maps separately, counts equal pairs, and divides $(h!)^2$ by their number. The orbit totals equal $\prod_{i=0}^{h-2}(1+2^i)$, the full count in \cite[Thm.~4.10]{GNW}. For a row of size $N$ with $k_j$ pairs of weights $(j,j)$ in its representative, $Nk_j/\binom hj^2$ relations in the row contain the fixed $e$ of Lemma~\ref{joint}.
+
+\paragraph{Evaluating the representatives.}
+On four positions the single weight-four check represents $D^{-1}\sum_v P_v^{\otimes4}$. At each physical site the matrix restricted to even words adds the identity and the full flip, and it kills odd words. Several orthogonal checks multiply these commuting positive operators. This proves the $U$ entry and positivity of $Y_0$, the expectation for the last row. Two checks meeting in two positions give $W$ by contracting the unshared positions. On six positions $D^{-1}\sum_v P_v^{\otimes6}$ implements $J$, since the Pauli Y phase selects odd words for the flip. This yields $V$.
+
+The row with a check meeting the flip in three positions gives
+\[
+       D^{-2}\sum_{v,w} b_v^3 b_w \langle\psi|P_v P_w|\psi\rangle^3.
+\]
+For anticommuting labels, $v\leftrightarrow v+w$ cancels terms at fixed $w$ since the imaginary phases reverse. For commuting labels put $u=v+w$. The factor $P_vP_w=\pm P_u$ retains the same sign upon cubing, giving the commuting part of $T$ after relabelling. The anticommuting part of $T$ vanishes by interchanging its two summation indices.
+
+\paragraph{Lower bounds.}
+Since $b_0=1$ and $\sum b_v^2=D$, two applications of Cauchy--Schwarz off the identity and projections onto $\psi^{\otimes2}$ and $\psi$ give
+\begin{equation}\label{low}
+ U\ge\frac2{D+1},\qquad V\ge\frac1D+\frac{(DU-1)^2}{D(D-1)},
+ \qquad W,T\ge U^2,\qquad Y_0\ge0.
+\end{equation}
+For $D=16$, the first two rows already imply
+$\E[(X-4)(2X^2-4X+1)^2]\ge445/289$ by substitution at $U=2/17$ (the coefficient of $U$ is positive). Thus $f_4>1/4$ by compactness, as used in Corollary~\ref{cor}.
+
+\section{The exact separating polynomial}
+For $D=32$ put $M=708/125$, so that $M/D=177/1000$. In increasing order of $h=0,\dots,7$, take the terms
+\[
+             z^hR^{2j}=\frac{(X+Y)^{h-2j}(X-Y)^{2j}}{6^h},
+       \qquad j\in\{0,2,3\},\quad 2j\le h
+\]
+in increasing order of $j$. Append the five terms
+\[
+              \frac{X^k(X+31Y-32)}{32\cdot 6^k},
+              \qquad k=7,8,9,10,11.
+\]
+These terms have zero expectation by \eqref{mean}, so only the first fourteen terms require joint moments. Define $P$ as the linear combination with the following integer coefficients, read row by row.
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+$-7000$&$-59529027$&$1754901638$&$-19246266456$\\
+$110824467008$&$-110391804478$&$-320098638999$&$644613205152$\\
+$410815068868$&$-1000000000000$&$-198482932368$&$-185948852993$\\
+$414979686529$&$319421615570$&$190883904345$&$-1000000000000$\\
+$1000000000000$&$712966417369$&$-756796670968$&\\
+\end{tabular}
+\end{center}
+
+\paragraph{Positive global expectation.}
+Expand each of the first fourteen terms by the binomial theorem and use Lemma~\ref{joint}. In $\E P=c+bU+vV+wW+tT+yY_0$, the last four coefficients are strictly positive. Replace their variables by the lower bounds in \eqref{low}. This gives a convex quadratic $B(U)$ with
+\[
+ B(2/33)=\frac{3394715513122061}{621287301195}>0,\qquad
+ B'(2/33)=\frac{16770740946777350144}{18826887915}>0.
+\]
+In particular $\E P>0$.
+
+\paragraph{Negative conditional expectation.}
+First average over the sign of $R$. The remaining polynomial $Q(z,R^2)$ is obtained simply by using $X=3z(1+R),\ Y=3z(1-R)$ and discarding the odd powers of $R$. For the ordered squares of the three Bloch components use
+\[
+ u_1=p^2,\qquad u_{2,3}=\frac{1-p^2\pm L\sqrt y}{2},\qquad
+ L=\min(3p^2-1,1-p^2),\quad 0\le y\le1.
+\]
+Indeed the difference of the two smaller squares is at most both $3p^2-1$ and $1-p^2$. Under \eqref{cap} put $z=M t/[3(1+p)]$, where $0\le t\le1$. The six-point mean of $P$, multiplied by $3(1+p)^{12}$, becomes
+\begin{equation}\label{poly}
+       (1+p)^{12}\sum_{i=1}^3 Q\big(Mt/[3(1+p)],u_i\big).
+\end{equation}
+On either branch of $L$ this is a polynomial of degrees at most $(12,12,3)$ in $(p,t,y)$. Indeed every $z^i R^{2j}$ has $2j\le i\le12$, and odd powers of $\sqrt y$ cancel.
+
+The following exact sign check completes the proof. Extend the two $p$ intervals slightly outwards, using the indicated polynomial branch on the entire extended box. The other two coordinates range over $[0,1]$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$L$& $10^9 p$ interval & certified leaves & maximum depth\\
+\midrule
+$3p^2-1$&$[577350269,707106782]$&365&19\\
+$1-p^2$&$[707106781,10^9]$&199&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity, the certificate uses the following deterministic recursion.
+\begin{enumerate}
+\item Map the $p$ interval affinely to the unit interval. Expand \eqref{poly} in the tensor Bernstein basis by replacing $x^i$ at degree $d$ with its coefficient list $\binom ji/\binom di$, $0\le j\le d$. Clear denominators by a positive factor.
+\item Accept a box if all coefficients are strictly negative. Otherwise bisect one coordinate, cycling through $p,t,p,t,y$ as a function of depth. For a line of Bernstein coefficients $b_i$ of degree $d$, the left child has coefficients $2^{-j}\sum_{i=0}^j\binom ji b_i$. Reverse the line, apply the same rule and reverse the result for the right child. Multiplication of each child by $2^d$ keeps the calculation integral.
+\item Both boxes terminate with the counts in the table. Each Bernstein basis is nonnegative and sums to one, proving strict negativity on the full continuous domain.
+\end{enumerate}
+Thus conditional expectations are negative on every code, contradicting the global expectation. Each pure state satisfies the strict bound, and compactness of the unit sphere gives the strict minimum in Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Reproduction and scope.}
+Run \texttt{python -B cap5\_strong.py} with Python 3.10 or later and assertions enabled. The file uses the standard library only. It checks the orbit counts, expected signs, exact lower bound and both Bernstein boxes. A separate smaller certificate, \texttt{cap5.py}, uses only the first additional identity ($k=7$) and proves $f_5>1131371/6400000>2^{-5/2}$. An alternative checker, \texttt{replay5.py}, uses exact rational interpolation for the stronger bound. The coefficient search is outside the proof. No numerical optimizer or rounding decision is required for verification. Neither certificate decides the six-qubit case.
+
+\begin{thebibliography}{9}
+\bibitem{BBC} S. Bravyi, D. Browne, P. Calpin, E. Campbell, D. Gosset and M. Howard.
+\href{https://arxiv.org/abs/1808.00128v2}{Simulation of quantum circuits by low-rank stabilizer decompositions}. Quantum \textbf{3}, 181 (2019).
+\bibitem{GNW} D. Gross, S. Nezami and M. Walter.
+\href{https://arxiv.org/abs/1712.08628v3}{Schur--Weyl duality for the Clifford group with applications}.
+See Theorems 4.10 and 5.3 in the linked version.
+\bibitem{Heim} A. Heimendahl, F. Montealegre-Mora, F. Vallentin and D. Gross.
+\href{https://arxiv.org/abs/2007.04363v3}{Stabilizer extent is not multiplicative}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,12 @@
 # 量子信息与稳定子复杂度
 
+## 2026 年 12 月 16 日
+
+- [稳定子保真度、魔态转换与近似稳定子秩](papers/2026-12-16-stabilizer-methods/README.zh-CN.md) · 三篇英文预印本、源码、复算程序及强加性证明附录。近似秩结论依赖文中列出的平面几何假设。
+- [魔态转换、可加性与仿射切片](papers/2026-12-16/) · 同日早期八份稿件。
+
+## 2026 年 12 月 15 日归档
+
 **2026 年 12 月 15 日 · 第二批预印本 · [本次发布](https://github.com/Este1ario/quantum-preprints/releases/tag/2026-12-15-pre.2) · [English](README.md)**
 
 合集共 **20 篇、224 页**。本次新增 11 篇、123 页。[第一批九篇](https://github.com/Este1ario/quantum-preprints/releases/tag/2026-12-15-pre)的 PDF 均保持不变。研究使用 OpenAI Codex 辅助，尚未经独立的人类同行评审。本版不声明整篇论文已通过 Lean 形式化验证。

@@ -1,8 +1,15 @@
 # Quantum information and stabilizer complexity
 
+## 16 December 2026
+
+- [Stabilizer fidelity, magic-state conversion and approximate rank](papers/2026-12-16-stabilizer-methods/) · Three preprints with sources and reproducible checks, plus a strong-additivity supplement. The rank bound is conditional on the stated planar input.
+- [Magic-state conversion, additivity and affine slices](papers/2026-12-16/) · Eight earlier manuscripts.
+
+## 15 December 2026 archive
+
 **15 December 2026 · Second preprint collection · [Release](https://github.com/Este1ario/quantum-preprints/releases/tag/2026-12-15-pre.2) · [中文目录](README.zh-CN.md)**
 
-The collection now contains **20 manuscripts (224 pages)**. Eleven PDFs are new. The [original nine PDFs](https://github.com/Este1ario/quantum-preprints/releases/tag/2026-12-15-pre) are preserved byte for byte. The manuscripts were developed with OpenAI Codex. They have not undergone independent human peer review. This release makes no claim of complete Lean verification.
+This release contains **20 manuscripts (224 pages)**. Eleven PDFs were new. The [original nine PDFs](https://github.com/Este1ario/quantum-preprints/releases/tag/2026-12-15-pre) are preserved byte for byte. The manuscripts were developed with OpenAI Codex. They have not undergone independent human peer review. This release makes no claim of complete Lean verification.
 
 ## New in this edition
 

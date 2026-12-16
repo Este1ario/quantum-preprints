@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{123C53}
+\definecolor{sea}{HTML}{006B62}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Approximate stabilizer rank}
+\fancyhead[R]{\small\color{ink}16 December 2026\quad /\quad Preprint}
+\fancyfoot[C]{\small\thepage}
+\begin{document}
+\noindent{\color{sea}\sffamily\footnotesize\bfseries QUANTUM INFORMATION \quad / \quad RESEARCH MANUSCRIPT}\par
+\vspace{4pt}
+\noindent{\color{ink}\LARGE\bfseries An anticommuting Pauli encoding for\\[2pt]approximate stabilizer rank\par}
+\smallskip
+\noindent{\small\itshape Preprint. Research and writing assisted by OpenAI Codex.}\par
+
+\begin{abstract}
+Assume the complex planar spectral and correlation statements specified below. For a unit $n$-qubit vector $v$ of stabilizer rank $r$ we obtain $|\langle T^{\otimes n}|v\rangle|^2\le r\,2^{-0.0052n}$. The construction uses commuting doubles of pairwise anticommuting Pauli operators. For every even-weight control difference, its phase ratio is a sum of two decorated swaps, each exchanging half as many qubits as the weight of the difference. A random binary code and two independent error randomizations then give the bound. Within a specified family of estimates, even ideal error removal leaves a ceiling below $0.037$ on the exponent.
+\end{abstract}
+
+\section{Statement and geometric input}
+Set $\omega=e^{i\pi/4}$, $T=(\ket0+\omega\ket1)/\sqrt2$ and $\theta_n=T^{\otimes n}$. Write $\chi(v)$ for the least number of pure stabilizer vectors in a complex linear expansion of $v$. These vectors may be entangled and nonorthogonal. Let $\chi_\epsilon(\theta_n)$ minimize this rank among vectors at Euclidean distance at most $\epsilon$, with free scaling. All logarithms below have base two unless written $\ln$.
+
+\begin{theorem}\label{main}
+Under the planar input below, for all $n\ge1$ and all $v$,
+\[
+ |\langle \theta_n|v\rangle|^2\le \|v\|^2\chi(v)2^{-0.0052n},
+ \qquad
+ \chi_\epsilon(\theta_n)\ge(1-\epsilon^2)2^{0.0052n}\quad(0\le\epsilon<1).
+\]
+\end{theorem}
+The exponent conjectured by Bravyi and Gosset~\cite{BG} is $-\log\cos^2(\pi/8)\simeq0.22845$. Recent approaches use arithmetic tensor geometry~\cite{ATG}. We build on the multi-control Bell construction and the projected-error analysis of Lu and Ding~\cite{LD}, who give $561/162500$ in this setting, and on moving wires between different rectangles as in Labib and Russo~\cite{LR}. We use independent free controls and anticommuting Pauli coordinates for their differences. The auxiliary parity of errors outside the difference support is essential.
+
+\paragraph{Planar input.}
+We use External Input 2.1 of \cite{LD}, based on \cite{ATG}. For complex tensors with sites in the Euclidean plane, let $W(S)$ be half the perimeter of the convex hull of a finite set of sites $S$, with the length convention for a segment. Assume a nonempty family of compatible real logarithmic costs $H$ on the whole plane, with $H(0)=-\infty$. Each adds on tensor products, is nonincreasing under local linear maps and is unchanged by trivial factors. A diagonal tensor sharing a $d$-valued label on $U\subset S$ has cost $W(U)\log d$. A two-site label is a wire. On a fixed positive-width set,
+\[
+ 2^{H(\sum_i X_i)/W(S)}\le\sum_i2^{H(X_i)/W(S)} .
+\]
+This follows by restricting a direct sum. If $I$ is a product of wires and $X$ has the same format with positive absolute Frobenius cosine $\gamma$ with $I$, assume
+\begin{equation}\label{cor}
+            \sup_H H(X)\ge H(I)-W(S)\log(\gamma^{-2}).
+\end{equation}
+All upper bounds below hold for every member of this family. The input combines the spectral and diagonal laws with the existence of a modular spectral plane and the shared-label correlation theorem. We do not prove these assertions here.
+
+\section{The encoding}
+Let $m$ be a multiple of 150 and put $q=m/2$, $h=m/30$ and $N=5m/3$. Let $c$ be a binary linear map from $h$ bits to the even-weight subspace of $\F^m$. We will choose $c$ below. Registers A and B each hold $q$ data qubits. A also holds $h$ control qubits, and O holds $m$ label qubits.
+
+Take $m$ pairwise anticommuting Hermitian Pauli operators $\Gamma_j$ on $q$ qubits, for instance the two strings $Z_1\cdots Z_{i-1}X_i$ and $Z_1\cdots Z_{i-1}Y_i$ for each $i$. Their binary pairing matrix is the all-ones matrix plus the identity, invertible for even $m$. Thus $P_j=\Gamma_j\otimes\Gamma_j$ commute and have independent labels. Write $P_e=\prod_j P_j^{e_j}$. Their eigenbasis $B_\xi$ is indexed by $P_e B_\xi=(-1)^{e\cdot\xi}B_\xi$. Completing the commuting generators to a symplectic basis gives one Clifford with these columns, fixing phases consistently.
+
+Adjoin $h$ plus states to an $m$-qubit input and use CNOTs to change the computational word $w$ to $\xi=w+c(a)$, where $a$ is the control. Copy this computational label into a fresh register and apply the basis Clifford to the copy. Send $B_\xi$ to AB, $\xi$ to O and $a$ to A. Remove the common normalization. Finally apply the local phases $\omega^{-|\xi|}$ at O and $\omega^{-|c(a)|}$ at A. We use these last maps only through local monotonicity of $H$. All preceding operations preserve the class of stabilizer columns up to scalars or zero.
+
+View the result as a matrix from the label to the outer registers. For input $Z^e\theta_m$ its control block $a$ and column $\xi$ are
+\[
+        (-1)^{e\cdot c(a)} P_e D_{c(a)}B_\xi,\qquad
+        D_c B_\xi=(-i)^{\sum_j c_j\xi_j} B_\xi ,
+\]
+where the exponent of $-i$ uses the ordinary integer sum.
+
+\begin{lemma}\label{swap}
+For a fixed difference $k$ put $l=c(k)$, $S=\operatorname{supp}(l)$ and $w=|S|$. Then
+\begin{equation}\label{ratio}
+ D_{c(a)}D_{c(a+k)}^\dagger =
+ P_{c(a)*l}\prod_{j\in S}
+     \left(\frac{1+i}{2}I+\frac{1-i}{2}P_j\right)
+\end{equation}
+with coordinatewise multiplication $*$. After the same local Clifford change of data coordinates on both sides, depending on $k$, the product is a linear combination of two swaps on $w/2$ qubits with local Pauli factors. The swapped part of an error $P_e$ is determined up to phase by $e|_S$ and the parity of $e$ outside $S$.
+\end{lemma}
+\begin{proof}
+Equation \eqref{ratio} follows one bit at a time. The selected labels span a nondegenerate symplectic subspace of dimension $w$ because $w$ is even. Identify it with the first $w/2$ qubits. Every outside label pairs to one with every selected generator. Its projection onto the selected subspace is the sum of all selected labels, proving the parity claim.
+
+For $J\subset S$ let $Q_J=i^{\binom{|J|}{2}}\prod_{j\in J}\Gamma_j$ in increasing order. These are Hermitian representatives of all Paulis on the selected qubits. Apart from a common phase and the factor $2^{-w/2}$, the coefficient of $Q_J\otimes Q_J$ is
+$(-i)^{|J|}(-1)^{\binom{|J|}{2}}$, equal to 1 or $-i$ according to parity. The sum with unit coefficients and the stated normalization is the swap by Hilbert--Schmidt completeness. Inserting $(-1)^{|J|}$ is conjugation on one side by $Q_S$. Decomposing the parity function in these two characters proves the result.
+\end{proof}
+
+\section{Randomization and the discarded coordinates}
+Assume for now that
+\[
+ \psi=\sum_{e\in\F^N}\alpha_e Z^e\theta_N,\quad
+ \alpha_0=1,\quad \sum_{e\ne0}|\alpha_e|^2\le1/100.
+\]
+These error vectors are orthonormal. Apply a random tensor power pattern $J^b$ with $J=(X+Y)/\sqrt2$ a Clifford fixing $T$ and negating $ZT$. This multiplies each word by $(-1)^{b\cdot e}$. Uniformly permute the $N$ positions. Retain $m$ positions, writing $e^*$ for their bits. Of the remaining positions project $8m/25$ pairs onto $(\ket{00}+i\ket{11})/\sqrt2$, and $2m/75$ singles onto the plus state. Divide by the ideal amplitudes. The resulting factor $\eta_e$ vanishes for a mismatched pair, is unchanged for a matched pair, and has squared modulus factor $\rho=3-2\sqrt2$ per marked single. Thus $|\eta_e|\le1$ and $\eta_0=1$.
+
+Apply the encoding to obtain $V$. Use the same input with independent signs and permutation to obtain $V'$, and contract at O to form $M=V(V')^\dagger$. Against the ideal identity $I$ of size $2^{m+h}$, the $(a,a+k)$ block of $M$ is a sum over $e,f$. The scalar is
+$\alpha_e\overline{\alpha_f}(-1)^{b\cdot e+b'\cdot f}\eta_e\overline{\eta'_f}$ and the matrix factor is
+\begin{equation}\label{ef}
+ (-1)^{e^*\cdot c(a)+f^*\cdot c(a+k)}
+             P_{e^*+f^*} D_{c(a)}D_{c(a+k)}^\dagger ,
+\end{equation}
+where $f^*$ comes from the second permutation. For fixed $e,f,k$, collecting all $a$ gives a unitary. Distinct differences have disjoint block supports. Within a difference, distinct original error pairs become orthogonal in second moment by the independent signs. This holds even if two retained words coincide.
+
+The term $k=e=f=0$ is $I$. Other zero-difference terms contribute at most $1.01^2-1$ in expected squared Frobenius norm relative to $I$. For each $k\ne0$ set $p=w/m$, $s=7/125$, and take $R_k$ to be the sum of terms with
+\[
+           |e^*|_S+|f^*|_S\le sw,
+\]
+where the bars with subscript mean weight on the indicated positions. Put $R=\sum_{k\ne0}R_k$.
+
+\paragraph{A uniform bound on the omitted terms.}
+Write $B(p)=sp\log(1+0.65/p)$ with $B(0)=0$. Under permutation a word of relative weight $d$ is an independent Bernoulli$(d)$ word conditioned on its weight. For any nonnegative test this costs at most $N+1$ since the conditioning event is a mode. For $d\le0.1$ and $p>0$ the unconditioned expectation of
+$|\eta_e|^2(1+0.65/p)^{|e^*|_S}$ is
+\[
+       (1+0.65d/p)^{pm}(1-2d+2d^2)^{8m/25}
+                                      (1-(1-\rho)d)^{2m/75}.
+\]
+Its natural logarithm divided by $m$ is at most
+$(0.65-0.32\cdot1.98-(2/75)\cdot0.828)d\le0$.
+Indeed $[-\ln(1-2d+2d^2)]'=2-4d^2/(1-2d+2d^2)$, which gives the factor $1.98$ upon integration. For $d>0.1$ the unweighted expectation of $|\eta_e|^2$ is at most $(N+1)e^{-0.03m}$ after conditioning. Use $0.82^{0.32m}$ from the pairs for $d\le0.9$ and $0.255^{2m/75}$ from the singles for $d>0.9$.
+
+Using Markov's inequality on the two independent permutations for low weights, and the unweighted bound if either word has high weight, gives
+\begin{align}
+ \frac{\E\|M-R-I\|_F^2}{\|I\|_F^2}
+ &\le 1.01^2-1 \nonumber\\
+ &\quad +1.01^2\left[(N+1)^2\sum_{k\ne0}2^{-mB(p_k)}
+                      +(N+1)2^h e^{-0.03m}\right].           \label{err}
+\end{align}
+At $p=0$ the bound by one before the conditioning factors suffices. The retained terms were selected independently of the signs.
+
+\section{The two cost estimates}
+For $0<x<1$ put $y_x=\sqrt{1-x^2}$ and take
+$A=(x,y_x)$, $B=(-x,y_x)$, $A'=-A$, $B'=-B$ and $O=0$. The rectangle has width $W_x=2(x+y_x)$. The identity $I$ consists of diagonal wires with total cost $W_0=2(m+h)$, using $W_0$ solely for this total cost. We target $x=3/5$.
+
+\paragraph{Moving the terminals.}
+Use subscripts $(v,\eta)$ for the same arrangement with horizontal parameter $v$, scaled about O by $\eta>0$. Moving the output wires from that arrangement to the target costs at most
+\[
+ W_0\sqrt{1-2\eta(1-L_x(v))+\eta^2},\qquad L_x(v)=1-xv-y_xy_v .
+\]
+If a tensor can be built at every such small scale with cost at most $\eta[W_0(1-L_x(v))-c_0m]$ for a fixed $c_0>0$, a sufficiently small fixed $\eta$ gives cost below $W_0$ by a linear amount at the target. All estimates concern actual constructions at the indicated locations. No scaling symmetry of the spectral systems is used.
+
+\paragraph{Source.}
+Write $r_0=\chi(\psi)$. Before the last local phases, each input column produces a stabilizer column or zero. On the triangle ABO the register sizes are $q+h,q,m$. The tripartite stabilizer normal form~\cite{BFG} gives local factors, EPR pairs and GHZ triples. Charging $v$ per outer qubit and $1-v$ per central qubit at unit scale covers every pair length and the GHZ width $1+v$. Local phases cannot raise the cost. Sum the columns separately on each triangle, applying the same estimate to the conjugate construction, then contract at O. This gives
+\begin{equation}\label{source}
+             H_{v,\eta}(M)\le2\eta[m+vh+(1+v)\log r_0].
+\end{equation}
+With $v=23/40$ the sufficient condition
+$(1+v)\log r_0<(1-v)h-(m+h)L_x(v)$ has linear slack whenever $\log r_0\le0.0052N$. Indeed the right side divided by $(1+v)N$ exceeds $0.005208$.
+
+\paragraph{Corrections.}
+Use $u=4/5$ and introduce $D_\pm=(\pm z,0)$ with $z=3/5$. Each short edge from the nearer auxiliary point to a corner has length
+$d_*=\sqrt{1-2uz+z^2}=\sqrt{2/5}$ at unit scale. Fix $k$ and work in the local coordinates of Lemma~\ref{swap}. The label $\ell$ for the swapped error consists of $(e^*+f^*)|_S$ and the outside parity, with at most $2^{1+w h_2(s)}$ choices by the binary entropy bound, with $h_2$ the binary entropy in bits. The parity may shift the actual Pauli by the full selected label, which is why it is retained separately.
+
+For either swap term, absorb the fixed Pauli decoration into $E_\ell$. The factor $P_{c(a)*l}$ on the swapped part is $L_a\otimes L_a$ up to a scalar. It can be placed to the left of the error since the doubled Paulis commute. With $\mathsf S$ denoting swap,
+\[
+ (L_a E_\ell\otimes L_a E_\ell)\mathsf S
+   =\pm(L_a\otimes I)(E_\ell\otimes E_\ell)\mathsf S(L_a\otimes I).
+\]
+The sign from interchanging two Paulis can depend on $a,\ell$. A applies its controlled factor at the row endpoint. The column endpoint A$'$ knows $a+k$ and applies the transpose of the other factor. No index $a$ must be sent to B. The scalar sign can be included in the tensor at O.
+
+Concretely, after these local operations the two crossed matrices depend only on $\ell$. O supplies the controls and unswapped data indices, a total of $2h+2(m-w)$ bits on unit wires. The coefficients for each combination of these indices and $\ell$ form an arbitrary tensor at O, aggregating all original word pairs. O sends the same label to both $D_\pm$, each at distance $z$. These two sites supply the matrices on the A--B$'$ and B--A$'$ pairs via four short wires of $w/2$ bits each. This bounds the entire difference block without summing over the $2^h$ controls at spectral cost. Adding the two swap terms gives
+\[
+ H_{u,\eta}(R_k)\le\eta[W_0-2w(1-d_*)+2zw h_2(s)+2z+W_u].
+\]
+Set $A_*=[2(1-d_*)-2z h_2(s)]/W_u$. After removing the auxiliary sites the sum bound is
+\begin{equation}\label{correction}
+ H_{u,\eta}(R)\le\eta\left[W_0+O(1)+W_u\log\sum_{k\ne0}2^{-A_*w_k}\right].
+\end{equation}
+
+\section{A common code and the finite-length bound}
+Choose the images of the $h$ standard basis vectors independently and uniformly among even words. Each nonzero difference then has a uniform even image, costing a factor at most two relative to unrestricted words in any nonnegative expectation. With $W_u=14/5$ and $L_x(u)=1/25$ we have
+\[
+ A_*>0.129,\qquad
+ 1-\log(1+2^{-A_*})>\frac1{30}+\frac{2(1+1/30)L_x(u)}{W_u}.
+\]
+Thus the expectation of $2^{W_0 L_x(u)/W_u}\sum_{k\ne0}2^{-A_*w_k}$ is exponentially small.
+
+For the first sum in \eqref{err}, grouping by relative weight $p$ bounds each class expectation by $2^{1+h-m(1-h_2(p)+B(p))}$. We have $1-h_2(p)\ge 2(p-1/2)^2/\ln2$, sufficient when $p\le0.38$. The increasing function $p\log(1+0.65/p)$ exceeds $0.600$ at $1/2$, and its decreasing derivative is below $0.53$ at $0.38$. On the middle interval put $t=1/2-p$. Then
+\[
+             1-h_2(p)+B(p)\ge2.88t^2+0.056(0.600-0.53t)>1/30.
+\]
+The margin is uniform, including the range $p\ge1/2$. Both nonnegative code sums are simultaneously exponentially small for some code, which is injective since a zero-weight nonzero difference would contribute one. The last term in \eqref{err} is exponentially small as $0.03>(\ln2)/30$.
+
+For this code some pair of randomizations has $\|M-R-I\|_F\le\|I\|_F/2$. Hence the absolute Frobenius cosine of $M-R$ with $I$ is at least $1/3$. By \eqref{correction} and moving the terminals, $H_x(R)\le W_0-\Omega(m)$. If $\log r_0\le0.0052N$, then \eqref{source} and an independent choice of scale give $H_x(M)\le W_0-\Omega(m)$. Ordinary addition preserves a linear deficit, contradicting \eqref{cor} for $M-R$. This proves the desired exponent for the prescribed high-overlap inputs at sufficiently large admissible lengths.
+
+For an arbitrary $n$-qubit unit vector $v$ put $F=|\langle\theta_n|v\rangle|^2>0$. Take $j$ a positive multiple of 250 and $N=nj$. Divide $v^{\otimes j}$ by its target amplitude. Average $L=\lceil100 F^{-j}\rceil$ independently randomized copies under $J^b$. The target coefficient remains one and the expected squared norm of the orthogonal part is $(F^{-j}-1)/L\le0.01$. Some realization has the required form and rank at most $L\chi(v)^j$. This Clifford averaging step is related to \cite{KS,LR}. Letting $j$ tend to infinity gives
+$0.0052n\le\log\chi(v)-\log F$. The case $F=0$ is immediate. Projection onto the line of an approximant gives squared error at least $1-F$, proving Theorem~\ref{main}. \hfill$\square$
+
+\section{A limit of estimating differences separately}
+We record what changing the code and the rectangle parameters can achieve within one specific proof scheme. This is a ceiling on that scheme alone. Consider ideal inputs with $N=m$, any even-weight linear code, the source estimate \eqref{source}, and a correction estimated by applying the ordinary sum bound to all nonzero difference blocks in a common rectangle. Allow arbitrary parameters $x,u,v$ and separate uniform scaling moves. Both estimated costs must fall below $W_0$ for the comparison.
+
+\begin{prop}
+Within this idealized scheme the certified exponent per input qubit is less than $0.037$.
+\end{prop}
+\begin{proof}
+Write $T_k$ for the ideal block summed over all $a$. For every system its cost at unit scale is within $W_u$ of $W_0-2w_k(1-y_u)$. Indeed, after undoing the controlled Pauli factors as above, the crossed wires, unexchanged wires and shifted controls remain, acted on by a sum of two local products. This sum is, up to phase,
+\[
+ \frac{1-i}{2}I+\frac{1+i}{2}
+             \operatorname{diag}_a(\epsilon_a)\otimes Q_S\otimes Q_S,
+       \qquad \epsilon_a\in\{\pm1\}.
+\]
+The signs arise from the Pauli interchange. The second product is a Hermitian involution, so the inverse is again a sum of two local products. The wire price and the sum inequality in both directions give the claim, also after uniform rescaling.
+
+The cost of moving is at least $W_0[1-\eta(1-L_x(u))]$. Thus an estimate using the separate block costs followed by the ordinary sum bound must satisfy
+\[
+ W_0-W_u+W_u\log\sum_{k\ne0}2^{-2(1-y_u)w_k/W_u}
+          <W_0(1-L_x(u)).
+\]
+Each nonzero coordinate functional of the code is one on $2^{h-1}$ words. The mean weight over nonzero differences is therefore at most $m2^{h-1}/(2^h-1)$. Jensen's inequality and the analogous necessary condition for the source give, in the limit with $r=h/m$ and exponent $E$,
+\[
+ r W_u+2(1+r)L_x(u)\le1-y_u,\qquad
+ E\le \frac{(1-v)r-(1+r)L_x(v)}{1+v}.
+\]
+Positive exponents require $h$ linear in $m$ by the source estimate, and $h\le m$ for an injective code. Varying parameters can be handled on convergent subsequences.
+
+Put $p=\sqrt{(1-x)/(1+x)}$ and define $z,q$ analogously for $u,v$. Then
+\[
+ r\le \frac{A}{B},\qquad A=(1-z)^2(1+p^2)-4(p-z)^2,\quad
+ B=2(1+2z-z^2)(1+p^2)+4(p-z)^2 .
+\]
+It suffices to treat $A>0$ with $r\le1/2$. Maximizing the second expression, now
+$r q^2-(1+r)(p-q)^2/(1+p^2)$, over all real $q$ yields
+\[
+        E\le \frac{p^2r(1+r)}{1-p^2r}<0.037 .
+\]
+For the last inequality, on $[l,h]\times[s,t]\subset[0,1]^2$ put $d=\max(0,l-t,s-h)$. Use $p\le h$, $A\le (1-s)^2(1+h^2)-4d^2$ and $B\ge2(1+2s-s^2)(1+l^2)+4d^2$. Accept a box if the resulting bound suffices, otherwise bisect both axes. The rational check terminates with 8,131 boxes and depth at most 10.
+\end{proof}
+Joint estimates across many differences or other encodings fall outside this calculation. In particular it places no upper bound on the true approximate stabilizer rank exponent.
+
+\paragraph{Verification.}
+The accompanying programs \texttt{check\_first.py} and \texttt{bound\_method.py} use only Python's standard library. Run with assertions enabled. They certify the numerical inequalities in Theorem~\ref{main} and the box bound in the proposition. The small symplectic tests in the first file are diagnostic only.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{BG} S. Bravyi and D. Gosset.
+\href{https://arxiv.org/abs/1601.07601v3}{Improved classical simulation of quantum circuits dominated by Clifford gates}, 2016.
+\bibitem{ATG} OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry}, 11 December 2026. Linked source revision \texttt{0a7d702b}. We use the planar input as stated in \cite{LD}.
+\bibitem{LD} Y. Lu and X. Ding.
+\href{https://hexagonmath.org/2612.01599v1}{An exponential lower bound on the approximate stabilizer rank of $T$-state powers}. Hexagon, 2612.01599v1.
+\bibitem{LR} F. Labib and V. Russo.
+\href{https://arxiv.org/abs/2612.22763v1}{Exponential lower bounds on approximate stabilizer rank from planar tensor stability}, 2026.
+\bibitem{BFG} S. Bravyi, D. Fattal and D. Gottesman.
+\href{https://arxiv.org/abs/quant-ph/0504208}{GHZ extraction yield for multipartite stabilizer states}, 2005.
+\bibitem{KS} A. R. Kalra and P. Sinha.
+\href{https://arxiv.org/abs/2503.04101}{Stabilizer ranks, Barnes Wall lattices and magic monotones}, 2025.
+\end{thebibliography}
+\end{document}
