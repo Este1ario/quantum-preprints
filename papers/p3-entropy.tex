@@ -1,0 +1,2800 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{123C53}
+\definecolor{sea}{HTML}{006B62}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdfauthor={Dongjun Fang}}
+\hypersetup{pdftitle={The two-qubit boundary for strong superadditivity of the regularized relative entropy of magic},pdfsubject={Quantum information theory},pdfkeywords={magic, stabilizers, relative entropy, strong converse}}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The two-qubit boundary for strong superadditivity of the regularized relative entropy of magic}
+\author{Dongjun Fang}
+\date{17 December 2026}
+\begin{document}
+\begin{center}
+{\LARGE\color{ink}\bfseries The two-qubit boundary for strong superadditivity\\[4pt]of the regularized relative entropy of magic\par}
+\vspace{6pt}
+{\large\bfseries Dongjun Fang}\quad Beijing Institute of Technology, Beijing, China\\[2pt]
+{\small\href{https://orcid.org/0009-0009-1430-4201}{ORCID 0009-0009-1430-4201}\quad $\cdot$ \quad 17 December 2026\quad $\cdot$ \quad Preprint}\\[4pt]
+{\footnotesize OpenAI Codex assisted extensively with research, proofs, Lean formalization and writing.}
+\end{center}
+\vspace{0.2em}
+\begin{abstract}
+We prove strong superadditivity of the regularized relative entropy
+of magic whenever one marginal has at most two qubits. For an extension
+of $k$ copies of this marginal, we bound the difference between the
+one-copy values on the joint state and the other register from below
+by $k$ times the regularized marginal value minus an explicit
+logarithmic loss independent of the other register. A sufficient condition on a single purification also covers
+states on any number of qubits supported on the span of two stabilizer
+vectors. The two-qubit boundary is sharp even for products. On an
+explicit open family of three-qubit states including full-rank states,
+the value on a conjugate pair equals $\log 8-S(\rho)$ and falls below
+$2d(\rho)$ by at least $8\cdot10^{-20}$. We prove the gap uniformly
+over all tensor powers. We also establish a purification budget
+threshold and exponential strong converses for mixed target states.
+\end{abstract}
+
+\section{Setting and results}
+
+All registers consist of finitely many qubits unless specified otherwise.
+A state is a positive semidefinite matrix of trace one. We use natural
+logarithms and the unnormalized Hilbert--Schmidt norm. The free states $\mathcal F_m$ are the convex
+hull of projectors onto pure stabilizer lines on $m$ qubits
+\cite{resource}. A stabilizer code is a nonzero joint eigenspace of compatible
+commuting Pauli checks, with the identity code denoting the entire
+register. Pure stabilizer lines are rank-one codes. Write
+\[
+ R(\rho)=\min_{\omega\in\mathcal F_m}D_{\rm U}(\rho\Vert\omega),\qquad
+ d(\rho)=\lim_{k\to\infty}\frac{R(\rho^{\otimes k})}{k}.
+\]
+Here $D_{\rm U}(\rho\Vert\omega)=\operatorname{Tr}\rho(\log\rho-\log\omega)$
+when the support of $\rho$ is contained in that of $\omega$, with
+logarithms restricted to the respective supports. Otherwise its value
+is $+\infty$. The maximally mixed state is free. Compactness of the free
+set and lower semicontinuity give the minimum. For the latter, the cross
+entropy is the increasing limit of continuous spectral truncations of
+$-\log$, and a support failure assigns positive weight to a diverging
+term. Tensor closure of the free set and additivity of relative entropy
+on supported products give subadditivity, hence the displayed limit
+equals the infimum over $k\ge1$. For each $k$ the reference may be a mixture of
+stabilizers entangled across all $k$ copies. We write
+$S(\rho)=-\operatorname{Tr}\rho\log\rho$.
+
+\begin{theorem}[Sharp boundary]\label{thm:main}
+Let $\rho$ be a state on $m\le2$ qubits and put $q=2^m$.
+For each integer $k\ge1$ and every joint state $\zeta_{A^k B}$ with
+$\zeta_{A^k}=\rho^{\otimes k}$ and any finite qubit register $B$,
+\[
+ R(\zeta)\ \ge\ R(\zeta_B)+k d(\rho)
+                    -\log\binom{k+q^2-1}{q^2-1}.
+\]
+For every $\tau_{AB}$ with $\tau_A=\rho$,
+\[
+ d(\tau_{AB})\ge d(\rho)+d(\tau_B),
+ \qquad d(\rho\otimes\tau_B)=d(\rho)+d(\tau_B).
+\]
+The same bounds and product equality hold for arbitrary $m$ if the
+support of $\rho$ lies in the span of two stabilizer vectors.
+Here $q=2^m$ remains the full physical dimension of one copy.
+
+On three qubits there is an explicit relatively open set of states
+containing rank-four and full-rank examples for which
+\[
+ d(\rho\otimes\bar\rho)=\log 8-S(\rho)\le 2d(\rho)-8\cdot10^{-20}.
+\]
+Here and below the bar denotes complex conjugation in the computational basis.
+\end{theorem}
+
+The boundary is measured by the size of the smaller marginal.
+Either side may play the role of $A$. The counterexamples have two three-qubit
+marginals and violate strong superadditivity even on product inputs.
+
+The main step on the positive side is a comparison of two norms on
+the first register. A single linear contraction suffices
+(Theorem~\ref{thm:cmp-local}). A measurement on this register then
+gives an additive contribution for any extension. We derive the result
+for two stabilizer lines in Corollary~\ref{cor:cmp-pair}.
+Sections~\ref{sec:rates} and~\ref{sec:threshold} give a second route to
+product additivity. The budget threshold in Theorem~\ref{thm:threshold}
+also yields a one-block formula (Theorem~\ref{thm:strong}) and will
+bound the cost of a conjugate pair.
+For the negative side we first analyze a rank-four example in
+Section~\ref{sec:seven}. A quantitative version of the tensor-power
+argument yields the entire open family in Theorem~\ref{thm:cmp-open}.
+The same gap forces exponentially small joint conversion scores at
+some rates strictly below one under complete preservation of the free
+cone. We make no claim of an optimal conversion rate.
+
+\paragraph{Related work.}
+Rubboli, Takagi and Tomamichel \cite[Sec.~10, Definition~13]{rtt}
+group the normalized compression scores by the rank $2^j$ of the code.
+In the notation of Sections~\ref{sec:alignment} and~\ref{sec:loss},
+their $F_0(\rho)$ is $d_+(\rho)$ and $\max_j F_j(\rho)$ is $M(\rho)$.
+Alignment means equality of these two quantities. They proved
+multiplicativity of $F_0$ for two aligned factors and alignment for
+one qubit \cite[Lemmas~14--15]{rtt}, and asked about two and three qubits.
+
+Yu \cite[Theorems~3, 6 and 11]{yu} established two-qubit alignment
+and multiplicativity of $M$ for positive operators, and gave a
+rank-four conjugate pair exhibiting a single-copy gap. We give proofs
+of the positive-operator estimates used here. Our unequal-weight
+projector in Section~\ref{sec:seven} also has $d_+(P)<M(P)$,
+so its normalized state fails alignment in dimension eight.
+Deckers, Neumann, Kampermann and Bru{\ss} \cite{deckers} showed
+generic single-copy nonadditivity for products of qubit states.
+Conjugate pairs and maximally
+entangled test states also appear in the study of stabilizer extent
+\cite{extent}. For the regularized problem, a strict inequality for
+one or any fixed number of copies leaves open what happens at
+arbitrarily large tensor powers. The uniform exponent in
+Proposition~\ref{prop:loss} addresses this point.
+
+Fawzi, Kochanowski, Rouz\'e and Van Himbeeck
+\cite[Theorem~4.16 in v3]{fkrv} treat completely bounded norms of completely positive
+maps with a tensorized linear constraint. In our problem the strip
+norm acts on rectangular purifications, and the reference dictionary
+contains stabilizers entangled across all physical registers. A
+separate identification would be needed to apply that theorem.
+Beigi, Rubboli and Tomamichel \cite[Proposition~9 in v3]{brt} prove strong
+additivity of regularized divergences under their Assumption~4,
+including the positive-polar tensor inclusion in part~4.C.
+Our sufficient condition is tested at the specified marginal. We
+make no such inclusion assumption on the entire dictionary.
+
+\section{Alignment of positive operators}\label{sec:alignment}
+
+Let $d_+(A)=\max_s\langle s|A|s\rangle$ over unit stabilizer vectors on
+the register of $A$. The maximum exists because there are finitely many
+stabilizer rays.
+
+\begin{lemma}\label{lem:alignment}
+If $A\ge0$ on $j\le2$ qubits, then
+\[
+            d_+(A)\ \ge\ \|A\|_{\rm HS}/\sqrt{2^j}.
+\]
+For every positive semidefinite $B$ on any finite $m$-qubit register,
+$d_+(A\otimes B)=d_+(A)d_+(B)$.
+\end{lemma}
+
+\begin{proof}
+Write $W_x$ for Hermitian Pauli representatives, $t=\operatorname{Tr}A$,
+$r_x=\operatorname{Tr}(AW_x)$ and $u=\|A\|_{\rm HS}$.
+Orthogonality gives $\sum_x r_x^2=2^ju^2$. The eigenvalues $\lambda_i$ of
+$A$ are nonnegative. Thus $u\le t$ and Cauchy--Schwarz gives
+$u^4\le t\sum_i\lambda_i^3$.
+
+For one qubit put $D=d_+(A)$. Testing both eigenstates of any nonidentity
+Pauli gives $t\pm r_x\le2D$. Thus $t\le2D$ and
+\[
+    2u^2 \le t^2+3(2D-t)^2.
+\]
+If $u\le D$ the claim follows. Otherwise $D\le t\le 2D$, hence the
+right side is at most $4D^2$ by $4(t-D)(t-2D)\le0$. The scalar case is immediate.
+
+The projective design theorem of Kueng and Gross \cite{design} gives the
+relevant moments. We calculate them directly for two qubits. An admissible ordered
+pair consists of distinct nonzero labels $x,y$ with $[x,y]=0$. Each of
+the 15 possible first labels has six partners, since its symplectic
+orthogonal contains eight labels including zero and itself. For
+$\varepsilon,\delta\in\{-1,1\}$ form
+\[
+ Q=\tfrac14(I+\varepsilon W_x)(I+\delta W_y).
+\]
+The two independent commuting checks give a rank-one stabilizer projector.
+Conversely, for a two-qubit stabilizer line the unsigned checks form a
+binary plane. There are six ordered bases of the plane, and the signs of
+each basis are uniquely determined on the line. These are exactly its
+preimages. Consequently all 60 lines occur equally often among the 360 samples.
+
+Write $z_{xy}=\operatorname{Tr}(AW_xW_y)$ and $X=\operatorname{Tr}(AQ)$.
+On an admissible pair, $z_{xy}^2=r_{x+y}^2$. The maps
+$(x,y)\mapsto(y,x)$ and $(x,y)\mapsto(x,x+y)$ permute the admissible pairs.
+With $\sum'$ denoting the sum over these pairs,
+\[
+ \sum' (r_x^2+r_y^2+z_{xy}^2)=18(4u^2-t^2).
+\]
+For the cubic term start with
+$\sum_{x,y}r_xr_y z_{xy}=16\operatorname{Tr}A^3$, obtained by expanding
+two factors of $A$. Anticommuting pairs cancel in reverse order. The
+three excluded sets $x=0$, $y=0$ and $x=y$ each contribute $4tu^2$,
+with the common origin counted three times. Hence
+\[
+ \sum' r_xr_y z_{xy}=16\operatorname{Tr}A^3-12tu^2+2t^3 .
+\]
+Averaging $X=(t+\varepsilon r_x+\delta r_y+\varepsilon\delta z_{xy})/4$
+over both signs and then over the pairs gives
+\[
+ \mathbb EX=t/4,\qquad \mathbb EX^2=(t^2+u^2)/20,\qquad
+ \mathbb EX^3=(t^3+3tu^2+2\operatorname{Tr}A^3)/120 .
+\]
+
+Assume $A\ne0$ and normalize $u=1$. If $X<1/2$ for every line,
+then $1\le t<2$. Put $a=\mathbb E(1/2-X)$, $b=\mathbb E[(1/2-X)X]$,
+$c=\mathbb E[(1/2-X)X^2]$. The expression
+$\mathbb E[(1/2-X)(b-aX)^2]=a(ac-b^2)$ is nonnegative. Yet
+\[
+ 4800t(ac-b^2)=-(2-t)^2(2t^3-2t^2-7t+10)
+             -20(2-t)(t\operatorname{Tr}A^3-1)<0 .
+\]
+Indeed the cubic at $1+s$ is $2s^3+(8s-5)^2/16+23/16$.
+This contradicts $a>0$. Scaling back proves the estimate, also valid
+for the zero matrix.
+
+Finally, write an arbitrary stabilizer across the cut, up to local
+Cliffords, as $2^{-k/2}\sum_z|0,z\rangle|0,z\rangle$ with
+$k\le\min(j,m)$ (see Section~\ref{sec:normal}).
+Move the Cliffords onto the observables and compress both to the
+indicated free coordinates, obtaining $G,H$. Each logical stabilizer
+extends to a physical one by padding and the local Clifford, so
+$d_+(G)\le d_+(A)$ and $d_+(H)\le d_+(B)$. The expectation is
+$2^{-k}\sum_{x,y}G_{xy}H_{xy}$, bounded by
+$2^{-k}\|G\|_{\rm HS}\|H\|_{\rm HS}\le d_+(A)d_+(B)$.
+The last inequality applies the estimate just proved to \emph{both}
+compressions. Each acts on $k\le2$ logical qubits. A product of two
+maximizing stabilizers attains the bound.
+
+More generally, if $V$ encodes any rank-$2^k$ code on these $j$
+qubits, $V^\dagger A V$ is positive semidefinite and
+$d_+(V^\dagger A V)\le d_+(A)$ by the same padding argument. Thus
+$2^{-k/2}\|V^\dagger A V\|_{\rm HS}\le d_+(A)$. Since the rank-one
+codes attain $d_+(A)$, this proves alignment in the sense of \cite{rtt}.
+\end{proof}
+
+\section{A norm on rectangular purifications}\label{sec:row-cost}
+
+Let $X$ be a matrix with $2^n$ physical rows and an arbitrary finite
+column index set. We use $\langle X,Y\rangle=\operatorname{Tr}(X^\dagger Y)$.
+In the applications $\|X\|_{\rm HS}=1$ and $XX^\dagger$ is the target
+density matrix. The rows of a coefficient matrix $Z$ are unrestricted.
+Define
+\[
+ a(X)=\min_{X=SZ}\sum_i\|Z_{i,:}\|_2,\qquad
+ D(Y)=\max_s\|s^\dagger Y\|_2=\sqrt{d_+(YY^\dagger)},
+\]
+where $S$ has unit stabilizer columns and $s$ ranges over such columns.
+
+\begin{lemma}\label{lem:atomic}
+The minimum is attained. The two norms are dual and satisfy
+\[
+ D(X)\le\|X\|_{\rm HS}\le a(X)\le 2^{n/2}\|X\|_{\rm HS}.
+\]
+Both physical Clifford actions and auxiliary unitary actions preserve $a$.
+One has $a(X\otimes Y)\le a(X)a(Y)$ for all sizes. Moreover
+$D(X\otimes Y)=D(X)D(Y)$ if $X$ has at most two physical qubits.
+\end{lemma}
+\begin{proof}
+Cauchy--Schwarz gives $D\le\|\cdot\|_{\rm HS}$, and testing computational
+basis vectors gives $\|\cdot\|_{\rm HS}\le 2^{n/2}D$. Let $a_0$ be the dual
+norm of $D$. Pairing any decomposition with a test matrix shows
+$a_0(X)\le\sum_i\|Z_{i,:}\|_2$. For the reverse direction fix $S$ with one
+normalized column per stabilizer ray. The analysis map $Y\mapsto S^\dagger Y$
+is an isometry from $D$ to the maximum of the Euclidean row norms.
+Extend the functional $S^\dagger Y\mapsto\langle X,Y\rangle$ from its range
+by Hahn--Banach without increasing its norm. Represent the extension by a
+matrix $Z$ under the same trace pairing. Its norm equals the sum of the row
+norms of $Z$, by testing the rows independently against their normalized
+versions and leaving zero rows at zero. Therefore $X=SZ$ and $a_0(X)=a(X)$.
+Duality gives the norm bounds. Left multiplication by a Clifford permutes
+the dictionary up to phase. Right multiplication by an auxiliary unitary
+preserves every row norm. The same argument applied to the inverses gives
+equality. Tensoring minimizing expansions proves submultiplicativity.
+The formula for $D$ reduces the last assertion to Lemma~\ref{lem:alignment}.
+\end{proof}
+
+\begin{lemma}\label{lem:inverse}
+Using the inverse on the support, with infinite cost if
+$\operatorname{supp}(XX^\dagger)\nsubseteq\operatorname{supp}\omega$, one has
+\[
+              a(X)^2=\min_{\omega\in\mathcal F_n}
+                         \operatorname{Tr}(X^\dagger\omega^+X).
+\]
+\end{lemma}
+\begin{proof}
+The spectral inverse $\omega^+$ takes the reciprocal of each positive
+eigenvalue and vanishes on the kernel. Thus $Q=\omega\omega^+$ is the
+orthogonal projection onto the support, and the support test is equivalent
+to $QX=X$. For free $\omega$ write
+$q_\omega(Y)=\operatorname{Tr}(Y^\dagger\omega Y)$. By convexity in the
+reference, $q_\omega(Y)\le D(Y)^2$. If $QX=X$, substitute $T=\omega^+X$ in
+\[
+       |\langle\omega T,Y\rangle|^2\le q_\omega(T)q_\omega(Y).
+\]
+Taking the dual supremum yields $a(X)^2\le q_\omega(T)$, the stated cost.
+
+For the other direction use a minimizing expansion and put
+$w_i=\|Z_{i,:}\|_2$. The positive combination
+$\sum_i w_i |s_i\rangle\langle s_i|$ equals $a(X)\omega$ for a free
+state $\omega$ (any one will do at zero). Weighted Cauchy--Schwarz gives
+\[
+ |\langle X,Y\rangle|^2\le
+ \left(\sum_i w_i\right)\sum_i w_i\|s_i^\dagger Y\|_2^2
+ =a(X)^2 q_\omega(Y).
+\]
+Taking $Y=(I-Q)X$ forces $QX=X$. Taking $Y=\omega^+X$ gives
+$q_\omega(Y)^2\le a(X)^2q_\omega(Y)$, proving the claim even when this
+quadratic form vanishes.
+\end{proof}
+
+\section{Duality on a strip and the finite comparison}\label{sec:strip}
+
+The isometry below is the finite-dimensional form of
+Calder\'on duality for complex interpolation
+\cite[Sec.~4.5]{bl}. To make the finite comparison and its
+formalization self-contained, we prove it using trigonometric sums,
+Hahn--Banach and the three-lines theorem. Write $H=\|\cdot\|_{\rm HS}$ and fix
+$0<\theta<1$. On the closed strip $0\le\Re z\le1$ take bounded continuous
+matrix functions, analytic on the interior. Their cost is the larger of
+the two suprema of $H$ on the left and $D$ on the right. Let $J_\theta(Y)$
+be the infimum cost at $F(\theta)=Y$. For primal paths $G$ the entries
+of $\bar G$ are analytic and the two norms are $H,a$. In particular
+$\operatorname{Tr}(G(z)^\dagger F(z))$ is a bilinear pairing of analytic
+entries. Equivalently $z\mapsto G(\bar z)$ is analytic,
+with the same value at the real center and the same cost on each edge.
+Define
+\[
+ \mathcal P_\theta(Y)=\sup_{X\ne0}
+       \frac{|\langle X,Y\rangle|}{H(X)^{1-\theta}a(X)^\theta}.
+\]
+At the endpoints we set both norms equal to the original endpoint norms, $H$ on the left and $D$ on the right. On a zero-dimensional space take all these norms to be zero.
+
+\begin{proposition}\label{prop:strip}
+Let $0<\theta<1$. The supremum of $|\langle G(\theta),Y\rangle|$
+over primal paths of cost
+at most one is $J_\theta(Y)$. For $n$ physical qubits and arbitrary
+column dimension,
+\[
+                 \mathcal P_\theta(Y)\le J_\theta(Y)
+                 \le (2+2en)\mathcal P_\theta(Y).
+\]
+If the first factor has at most two physical qubits, then
+\[
+              J_\theta(X\otimes Y)=J_\theta(X)J_\theta(Y).
+\]
+\end{proposition}
+
+\paragraph{The boundary functional.}
+The three-lines theorem applied to $\langle X,F(z)\rangle$ gives
+$\mathcal P_\theta\le J_\theta$. Applied to $\langle G(z),F(z)\rangle$ it bounds
+the center pairing by the product of the two costs. Choose a linear
+functional norming $Y$ for $J_\theta$ and compose it with center
+evaluation. This is dominated by the boundary cost, so Hahn--Banach
+extends it to a linear functional $\Lambda$ on arbitrary bounded boundary
+data, allowing discontinuities. Equivalently one may extend on functions
+of the whole strip endowed with the boundary seminorm. Functions zero
+on the two edges are annihilated. We have
+$\Lambda(Y)=J_\theta(Y)$ for the constant function, and for every admissible
+analytic $F$,
+\[
+                 \Lambda(F)=\Lambda(F(\theta)).
+\]
+These statements need no minimizing path. The infimum cost is a seminorm
+by scaling and addition of approximating paths.
+
+\paragraph{A finite telescoping sum.}
+For each integer $k\ge0$ apply $\Lambda$ to $\exp(k(z-\theta))X$ on the
+left edge alone and on the right edge alone. Represent the resulting
+functionals of $X$ by matrices $L_k,U_k$ using the trace pairing.
+Since $D^*=a$, one obtains
+\[
+ H(L_k)\le e^{-k\theta},\qquad a(U_k)\le e^{k(1-\theta)},\qquad
+ L_k+U_k=Q,
+\]
+where $\langle Q,X\rangle=\Lambda(X)$ on constants. Decompose
+\[
+                 Q=U_0+\sum_{k=0}^{n-1}(L_k-L_{k+1})+L_n.
+\]
+The geometric cost $H^{1-\theta}a^\theta$ of $U_0$ is at most one.
+The same holds for $L_n$, since $a\le2^{n/2}H\le e^nH$.
+For $L_k-L_{k+1}=U_{k+1}-U_k$, the two norms are at most
+$2e\,e^{-k\theta}$ and $2e\,e^{k(1-\theta)}$, respectively.
+Pairing this finite decomposition with $Y$ proves the upper comparison.
+
+\paragraph{Boundary domination.}
+Suppose $J_\theta(Y)>0$. Normalize the center by this value. For every
+$0<\delta\le1$ choose an analytic path $F$ with $\Lambda(F)=1$ and cost
+at most $1+\delta^2$. Suppose $\psi$ is a bounded analytic scalar path
+with $\psi(\theta)=1$, and on each edge the corresponding norm of $T(z)$
+is at most $\Re\psi(z)$. We claim $|\Lambda(T)|\le1$ even for discontinuous
+$T$. Rotate $T$ by a unit scalar so that $\Lambda(T)\ge0$. Apply
+$\Lambda$ to
+\[
+                    (1-\delta\psi)F+\delta T.
+\]
+Its value is $1-\delta+\delta\Lambda(T)$. If $|\psi|\le b$ then the
+boundary norm is at most $1+(b^2+2+b)\delta^2$, by
+$2|w|\le1+|w|^2$ with $w=1-\delta\psi$. Letting $\delta\downarrow0$
+proves the claim for each fixed $\psi$.
+
+\paragraph{Reconstructing the primal path.}
+Let $v(z)=e^{i\pi z}$, $\alpha=v(\theta)$,
+$s_\theta=\Im\alpha>0$, and
+\[
+            w(z)=\frac{v(z)-\alpha}{v(z)-\bar\alpha}.
+\]
+This is a bounded analytic path with $w(\theta)=0$ and unit modulus
+on both edges. For $z=1+it$ and $\Re y=0$,
+\[
+ |w(z)-w(y)|=
+ \frac{2s_\theta(|v(z)|+|v(y)|)}{|v(z)-\bar\alpha||v(y)-\bar\alpha|}
+ \ge s_\theta e^{-\pi |t|}.
+\]
+Indeed $q=e^{-\pi |t|}$ obeys $q\le1$, $q\le|v(z)|$ and $q|v(z)|\le1$,
+so $q(1+|v(z)|)\le2\min(1,|v(z)|)$.
+
+For $N\ge1$ set $T_N(s)=\sum_{0\le j<k<N}s^{k-j}$.
+On the unit circle the Fej\'er kernel satisfies
+\[
+ K_N(u,w)=\frac1N\left|\sum_{k=0}^{N-1}(w\bar u)^k\right|^2
+ =1+\frac{T_N(w\bar u)+T_N(u\bar w)}{N},
+ \qquad K_N(u,w)|w-u|^2\le4/N.
+\]
+Thus $K_N(u,w(y))$ is the real part of the analytic majorant
+$1+2T_N(w(y)\bar u)/N$ with center one. Define the polynomial in $u$
+\[
+ P_N(u)[Z]=\Lambda_y\!\left(\left[1+T_N(u\overline{w(y)})/N\right]Z\right).
+\]
+The constant term is $\Lambda(Z)$. For $|u|=1$ the value is
+$\Lambda_y(K_N(u,w(y)) Z)$. Indeed the kernel identity need only
+hold on the edges, since $\Lambda$ annihilates functions with zero
+boundary values. The omitted positive powers of $w(y)$ multiply
+constant matrices and have center zero, so $\Lambda$ also annihilates
+them. Boundary domination now gives
+$|P_N(u)[Z]|\le H(Z)$, using $D\le H$. If $u=w(1+it)$, apply domination
+to the right edge alone and the original norm bound on the left edge.
+Using the separation estimate and
+$H(Z)\le 2^{n/2}D(Z)$ from the computational-basis test gives
+\[
+ |P_N(u)[Z]|
+ \le D(Z)+\frac{4e^{2\pi |t|}}{Ns_\theta^2}H(Z)
+ \le\left(1+\frac{4\cdot 2^{n/2}e^{2\pi |t|}}{Ns_\theta^2}\right)D(Z).
+\]
+Represent $P_N(w(z))$ by a matrix under the trace pairing. Each conjugate
+entry is analytic, by testing on the appropriate matrix unit. Multiply the
+functional by $e^{\eta(z-\theta)^2}$ for $\eta>0$. The center is unchanged.
+The primal boundary norms are at most
+\[
+ e^\eta\left(1+\frac{4\cdot 2^{n/2}e^{\pi^2/\eta}}{Ns_\theta^2}\right),
+\]
+since $2\pi|t|-\eta t^2\le\pi^2/\eta$. For any desired slack $\epsilon>0$
+take $\eta=\tfrac12\log(1+\epsilon)$ and then $N$ sufficiently large.
+We obtain cost at most $1+\epsilon$ and center pairing exactly
+$J_\theta(Y)$. Rescale and let the slack decrease to zero. This proves
+the asserted isometry. The case $J_\theta(Y)=0$ follows from the first
+three-lines bound.
+
+\paragraph{Tensor products.}
+The product of two primal paths has cost at most the product of the costs
+by Lemma~\ref{lem:atomic}. Testing with these paths gives supermultiplicativity
+of $J_\theta$. When the first factor has at most two physical qubits,
+the same construction with analytic paths gives the reverse inequality
+because $D$ multiplies for every pair of boundary matrices of these sizes.
+This proves Proposition~\ref{prop:strip}.
+
+\section{A condition on one marginal}\label{sec:one-sided}
+
+The product estimate on two qubits enters the next argument only
+through a norm on a single physical register. In Sections~\ref{sec:one-sided}--\ref{sec:applications} write
+$h(T)=d_+(T)$ and let $V$ range over isometric encodings of $j$ logical
+qubits in $m$ physical qubits. Thus $V$ appends a fixed zero string and
+applies a Clifford. For $Y\ge0$ define
+\[
+ g(Y)=\min\{t:Y\le t\omega,\ \omega\in\mathcal F\}.
+\]
+For a compact family $\mathcal C$ of positive operators let
+$s_{\mathcal C}(T)=\max_{\omega\in\mathcal C}\operatorname{Tr}\omega T$.
+Define
+\[
+ \mathcal K_m=\operatorname{conv}\{2^{-j}V G V^\dagger:
+    0\le j\le m,\ G\ge0,\ h(G)\le1\},\qquad b(T)=s_{\mathcal K_m}(T).
+\]
+Testing $G$ on the computational basis gives $\operatorname{Tr}G\le2^j$.
+Consequently the allowed $G$ form a compact set, and all generators
+of $\mathcal K_m$ have trace at most one. There are only finitely many
+Clifford conjugations, since the images of a Pauli basis determine the
+action. Thus $\mathcal K_m$ is compact, contains $\mathcal F_m$ by
+the $j=0$ term, and is invariant under Clifford conjugations.
+
+\begin{proposition}\label{prop:amplification}
+For every $T\ge0$,
+\begin{equation}\label{eq:cmp-amplification}
+ b(T)=\max_{j,V} 2^{-j}g(V^\dagger TV)
+     =\sup_{Q\ge0,\ Q\ne0}\frac{h(T\otimes Q)}{h(Q)} .
+\end{equation}
+The auxiliary positive semidefinite operator $Q$ can act on any finite qubit register.
+The supremum is attained with at most $m$ auxiliary qubits. In particular,
+$h\le b$ and $b(T\otimes T')\le b(T)b(T')$ for positive factors.
+\end{proposition}
+\begin{proof}
+First,
+\[
+ g(Y)=\max\{\operatorname{Tr}GY:G\ge0,\ h(G)\le1\}.
+\]
+The right side is at most any feasible $t$. Conversely, let $r$ denote this maximum, which is nonnegative.
+If $Y$ fails to
+belong to $r\mathcal F-\{Z:Z\ge0\}$, a closed convex set by compactness,
+strict separation gives a Hermitian $G$ with
+$\operatorname{Tr}GY>r h(G)$. The separating functional is positive
+on the positive cone since the set extends arbitrarily far in every
+negative semidefinite direction. Thus $G\ge0$ and $h(G)>0$ by the basis
+test. Normalizing shows that $Y$ is dominated at the stated maximum.
+Maximizing over the generators now gives the first equality.
+
+By the bipartite stabilizer normal form in Section~\ref{sec:normal},
+every joint stabilizer test vector is
+$(V\otimes W)|\Phi_{2^j}\rangle$. Its expectation is
+\[
+ 2^{-j}\operatorname{Tr}\big((W^\dagger QW)^{\mathsf T}V^\dagger TV\big).
+\]
+The transposed compression has $h$ at most $h(Q)$ because conjugation
+and encoding send stabilizer vectors to stabilizer vectors. This gives
+the upper bound. Conversely choose a maximizing generator. When the
+maximum is positive, the encoded Bell test with $W=I$ and $Q=G^{\mathsf T}$
+attains it and forces $h(G)=1$. For zero maximum take $Q=I$. The final
+inequality follows by applying the amplification bound twice. This uses
+no tensor closure of $\mathcal K$.
+\end{proof}
+
+On the same rectangular space as in Section~\ref{sec:strip} set
+\[
+ D_{\mathcal C}(Y)=s_{\mathcal C}(YY^\dagger)^{1/2}
+     =\max_{\omega\in\mathcal C}\|\sqrt{\omega}\,Y\|_{\rm HS},
+ \qquad D_\#=D_{\mathcal K},\qquad D=D_{\mathcal F}.
+\]
+Both are norms, since they are maxima of seminorms and
+$q^{-1/2}H\le D\le D_\#\le H$ for $q=2^m$. Denote by
+$J_{\mathcal C,\theta}$ the strip norm for $H,D_{\mathcal C}$, with
+the same convention at $0$ and $1$.
+
+\begin{theorem}\label{thm:cmp-local}
+Let $\rho=XX^\dagger$ be a density matrix, with any fixed finite number
+of purification columns. Suppose a complex linear map $E$ on this
+rectangular space satisfies
+\begin{equation}\label{eq:cmp-retract}
+ EX=X,\qquad H(EY)\le H(Y),\qquad D_\#(EY)\le D(Y)\quad\text{for all }Y.
+\end{equation}
+Then the extension bound and strong superadditivity in
+Theorem~\ref{thm:main} hold with this marginal.
+\end{theorem}
+
+By \eqref{eq:cmp-amplification} the last condition tests
+$2^{-j}g(V^\dagger(EY)(EY)^\dagger V)\le h(YY^\dagger)$ on each encoding.
+At each fixed shape the polar formula gives a first-order formula
+in the language of ordered rings. Its free variables are the real and
+imaginary entries of $X$. One quantifies over coefficients of $E$,
+tests positivity by Gram factorization, and expands Clifford conjugation
+on the finite Pauli alphabet. Quantifier elimination over real closed
+fields \cite{bpr} separately gives decidability for real algebraic
+coordinates. The formal proof establishes the formula equivalence only. For at most two qubits the product estimate
+gives $b=h$ and $E=I$ suffices. More generally,
+\[
+ J_{\mathcal K,\theta}(X)=J_{\mathcal F,\theta}(X)\quad(0\le\theta\le1)
+\]
+follows by applying $E$ to a strip path entrywise in the parameter.
+The reverse bound follows from $D\le D_\#$. Idempotence of $E$ plays
+no role. The proof of Theorem~\ref{thm:cmp-local} occupies the next two
+sections.
+
+\paragraph{Product and joint dictionaries.}
+The preparation channel $\Phi(X)=\sum_i X_{ii}P_i$ uses the one-qubit
+stabilizer projectors $P_i$. On matrix units one finds
+$(\Phi\otimes\Phi)(X)=\sum_{ij}X_{ij,ij} P_i\otimes P_j$.
+Thus any label state, even an entangled one, gives a convex mixture of
+product projectors. Diagonal inputs realize all such mixtures.
+The Bell projector has expectation $|\langle\bar s|t\rangle|^2/2$
+on $|s\rangle|t\rangle$, hence maximum $1/2$ on this convex hull,
+attained at $|00\rangle$. The joint dictionary attains one at the
+Bell state itself. Thus this preparation channel does not generate
+the joint dictionary by tensoring.
+
+\section{Testing the first register}\label{sec:conditioning}
+
+Let $\mathcal C$ be a compact convex set of positive semidefinite
+operators of trace at most one containing all free states.
+For a \emph{state} $\lambda$ (in particular $\operatorname{Tr}\lambda=1$), put
+\[
+ R_{\mathcal C}(\lambda)=\min_{\omega\in\mathcal C}
+ D_{\rm U}(\lambda\Vert\omega),\qquad
+ m_{\mathcal C}(\lambda)=\sup_{T>0}
+ \{\operatorname{Tr}\lambda\log T-\log s_{\mathcal C}(T)\}.
+\]
+The normalization in $m_{\mathcal C}$ is essential. Since
+$s_{\mathcal C}(\alpha I)=\alpha$ for $\alpha>0$, a test $\alpha I$
+would give $(\operatorname{Tr}\lambda-1)\log\alpha$, unbounded above
+at one end of the scale if the trace differed from one.
+For the individual blocks below $D_{\rm U}$ denotes the signed trace
+formula on positive operators of arbitrary finite trace, without a
+trace correction. A support violation still gives $+\infty$. With normalized target and subnormalized
+reference, Klein's inequality gives nonnegativity. The minimum exists
+by spectral truncation as in the introduction.
+
+\paragraph{Comparison for positive inputs.}
+We record the data processing facts needed below to keep track of
+normalization. For a supported pair $A,D$ with eigenvalues $a_i,d_j$
+and squared overlaps $w_{ij}$ between the two eigenbases, set
+\[
+ f(r)=\sum_{i,j}w_{ij}a_i\big[\log(ra_i+(1-r)d_j)-\log d_j\big],
+       \qquad 0\le r\le1 .
+\]
+Terms with zero prefactor are identically zero. Support inclusion
+ensures every remaining logarithm has positive argument. The endpoint
+difference is $D_{\rm U}(A\Vert D)$. Completing squares in the two
+eigenbases gives, for $0<r<1$,
+\begin{align*}
+ (1-r)f'(r)=\max_X\big\{
+ &2\Re\operatorname{Tr}XA-r\operatorname{Tr}XX^\dagger A\\
+ &-(1-r)\operatorname{Tr}X^\dagger XD-\operatorname{Tr}A\big\}.
+\end{align*}
+Indeed the quadratic coefficient for entry $ij$ is
+$ra_i+(1-r)d_j$ and the linear coefficient has modulus
+$a_i\sqrt{w_{ij}}$. At zero quadratic coefficient the linear term
+vanishes as well. Comparing the maxima pointwise and then taking
+endpoint differences proves three facts. Measuring a register in
+an orthonormal basis and keeping the remaining system can only
+decrease the divergence, since block-diagonal $X$ realize all the
+output tests. Forgetting the block index can only decrease it, since
+one may take the same $X$ on all blocks. Increasing the reference
+in the positive order decreases the divergence, by the sign of its
+quadratic term. Comparisons use support inclusion on the output,
+which follows by compressing the original domination $A\le cD$ for
+some finite $c$, or by summing the block dominations. The forgetting
+inequality applied to two proportionally scaled pairs also gives
+joint convexity.
+
+\begin{proposition}\label{prop:conditioning}
+For any joint state on $m$ qubits and an arbitrary finite qubit
+register $B$,
+\begin{equation}\label{eq:cmp-conditioning}
+                R(\tau_{AB})\ge R(\tau_B)+m_{\mathcal K_m}(\tau_A).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Measure the first register in an eigenbasis of $T>0$. Write $t_i$ for
+the eigenvalues and $\tau_i,\omega_i$ for the unnormalized blocks of
+the input and of a supported joint free reference. Reweight the
+reference blocks before forgetting the outcome. This gives
+\begin{align*}
+ D_{\rm U}(\tau\Vert\omega)
+ &\ge\sum_i D_{\rm U}(\tau_i\Vert\omega_i)\\
+ &\ge\operatorname{Tr}\tau_A\log T+
+ D_{\rm U}\left(\tau_B\middle\Vert\sum_i t_i\omega_i\right).
+\end{align*}
+The weighted sum can have trace above one. For every $G\ge0$ with
+$h(G)\le1$ its pairing with $G$ is
+$\operatorname{Tr}\omega(T\otimes G)\le h(T\otimes G)\le b(T)$.
+By the polar formula it is dominated by $b(T)$ times a free state
+on $B$. Reference order and rescaling thus lower bound the last
+divergence by $R(\tau_B)-\log b(T)$. Taking the minimum over joint
+references and the supremum over $T$ proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:pinch}
+For $\mathcal C_{km}=\mathcal F_{km}$ or $\mathcal K_{km}$,
+$q=2^m$, $k\ge1$ and $A=\rho^{\otimes k}$,
+\begin{equation}\label{eq:cmp-pinch}
+ R_{\mathcal C_{km}}(A)-\log v_k\le m_{\mathcal C_{km}}(A)
+ \le R_{\mathcal C_{km}}(A),\qquad
+ v_k=\binom{k+q^2-1}{q^2-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the variational and pinching argument of
+\cite[Lemma~1]{bft} and \cite[Lemma~2.4]{bbh}, with the
+subnormalized sets included. Measuring a test eigenbasis gives the
+upper bound by the scalar relative entropy inequality applied to the
+reference weights multiplied by the eigenvalues and then normalized.
+
+Write $\mathcal C=\mathcal C_{km}$. For each $T>0$, the minimum
+over $W\in\mathcal C$ of $L(W,\alpha T)$ is
+$\operatorname{Tr}A\log T+\log\alpha+1-\alpha s_{\mathcal C}(T)$,
+maximized at $\alpha=1/s_{\mathcal C}(T)$. Hence $m_{\mathcal C}(A)$
+is the supremum over $T>0$ of the minimum over $W\in\mathcal C$ of
+\[
+              L(W,T)=\operatorname{Tr}A\log T+1-\operatorname{Tr}WT.
+\]
+There is a common reference $W$ with $L(W,T)\le m_{\mathcal C}(A)$
+for every $T>0$. Indeed $L$ is affine and continuous in $W$.
+It is concave in $T$ by the preceding convexity result, and continuous
+on the positive definite cone by continuity of the matrix logarithm.
+Sion's theorem \cite{sion} therefore interchanges the minimum and
+supremum. Only $\mathcal C$ needs to be compact. Equivalently, if no
+common $W$ existed, the sets $\{W:L(W,T)>m_{\mathcal C}(A)\}$ would
+admit a finite subcover. The maximum over those finitely many tests
+would have minimum strictly above $m_{\mathcal C}(A)$, contradicting
+minimax on their compact convex hull.
+
+We now use a symmetry specific to the two families under consideration.
+Both $\mathcal F_{km}$ and $\mathcal K_{km}$ are closed under copy
+permutations. Averaging $W$ over those permutations keeps it in the
+family and preserves all the inequalities, by invariance of $A$ and
+closure of the test cone under conjugation. Its distinct spectral projections are linearly
+independent and permutation invariant. In a product basis their entries
+are constant on orbits indexed by multisets of $k$ row--column pairs
+from $q^2$ choices. Thus their number $v$ is at most $v_k$.
+If $A$ had positive mass on the kernel of $W$, taking $T$ equal to
+identity on the support with a diverging scalar on the kernel would
+contradict the uniform inequality.
+
+Pinch $A$ to $P=\sum_j P_j A P_j$ in the distinct spectral projections
+of $W$. The inequality $A\le vP$ follows by summing
+$(P_i-P_j)A(P_i-P_j)\ge0$ over pairs. Reference order gives
+$D_{\rm U}(A\Vert P)\le\log v$. Fill the kernel of $W$ with ones,
+obtaining $W'>0$, and put $P'=e^{-\epsilon}P+(1-e^{-\epsilon})I/q^k$
+for $\epsilon>0$. The commuting likelihood ratio $T=P'(W')^{-1}$
+is positive definite, with $\operatorname{Tr}WT\le1$.
+The filled kernel makes no contribution to the logarithmic expectation
+under $A$, and $P'\ge e^{-\epsilon}P$ gives
+\[
+ m_{\mathcal C}(A)\ge L(W,T)
+ \ge D_{\rm U}(A\Vert W)-D_{\rm U}(A\Vert P)-\epsilon .
+\]
+Letting $\epsilon\downarrow0$ proves the lower bound. Pinching here
+is only a comparison of divergences.
+\end{proof}
+
+\paragraph{The hierarchy on one marginal.}
+Set
+\[
+ \ell(\rho)=\sup_{k\ge1} k^{-1}m_{\mathcal K_{km}}(\rho^{\otimes k}).
+\]
+Product tests and the submultiplicativity of $b$ make the numerators
+superadditive. The supremum is a limit, finite by the maximally mixed
+reference. Since $\log v_k=o(k)$, \eqref{eq:cmp-pinch} gives
+\[
+ \ell(\rho)=\lim_{k\to\infty} k^{-1}R_{\mathcal K_{km}}(\rho^{\otimes k})
+ \le d(\rho)=\lim_{k\to\infty}k^{-1}m_{\mathcal F_{km}}(\rho^{\otimes k}).
+\]
+Applying \eqref{eq:cmp-conditioning} to copies of any joint state and
+grouping the $A$ and $B$ registers yields
+\begin{equation}\label{eq:cmp-hierarchy}
+                 d(\tau_{AB})\ge\ell(\tau_A)+d(\tau_B).
+\end{equation}
+In particular $\ell(\rho)=d(\rho)$ suffices for strong superadditivity
+with this marginal.
+
+\section{Initial slopes and the transfer to all powers}\label{sec:slopes}
+
+Let $\mathcal C$ satisfy the compactness, convexity, trace and
+inclusion assumptions of Section~\ref{sec:conditioning}. The following
+fixed-block comparison requires no permutation invariance. For a unit
+purification $X$ of $\rho$ put
+\[
+ p_{\mathcal C,\theta}(X)=-\frac2\theta\log J_{\mathcal C,\theta}(X)
+ \qquad (0<\theta<1).
+\]
+The logarithm is finite since $J_{\mathcal C,\theta}\ge J_\theta\ge \mathcal P_\theta$
+and a nonzero matrix has a nonzero pairing with itself.
+
+\begin{lemma}\label{lem:cmp-slope}
+At fixed finite dimension,
+\begin{equation}\label{eq:cmp-slope}
+\begin{split}
+ S(\rho)+m_{\mathcal C}(\rho)
+ &\le\liminf_{\theta\downarrow0}p_{\mathcal C,\theta}(X)\\
+ &\le\limsup_{\theta\downarrow0}p_{\mathcal C,\theta}(X)
+       \le S(\rho)+R_{\mathcal C}(\rho).
+\end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $T>0$, set $Y_\theta=T^{-\theta/2}X$ and
+$B_\theta=Y_\theta Y_\theta^\dagger$. Write the left polar decomposition
+$Y_\theta=B_\theta^{1/2}U_\theta$, where
+$U_\theta U_\theta^\dagger$ is the support projection of $B_\theta$.
+Here $\ker Y_\theta=\ker X$, so the initial space of the partial
+isometry is fixed. Use the path
+\[
+ F(z)=T^{z/2}B_\theta^{(1-z)/(2(1-\theta))}U_\theta .
+\]
+The power acts on the support and vanishes on the kernel, including
+when its real part is zero. In coordinates the second and third
+factors together are $B_\theta^{(\theta-z)/(2(1-\theta))}Y_\theta$.
+Equivalently let $W_\theta=(Y_\theta^\dagger Y_\theta)^{1/2}$. Then
+$Y_\theta=U_\theta W_\theta$ and the same path is
+$T^{z/2}U_\theta W_\theta^{(1-z)/(1-\theta)}$.
+Indeed $f(YY^\dagger)Y=Yf(Y^\dagger Y)$ for any scalar function
+on the finite spectra. In the two eigenbases the corresponding matrix
+entry of $Y$ vanishes whenever the eigenvalues differ. This also gives
+the same trace for powers with positive real exponent on either Gram
+matrix, because zero eigenvalues contribute zero.
+All entries are finite sums of bounded analytic exponentials on the
+strip, and $F(\theta)=X$. On the right $FF^\dagger\le T$. On the
+left $H(F)^2=l_\theta=\operatorname{Tr}B_\theta^{1/(1-\theta)}$.
+Multiplying by $\exp((z-\theta)(\log l_\theta-\log s_{\mathcal C}(T))/2)$
+therefore gives
+\[
+ 2\log J_{\mathcal C,\theta}(X)
+ \le(1-\theta)\log l_\theta+\theta\log s_{\mathcal C}(T).
+\]
+
+We justify the differentiation in the presence of a kernel, without
+choosing differentiable eigenvectors. For $0\le x\le2$, $0\le u\le1$,
+\[
+ 0\le x^{1+u}-x-u x\log x\le32u^2 .
+\]
+Indeed, for $x>0$ take $v=u\log x$. Since $e^v\le2$, the tangent
+bounds at $0$ and $v$ give $0\le e^v-1-v\le2v^2$.
+Applying $\log y\le y-1$ to $\sqrt x$ and $1/\sqrt x$ gives
+$x\log^2 x\le16$. At zero the continuous extension suffices.
+Now $B_\theta\to\rho$, so its trace is at most two near zero.
+With $u=\theta/(1-\theta)$ the preceding estimate gives
+\[
+ l_\theta=\operatorname{Tr}B_\theta-u S(B_\theta)+O(q u^2),
+ \qquad S(B)=-\operatorname{Tr}B\log B .
+\]
+Continuity of $x\log x$ gives $S(B_\theta)\to S(\rho)$. The remaining
+term is $\operatorname{Tr}\rho T^{-\theta}$, whose derivative at zero
+is $-\operatorname{Tr}\rho\log T$. Thus $l_0=1$ and
+$l'_{0+}=-S(\rho)-\operatorname{Tr}\rho\log T$. Taking the limit for
+this fixed $T$ and then the supremum proves the first bound.
+
+For the upper bound fix $\omega>0$ in $\mathcal C$. For any admissible
+path $F$ of cost $a$ through $X$, the scalar
+\[
+ \operatorname{Tr} X^\dagger\omega^{(z-\theta)/2}F(z)
+\]
+equals one at $\theta$. Its modulus on either edge is at most
+$aH(\omega^{-\theta/2}X)$ by Cauchy--Schwarz and
+$H(\omega^{1/2}F)\le D_{\mathcal C}(F)$. The three-lines theorem
+and the infimum over $F$ give
+$J_{\mathcal C,\theta}^{-2}(X)\le\operatorname{Tr}\rho\,\omega^{-\theta}$.
+Taking the logarithmic derivative gives the bound
+$-\operatorname{Tr}\rho\log\omega$ on the limsup. For any permitted
+singular reference replace it by $t\omega+(1-t)I/q$ for $0<t<1$.
+The cross entropy increases by at most $-\log t$ on the supported
+target. Letting $t\uparrow1$ gives the result, also for subnormalized
+references.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cmp-local}]
+The strip duality proof gives
+$J_{\mathcal F,\theta}(X\otimes Y)\ge
+J_{\mathcal F,\theta}(X)J_{\mathcal F,\theta}(Y)$ with arbitrary
+physical sizes. In the other direction tensoring analytic paths and
+using \eqref{eq:cmp-amplification} gives
+$J_{\mathcal K,\theta}(X\otimes Y)\le
+J_{\mathcal K,\theta}(X)J_{\mathcal K,\theta}(Y)$.
+Both norms are unchanged by reordering physical wires and auxiliary
+columns. Fix $k\ge1$. At each interior $\theta$, taking $-2/\theta$
+times the logarithm of the two tensor bounds gives
+\[
+ k^{-1}p_{\mathcal F_{km},\theta}(X^{\otimes k})\le p_{\mathcal F_m,\theta}(X),
+ \qquad p_{\mathcal K_m,\theta}(X)\le k^{-1}p_{\mathcal K_{km},\theta}(X^{\otimes k}).
+\]
+Now take the right liminf and limsup at zero, denoted by $p^-$ and
+$p^+$, respectively. Applying \eqref{eq:cmp-slope} to the fixed block
+and using $S(\rho^{\otimes k})=kS(\rho)$ gives
+\begin{align}
+ S(\rho)+k^{-1}m_{\mathcal F_{km}}(\rho^{\otimes k})
+   &\le p^-_{\mathcal F}(X),\label{eq:cmp-F}\\
+ p^+_{\mathcal K}(X)
+   &\le S(\rho)+k^{-1}R_{\mathcal K_{km}}(\rho^{\otimes k}).
+   \label{eq:cmp-K}
+\end{align}
+Letting $k\to\infty$ in \eqref{eq:cmp-F} gives the lower bound
+$S(\rho)+d(\rho)$. The proof now needs only
+\begin{equation}\label{eq:cmp-germ}
+ \liminf_{\theta\downarrow0}\frac1\theta
+ \log\frac{J_{\mathcal K,\theta}(X)}{J_{\mathcal F,\theta}(X)}=0.
+\end{equation}
+Indeed the expression inside the limit is half the difference
+$p_{\mathcal F,\theta}-p_{\mathcal K,\theta}$. A strict inequality
+$p^-_{\mathcal F}>p^+_{\mathcal K}$ would bound this difference
+away from zero. Hence \eqref{eq:cmp-K} gives
+$R_{\mathcal K_{km}}(\rho^{\otimes k})\ge kd(\rho)$ for every~$k\ge1$. Combining \eqref{eq:cmp-pinch} and \eqref{eq:cmp-conditioning}
+proves the extension bound. The hypothesis \eqref{eq:cmp-retract}
+implies \eqref{eq:cmp-germ}, and in fact forces both slopes to converge
+to $S(\rho)+d(\rho)$, by equality of the strip norms and $\ell\le d$.
+
+Even under \eqref{eq:cmp-germ} one obtains $\ell(\rho)=d(\rho)$.
+Thus \eqref{eq:cmp-hierarchy} proves strong superadditivity, and
+subadditivity gives equality on products. Iteration gives
+\[
+ d(\tau)\ \ge\ \sum_i d(\tau_{A_i})+d(\tau_B)
+\]
+for disjoint blocks $A_i$ of at most two qubits and their complement
+$B$. Reorder the coordinates to put the chosen blocks first. Taking
+each successive marginal sums over precisely the original complementary
+coordinates, so every term on the right uses the initial state.
+\end{proof}
+
+\paragraph{The full hierarchy.}
+For arbitrary $\rho$, applying \eqref{eq:cmp-K} to a fixed block of
+$k$ copies, then sending its repetition count to infinity, yields
+\[
+ \frac{p^+_{\mathcal K_{km}}(X^{\otimes k})}{k}
+   \le S(\rho)+\ell(\rho),
+\]
+since $\ell(\rho^{\otimes k})=k\ell(\rho)$ by the subsequence of
+multiples of $k$. In the reverse direction \eqref{eq:cmp-slope}
+bounds the corresponding lower slope per copy from below by
+$S(\rho)+m_{\mathcal K_{km}}(\rho^{\otimes k})/k$. Consequently
+\[
+ S(\rho)+\ell(\rho)
+ =\sup_{k\ge1}\frac{p^-_{\mathcal K_{km}}(X^{\otimes k})}{k}
+ =\sup_{k\ge1}\frac{p^+_{\mathcal K_{km}}(X^{\otimes k})}{k}.
+\]
+These expressions describe the contribution obtained by tests on
+the first register. We do not assert necessity of either sufficient
+condition.
+
+\section{Two ways to verify the local condition}\label{sec:applications}
+
+\subsection{A symmetry test with support multiplicities}
+
+Let $\mathcal G$ be a finite group of Clifford unitaries preserving
+$\rho$. Take an orthonormal support frame $W$, with $WW^\dagger$ the
+support projection, and put $X=\sqrt\rho\,W$. This uses
+$\operatorname{rank}\rho$ columns. For $U\in\mathcal G$ the restriction
+$U_s=W^\dagger U W$ is unitary. Set
+\[
+             E(Y)=|\mathcal G|^{-1}\sum_{U\in\mathcal G} UYU_s^\dagger .
+\]
+For a finite projective action take all determinant-one lifts over
+each group element. These lifts form a finite central extension.
+Indeed each fiber consists of phases solving a scalar equation of
+degree $q$, and phases cancel between the physical and support
+actions, so the average is unchanged.
+Each summand preserves $H,D$ and fixes $X$. Invariance of the average
+under left translation shows that the image is exactly the space of
+intertwiners $UZ=ZU_s$. Hence $E$ satisfies \eqref{eq:cmp-retract}
+precisely when $b(ZZ^\dagger)=h(ZZ^\dagger)$ on this image.
+
+\begin{proposition}\label{prop:multiplicities}
+Write the physical representation as
+$\bigoplus_i W_i\otimes\mathbb C^{m_i}$ with inequivalent irreducible
+$W_i$, and let $r_i$ be their multiplicities on the support. The
+matrices $ZZ^\dagger$ to test are exactly
+\[
+         \bigoplus_i I_{W_i}\otimes G_i,\qquad
+         G_i\ge0,\qquad \operatorname{rank}G_i\le r_i .
+\]
+\end{proposition}
+\begin{proof}
+Decompose the support and its orthogonal complement separately into
+minimal nonzero projections commuting with the representation. To
+obtain such a decomposition, split off a proper commuting subprojection
+whenever possible. The two ranks decrease. A commuting operator in
+one minimal corner is scalar on it. Indeed, for a nonzero Hermitian
+operator a spectral projection onto a nonzero eigenvalue commutes
+with the representation and fills the corner by minimality. Apply this
+to the Hermitian and skew-Hermitian parts. If a commuting operator
+$L$ between two minimal corners is nonzero, $LL^\dagger$ and
+$L^\dagger L$ are positive scalar multiples of the corner projections.
+The scalars agree by associativity, so rescaling gives a partial
+isometry identifying the two representations.
+
+Group equivalent corners, and choose such an isometry $V_j$ from a
+common representative to each copy $j$ of that type.
+The products $V_jV_k^\dagger$ within a type are matrix units. Every
+commuting operator expands in these units since its corner entries
+pull back to scalars, and entries across types vanish.
+The map $Z\mapsto ZW^\dagger$ identifies the intertwiners with the
+commuting operators that vanish on the support complement, with
+inverse $A\mapsto AW$. In the matrix units this leaves exactly
+$r_i$ available columns in block $i$. The possible Gram matrices
+are therefore the stated blocks. Conversely every allowed $G_i$
+has a factor of width $r_i$, obtained from its nonzero eigenvalues
+and padded by zero columns. Combining these factors gives $Z$.
+\end{proof}
+
+For the trivial group only $\operatorname{rank}G\le\operatorname{rank}\rho$
+remains. In particular it suffices that
+$g(G)\le2^j h(G)$ for every positive $G$ of at most this rank on
+each $j\le m$ logical register. Compression does not increase rank
+or $h$.
+
+\subsection{Two stabilizer lines in arbitrary dimension}
+
+\begin{corollary}\label{cor:cmp-pair}
+If the support of $\rho$ lies in the span of two stabilizer vectors,
+Theorem~\ref{thm:cmp-local} applies. This includes every pure state
+of stabilizer rank at most two. A mixed state may have coherences
+throughout the common span.
+\end{corollary}
+
+\paragraph{A sufficient overlap estimate.}
+Let $f_j$ be the minimum over unit $j$-qubit vectors of the largest
+squared stabilizer overlap. The minimum exists by compactness and
+finiteness of the stabilizer lines. We use
+\begin{equation}\label{eq:weak-three}
+ 8 f_3\ \ge\ 2(1+1/\sqrt3)\ >\ \frac{2}{1-1/\sqrt8}.
+\end{equation}
+For a unit vector $x$ on $j\ge1$ qubits, measure a Hermitian Pauli $P$
+with nonzero binary label. The more likely outcome has probability
+$p=(1+|\langle x,Px\rangle|)/2$. Decode that branch onto $j-1$ qubits
+and lift a best stabilizer through the encoding. Its squared overlap
+with $x$ is at least $p f_{j-1}$, since the other outcome is orthogonal.
+Taking the minimum gives $f_j\ge f_{j-1}/2$, so $2^j f_j$ is nondecreasing.
+On one qubit the Bloch sphere gives $f_1=(1+1/\sqrt3)/2$, attained
+on a body diagonal.
+
+For a two-qubit pure state let $t$ be the largest absolute Pauli
+expectation over nonzero labels. Suppose $t<1/2$. Conjugate a maximizing
+Pauli to the first $Z$ with positive expectation. Let $u,v$ be the
+unit Bloch vectors of the conditional states on the second qubit.
+Testing $I\otimes\sigma_i$ and $Z\otimes\sigma_i$ gives
+\[
+                    (1+t)|u_i|+(1-t)|v_i|\le2t.
+\]
+Each $|u_i|<2/3$ and hence each $|u_i|>1/3$ by the unit norm.
+Squaring and summing gives a contradiction,
+\[
+  2(1-t^2)/3\le2(1-t^2)\sum_i |u_i v_i|\le10t^2-2,
+\]
+since $\|v\|_1\ge1$. Thus $f_2\ge(3/4)f_1$. On three qubits the
+63 squared expectations sum to seven by Pauli orthogonality, giving
+$t\ge1/3$ and $f_3\ge(2/3)f_2$. This proves \eqref{eq:weak-three},
+using $1+\sqrt3<\sqrt8$ for strictness.
+
+\paragraph{Projection and domination.}
+Let $\Pi$ project onto the proposed support space. Suppose it is a
+convex combination of Clifford unitaries and some free $\Omega$ satisfies
+$\Omega\ge c\Pi$ with $c\ge 1/(8f_3)$. Taking $EY=\Pi Y$ preserves
+the center and contracts $H,D$. For $G=(EY)(EY)^\dagger$ one has
+$h(G)\ge c\operatorname{Tr}G$. In \eqref{eq:cmp-amplification} the
+terms with $j\le2$ are bounded by $h(V^\dagger GV)\le h(G)$,
+using $b=h$ on $j$ logical qubits. For $j\ge3$ a polar test $T$
+with $h(T)\le1$ has largest eigenvalue at most $1/f_j$ by testing
+a top eigenvector against its best stabilizer. Thus
+\[
+ 2^{-j}g(V^\dagger GV)\le
+       \frac{\operatorname{Tr}G}{2^j f_j}\le h(G).
+\]
+This proves the required contraction.
+
+There is a second sufficient case. If the support is contained in a
+stabilizer code with at most two logical qubits, take its projection,
+the average of the signed check group. A Clifford decodes $G$ as a
+fixed zero-string projection tensored with a logical positive operator
+$G_0$. The zero-string factor has $b=h=1$ by submultiplicativity and
+the one-qubit case. Hence $b(G)\le h(G_0)\le h(G)$ by encoding a
+logical test. This also covers zero logical qubits.
+
+\begin{proof}[Proof of Corollary~\ref{cor:cmp-pair}]
+Choose unit representatives $s,t$. Coinciding rays fall under the
+zero-logical-qubit case. For distinct nonorthogonal rays one common
+Clifford and a phase make them
+\[
+       |0^m\rangle,\qquad |0^{m-k}\rangle |+^k\rangle,\quad 1\le k\le m .
+\]
+Indeed after sending $s$ to the origin the affine support of $t$
+contains zero and is linear. Take a linear retraction $R$ onto this
+support and define $D_{xx}=t(Rx)/t(0)$. The nonzero entries of $t$
+have equal modulus, so $D$ is a diagonal unitary.
+The stabilizing translations imply that the ratio in each difference
+direction is a fourth root of unity times a binary character. The
+ratio formula shows that $D$ normalizes the Paulis. Applying
+$D^\dagger$ to $t$ cancels the phases and fixes $|0^m\rangle$.
+An invertible binary linear transformation
+places the support in the final $k$ positions. For $k\le2$ use the
+small code case. Otherwise the average of all $Z$ strings on the
+first $m-k$ qubits projects onto the origin there. On the last $k$ put
+$u=(2^k-1)^{-1/2}\sum_{y\ne0}|y\rangle$. For $U_L|x\rangle=|Lx\rangle$,
+\[
+ \frac1{|{\rm GL}(k,2)|}\sum_{L\in{\rm GL}(k,2)} U_L
+    = |0^k\rangle\langle0^k|+|u\rangle\langle u|.
+\]
+Indeed zero is fixed, and the same number of group elements sends any
+fixed nonzero input to each nonzero output. The range is therefore
+$\operatorname{span}\{|0^k\rangle,|+^k\rangle\}$. The tensor product
+of the averages is the required plane projection and a convex
+combination of Clifford unitaries. The free state $\Omega=(ss^\dagger+tt^\dagger)/2$ has
+smaller eigenvalue $(1-2^{-k/2})/2$ on the plane, sufficient by
+\eqref{eq:weak-three}.
+
+For orthogonal rays a common Hermitian Pauli $Q$ gives opposite
+readings. Otherwise the check signs coincide on the intersection,
+so expanding the two projectors gives a positive trace of their
+product. With $E_\pm=(I\pm Q)/2$, a signed check $A$ of the first
+state commutes with $Q$, and $E_+A+E_-$ is Clifford. Indeed one
+may put $Q$ on a single control qubit, leaving a controlled Pauli
+and a possible control phase. Averaging over the first check group
+gives $ss^\dagger+E_-$. The corresponding average on the other
+branch gives $tt^\dagger+E_+$. Their product is the plane projection,
+and the same $\Omega$ gives $c=1/2$.
+\end{proof}
+
+This is a finite search over pairs of stabilizer lines for fixed $m$.
+The two rays $|0^m\rangle$ and $|+^m\rangle$ have no common nontrivial
+Pauli check. For $m>2$ their span is therefore outside the small code
+case. Ordinary matrix rank alone does not specify the required support.
+For example, with $v=|10\rangle+2|01\rangle$, the two-qubit state
+$(|00\rangle\langle00|+vv^\dagger)/6$ has rank two. Its support
+contains only one stabilizer line, since every vector with a nonzero
+$v$ component has unequal nonzero coordinate moduli. The two-qubit
+bound still applies to this state.
+
+\section{Rates and allocation of a log budget}\label{sec:rates}
+We now fix the interpolation parameter before taking a copy limit.
+This yields the operational threshold in Section~\ref{sec:threshold},
+used for the conjugate-pair bound and the conversion converse in
+Sections~\ref{sec:pairs} and~\ref{sec:conversion}.
+For a unit purification $X$ on $m$ physical qubits let $X_k$ be its
+$k$-fold product.
+The auxiliary index set can be any finite set, hence the index for $k$
+copies is a tuple. At budget $R\ge0$ define
+\[
+ s_k(R)=\sup\{|\langle Z,X_k\rangle|^2:
+          H(Z)=1,\ a(Z)^2\le e^{kR}\},\qquad
+ E_X(R)=\lim_{k\to\infty}-k^{-1}\log s_k(R).
+\]
+For every finite $k$ the supremum is attained. Indeed the feasible set
+is a closed subset of the unit sphere, by finite-dimensional continuity
+of the row norm. At zero budget the maximum is $D(X_k)^2>0$. To see this, take a
+maximizing stabilizer $v$ and let $Q=vv^\dagger$. Then
+$H(QX_k)=D(X_k)$, and $a(QX_k)=H(QX_k)$ by its one-row decomposition.
+Normalizing gives equality in the dual bound. Thus
+\[
+                 s_k(0)\le s_k(R)\le e^{kR}s_k(0).
+\]
+Equivalently, the total loss $-\log s_k(R)$ is the infimum of all $s$ for which
+there exists a unit test with budget $kR$ and squared overlap at
+least $e^{-s}$. This avoids assigning a real logarithm to zero.
+
+Concatenating tests gives subadditivity of these total losses.
+Regrouping the copies permutes the auxiliary columns and applies an
+invertible binary reindexing, hence a Clifford, on the physical register.
+Fekete's lemma gives existence of the limit as the infimum over positive
+lengths. The exponent is nonnegative and nonincreasing.
+For convexity, choose budgets $R_0\le R_1$ and finite tests with
+loss per copy at most $E_X(R_i)+\varepsilon$ for $i=0,1$.
+Repeat the tests to a common length $l$ without increasing either
+bound. For $t\in[0,1]$ let $u_j=\lfloor jt\rfloor/j$. Among $j$ blocks
+use the second test on exactly $ju_j$ blocks. The total budget is at
+most $jl((1-t)R_0+tR_1)$, so
+\[
+ E_X((1-t)R_0+tR_1)
+ \le (1-u_j)E_X(R_0)+u_jE_X(R_1)+\varepsilon.
+\]
+Send $j\to\infty$, then $\varepsilon\downarrow0$.
+Since $E_X(0)\le E_X(R)+R$, all slopes lie in $[-1,0]$, including at zero.
+In particular $E_X$ is continuous.
+
+For $0\le\theta\le1$ put
+\[
+ \psi_X(\theta)=\inf_{R\ge0}\{E_X(R)+\theta R\}.
+\]
+A supporting slope $-\theta$ exists at each $R\ge0$. Explicitly one can
+take $\theta=\sup_{u>R}(E_X(R)-E_X(u))/(u-R)$, since convexity orders
+adjacent secants. Consequently
+\[
+ E_X(R)=\max_{0\le\theta\le1}(\psi_X(\theta)-\theta R).
+\]
+The open interval also determines the curve. For a positive supporting
+parameter use $\psi_X(a\theta)\ge a \psi_X(\theta)$ for $0<a<1$ and let
+$a\uparrow1$. At zero use $\psi_X(t)\ge \psi_X(0)$ and $t\downarrow0$.
+
+\begin{proposition}\label{prop:penalty}
+At every fixed $0\le\theta\le1$,
+\[
+ \psi_X(\theta)
+  =\lim_{k\to\infty}\frac{-2\log \mathcal P_\theta(X_k)}k
+  =\lim_{k\to\infty}\frac{-2\log J_\theta(X_k)}k .
+\]
+For unit purifications $X,Y$ with arbitrary finite column dimensions
+and at most two physical qubits in $X$, the following identities hold.
+\[
+ \begin{aligned}
+ \psi_X(\theta)&=-2\log J_\theta(X),\\
+ \psi_{X\otimes Y}(\theta)&=\psi_X(\theta)+\psi_Y(\theta),\\
+ E_{X\otimes Y}(R)&=\min_{0\le r\le R}\{E_X(r)+E_Y(R-r)\}.
+ \end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+For each $k\ge1$ the following identity holds, including both endpoints,
+\[
+ \frac{-2\log \mathcal P_\theta(X_k)}k
+  =\inf_{R\ge0}\left\{\frac{-\log s_k(R)}k+\theta R\right\}.
+\]
+Every nonzero test can be normalized. Charge its actual budget and
+loss to obtain one inequality. Conversely each optimal budgeted test
+achieves its overlap with actual cost no greater than the stated budget.
+This gives the other inequality. Taking the infimum over $k$ and
+commuting the two infima yields $\psi_X(\theta)$. In particular the limit
+of the penalized rates in the proposition also equals their infimum.
+For an interior parameter, $k \psi_X(\theta)\le-2\log \mathcal P_\theta(X_k)$.
+Also a test with total budget $b$ and total loss $s$ implies
+$-2\log J_\theta(X_k)\le-2\log \mathcal P_\theta(X_k)\le s+\theta b$.
+Supermultiplicativity of $J_\theta$ gives a nonnegative subadditive
+sequence $-2\log J_\theta(X_k)$. Its limiting rate is at most
+$\psi_X(\theta)$ by the preceding inequality and the two infima.
+The difference between the two finite rates is at most
+$2\log(2+2ekm)/k$, which tends to zero. The comparison is used once
+on the complete register. By the tensor identity, peeling off the
+small factors one at a time gives
+$J_\theta((X\otimes Y)_k)=J_\theta(X)^k J_\theta(Y_k)$, proving both
+penalty formulas in the interior. At zero the two norms equal one on
+unit targets and $\psi_X(0)=0$. At one both norms equal $D$, so
+$-2\log \mathcal P_1(X_k)=-\log s_k(0)$ and $\psi_X(1)=E_X(0)$ by the initial
+slope bound. These endpoint quantities obey the same formulas by the
+small-factor multiplication of $D$.
+The minimum over budget splits exists by compactness.
+The resulting function is nonnegative, decreasing in the weak sense,
+convex by mixing minimizing splits and has the same initial slope bound.
+Its penalty equals the sum of the two penalties by independent optimization
+over the two nonnegative budgets. The open-interval duality just proved
+gives the claimed equality.
+\end{proof}
+
+\section{The entropy threshold}\label{sec:threshold}
+For a unit purification $X$ with an $m$-qubit physical marginal $\rho$ set
+$c_X=S(\rho)+d(\rho)$.
+
+\begin{theorem}\label{thm:threshold}
+For every $R\ge0$, $E_X(R)=0$ if and only if $R\ge c_X$.
+\end{theorem}
+
+\paragraph{The direct bound.}
+Fix $c_X<u<R$. Choose a block length $j$ and a free reference on the
+whole block whose cross entropy with $\rho^{\otimes j}$ is strictly
+below $ju$. One can take the reference positive definite by mixing
+with a small amount of the maximally mixed state. In its eigenbasis
+the spectral measure of minus the log reference on independent groups
+is a sum of independent bounded variables. A cutoff between the mean
+and $ju$ therefore has exponentially small discarded mass. Retain the
+fewer than $j$ remaining copies exactly and dominate their identity
+by a fixed multiple of the maximally mixed reference. Absorbing this
+constant in the strict margin gives, for all large $k$, a physical
+projector $P$ and free $\omega$ with
+\[
+  1-\operatorname{Tr}(P\rho^{\otimes k})\le e^{-\gamma k},
+  \qquad P\preceq e^{ku}\omega .
+\]
+In particular $q=\|P X_k\|_{\rm HS}^2\ge1-e^{-\gamma k}$.
+By Cauchy--Schwarz,
+$|\langle PX_k,Y\rangle|^2\le\|PY\|_{\rm HS}^2\le e^{ku}D(Y)^2$.
+Thus $PX_k/\sqrt q$
+has squared cost at most $e^{ku}/q$ and squared overlap $q$.
+This proves $E_X(R)=0$. Continuity covers equality at the threshold.
+At equality the zero exponent alone asserts subexponential loss. The
+exponential approach to unit success holds for $R>c_X$, where $s_k(R)\to1$.
+Below the threshold, $s_k(R)\le e^{-k E_X(R)}$ for every positive $k$.
+
+\paragraph{A discrete Chebyshev filter.}
+Regard a single matrix as a vector on the physical and column registers.
+Write $\Pi=|X\rangle\langle X|$ and $U_z=\Pi+z(I-\Pi)$.
+For $|z|=1$ this preserves Hilbert--Schmidt norm. There is a finite
+constant $C_X$ such that for \emph{every} matrix $Z$ on $k$ blocks
+\[
+     a(U_z^{\otimes k} Z)\le (1+C_X|1-z|)^k a(Z).                  \tag{A}
+\]
+To verify it, write the matrix of $\Pi$ in auxiliary input and output
+coordinates. Expand every physical matrix block in the Hermitian
+Pauli basis. This expresses its action as a finite sum
+$\sum_{v,i,j} c_{vij}W_v Z E_{ij}$ with $E_{ij}$ auxiliary matrix units.
+Take $C_X=\sum|c_{vij}|$. Expand $U_z=zI+(1-z)\Pi$ across all blocks.
+Every summand acts by a physical Pauli and an auxiliary partial isometry.
+The latter contracts the Euclidean length of every coefficient row,
+since $VV^\dagger$ is a projection for any such $V$.
+The sum of coefficient moduli gives (A), including inputs entangled
+across the physical blocks.
+
+For $0<b\le1/2$ define the analytic polynomials
+\[
+ \begin{aligned}
+ H_0&=2,\qquad H_1=1+2bz+z^2,\\
+ H_{j+2}&=(1+2bz+z^2)H_{j+1}-(1-b)^2 z^2 H_j .
+ \end{aligned}
+\]
+Their degrees are at most $2j$ and $H_j(0)=1$ for $j\ge1$.
+On the unit circle the recurrence gives $|H_j|\le 2\cdot7^j$.
+If $|z-1|\ge 2\sqrt b$, then $x=(\Re z+b)/(1-b)$ lies in $[-1,1]$.
+The cosine recurrence yields
+$H_j(z)=2((1-b)z)^j\cos(j\arccos x)$, so here
+$|H_j(z)|\le 2(1-b)^j$.
+
+Fix $j\ge1$ and an integer $N>k+2j$. The entries of
+$H_j(z)U_z^{\otimes k}$ are polynomials of degree at most $k+2j$.
+Averaging over the $N$th roots of unity kills each nonconstant monomial,
+by the geometric sum. The average applied to $Z$ is exactly
+$\langle X_k,Z\rangle X_k$. Keep only the terms with $|z-1|<2\sqrt b$
+and retain the denominator $N$ in the average. For $H(Z)\le1$ the resulting
+matrix $V$ satisfies
+\[
+ \begin{aligned}
+ H(V-\langle X_k,Z\rangle X_k)&\le 2(1-b)^j,\\
+ a(V)&\le 2\cdot7^j(1+2\sqrt b\,C_X)^k a(Z).
+ \end{aligned}
+\]
+This implements filtering using only unit-modulus phases in the joint
+purification space.
+
+\paragraph{Cross entropy after filtering.}
+For any unit matrix $W$ the optimal row expansion in
+Lemma~\ref{lem:inverse} gives a free state $\omega_0$. Mix it equally
+with the maximally mixed state to obtain $\omega$. The quadratic
+bound in that proof becomes
+$|\langle W,Y\rangle|^2\le 2a(W)^2q_{\omega}(Y)$.
+Take $Y=\omega^{-1}W$ and use scalar Jensen on the spectral measure
+of $\omega$ to get
+$-\operatorname{Tr}WW^\dagger\log\omega\le\log(2a(W)^2)$.
+The spectrum of $\omega$ lies in $[2^{-km-1},1]$, hence
+$\|\log\omega\|_{\rm op}\le(km+1)\log2$. The cross entropy of
+$X_k X_k^\dagger$ relative to $\omega$ is at least $kc_X$ by the
+infimum formula for $d$. Subtract the two quadratic forms in $X_k,W$
+and apply Cauchy--Schwarz to the two terms containing $W-X_k$ to get
+\[
+ k c_X\le \log(2a(W)^2)+
+     2(km+1)\log 2\, H(W-X_k).                                     \tag{B}
+\]
+
+\paragraph{The reverse bound.}
+Suppose $E_X(R)=0$. Fix an integer $L\ge1$ and take
+$\sqrt b=1/[2(1+LC_X)]$, so $2L\sqrt b\,C_X\le1$.
+By the infimum characterization of the exponent, some block of
+length $l\ge1$ has a test of loss per copy below $b/L$.
+Let $j$ run through positive multiples of $l$. Repeating the test
+$Lj/l$ times gives lengths $k=Lj$ and tests $Z$ satisfying
+$a(Z)^2\le e^{kR}$ and $|\langle X_k,Z\rangle|\ge e^{-bj/2}$.
+For these lengths, divide the filtered $V$ by $\langle X_k,Z\rangle$.
+Its distance from $X_k$ is at most $2e^{-bj/2}$. For large $j$ this is
+at most $1/2$, so normalizing yields a unit $W$ with
+\[
+ H(W-X_k)\le4e^{-bj/2},\qquad
+ a(W)\le4 e^{bj/2}7^j(1+2\sqrt b\,C_X)^k a(Z).
+\]
+In (B) the error term is at most $j$ for sufficiently large $j$ at fixed
+$L$ and $b$. The logarithm of the squared cost contributes at most
+$kR+2\log4+bj+2j\log7+2k\log(1+2\sqrt b\,C_X)$.
+The last term is at most $2j$ and $bj\le j$. Dividing by $Lj$
+and allowing one further unit of slack in the numerator gives
+\[
+ c_X\le R+\frac{\log2+2(\log4+2+\log7)+1}{L}.
+\]
+Letting $L$ grow proves Theorem~\ref{thm:threshold}.
+
+The product equality in Theorem~\ref{thm:main} also follows from
+the threshold. This second proof gives a single-block expression for
+$d$ that the argument for correlated inputs does not require.
+
+\begin{theorem}[Product additivity and a one-block formula]\label{thm:strong}
+If $\rho$ has at most two physical qubits and $\sigma$ is any finite
+qubit state, then $d(\rho\otimes\sigma)=d(\rho)+d(\sigma)$.
+The conclusion iterates with any finite list of such small states
+and one unrestricted remainder. For every unit purification $X$ of the
+small state,
+\[
+ d(\rho)=\sup_{0<\theta\le1}
+       \frac{-2\log J_\theta(X)}{\theta}-S(\rho).
+\]
+\end{theorem}
+\begin{proof}
+The exponent allocation formula and the closed zero rays of the two
+nonnegative exponents imply $c_{X\otimes Y}=c_X+c_Y$.
+Subtract the additive ordinary entropy, and iterate one small factor
+at a time. The penalty duality gives $c_X=\sup_{0<\theta<1}\psi_X(\theta)/\theta$.
+The endpoint $\theta=1$ can also be included, since $J_1(X)=D(X)$
+and $E_X(0)\le c_X$ by the slope bound. The ratios are nonincreasing in $\theta$ by the scaling inequality for
+$\psi_X$. All copy limits in Proposition~\ref{prop:penalty} are taken at
+fixed $\theta$, before taking this supremum.
+\end{proof}
+
+\section{A uniform-loss criterion}\label{sec:loss}
+
+Write $D_0=2^m$ for the Hilbert-space dimension of a single block,
+$V=\mathbb F_2^{2m}$ for its binary phase space, and $[v,w]$ for the
+symplectic form. For a nonzero positive operator $A$ put
+\[
+ M(A)=\max_{\Pi}
+      \frac{\|\Pi A\Pi\|_{\rm HS}}{\sqrt{\operatorname{rank}\Pi}},
+ \qquad
+ p(z)=\frac{|\operatorname{Tr}(AW_z)|^2}{D_0\operatorname{Tr}(A^2)} .
+\]
+Here $\Pi$ ranges over all code projectors, including $I$. Orthogonality
+of the Paulis makes $p$ a probability law. Let
+\[
+ \widehat p(v)=\sum_z p(z)(-1)^{[v,z]},\qquad
+ q=\max_{v\ne0}|\widehat p(v)|,\qquad
+ \mathcal H=\{v\ne0:|\widehat p(v)|>q^2\}.
+\]
+Here $q$ denotes a character bias. The dimension in the preceding
+finite-copy estimates was that of the physical register.
+
+\begin{proposition}[Uniform loss]\label{prop:loss}
+Let $m\ge1$ and let $A$ be a nonzero positive semidefinite operator
+on $m$ qubits. Assume the following conditions.
+\begin{enumerate}
+\item Only $I$ attains $M(A)$.
+\item No Clifford conjugate of $A$ is a tensor product across a nonempty cut.
+\item No Clifford $C$ satisfies $C\bar A C^\dagger=A$.
+\item $0<q<1$ and $\mathcal H$ spans $V$ and is indecomposable.
+Here indecomposability means that for every partition of $\mathcal H$
+into two nonempty subsets, their spans have nontrivial intersection.
+\end{enumerate}
+There is $\epsilon>0$ depending only on $A$ such that, for every $k\ge1$,
+\[
+                   d_+(A^{\otimes k})\le e^{-\epsilon k}M(A)^k .
+\]
+\end{proposition}
+
+Equivalently, two subspaces of trivial intersection covering the heavy
+set must include the zero space. Indeed if both are nonzero then each
+must meet the heavy set by spanning. Their intersections with the set
+are disjoint since the zero character is excluded. Conversely take the
+spans in a putative splitting partition. The tensor-product condition
+can be tested on contiguous nonempty cuts, since invertible additive
+reindexings of computational basis strings are Clifford operations.
+These equivalences and the maximum defining $q$ are included in the
+formal statement.
+
+We prove the proposition in this section and the next two. The proof
+controls each tensor power separately using constants fixed at one block.
+
+\subsection{A bipartite code with its residual checks}\label{sec:normal}
+
+We recall the compression argument underlying multiplicativity
+of $M$ \cite[Theorem~6]{yu}. In the bipartite stabilizer normal form
+\cite[Corollary~2]{bravyi}, a code has an orthonormal basis of the following form
+after local Clifford changes of coordinates,
+\begin{equation}\label{eq:encoding}
+ |i,x,y\rangle_{\rm enc}=
+ B^{-1/2}\sum_{r=1}^B |0,i,r,x\rangle_A |0,i,r,y\rangle_B .
+\end{equation}
+The alphabet sizes of $i,r,x,y$ are $K,B,a,b$, respectively, all
+powers of two, possibly one. Write $K=2^h$, $B=2^d$, and let $f,g$ count the frozen bits on the
+two sides. The code has rank $Kab$. Its right-only checks fix precisely
+the right zero string, hence their code on the right has rank $KBb$.
+
+Let $S\subset V_A\oplus V_B$ be the binary space of checks, with
+the signs chosen to give eigenvalue $+1$ on the code. The signed checks
+form a group with no nonidentity scalar. The labels are isotropic for
+the sum of the two symplectic forms. We describe the changes of basis,
+including the case where a restricted form is degenerate.
+
+\paragraph{Extending a partial isometry.}
+In a subspace of a nondegenerate binary symplectic space, split off a
+pair of vectors of pairing one whenever possible, intersecting with
+their orthogonal complement at each step. The remaining vectors span
+the radical. In the ambient complement of the pairs let
+$z_1,\ldots,z_h$ be a basis of this radical. The functionals
+$[z_i,\cdot]$ are independent by nondegeneracy, so choose $x_j$ with
+$[z_i,x_j]=\delta_{ij}$. Successively replace $x_j$ by
+$x_j+\sum_{i<j}[x_i,x_j]z_i$, using the previously adjusted partners.
+This kills all pairings with earlier partners and leaves the prescribed
+pairings with the $z_i$ unchanged. The resulting pairs span a
+nondegenerate space. Complete a symplectic basis in its orthogonal
+complement. Applying this construction to a basis and its image proves
+that any injective form-preserving map on a subspace extends to a
+symplectic automorphism.
+
+Such changes of basis lift to Clifford unitaries. Choose Hermitian
+Paulis for the images of the standard $Z_i,X_i$. The product of the
+positive-eigenspace projectors for the new $Z_i$ has trace one, since
+every nonempty product has nonzero label and zero trace. Act on a unit
+vector in that line by all products of the new $X_i$. The resulting
+vectors have distinct $Z$ eigenvalue strings and form an orthonormal
+basis. The unitary taking the computational basis to it conjugates the
+standard generators to the chosen Paulis.
+
+\paragraph{Local checks, shared labels and signs.}
+Write $S_A=\{u:(u,0)\in S\}$ and $S_B=\{v:(0,v)\in S\}$, of
+dimensions $f,g$. Use the preceding construction on each side to make
+these isotropic spaces the first $f,g$ single-site $Z$ spaces.
+Commutation rules out $X$ components on those sites. Subtracting local
+checks clears all their $Z$ components as well. The remaining space
+represents $S/(S_A\oplus S_B)$ and projects injectively to each
+unfrozen side. Indeed a vector with one projection zero would itself
+be a local check, already removed. The two images have the same
+restricted pairing, since their pairings sum to zero over $\mathbb F_2$.
+
+Split one image into $d$ symplectic pairs and $h$ radical vectors,
+and use the matching basis in the other. The local extensions just
+proved give, besides the frozen checks, $h$ matched $Z\otimes Z$
+checks and $d$ pairs of $X\otimes X,Z\otimes Z$ checks on separate
+pairs of sites. Compare the actual signed checks with the group
+generated by these positive standard checks. The quotient of the two
+representatives for each label is a sign, and multiplication in the
+two groups makes this sign a character of $S$. Extend its binary
+exponent to the whole label space. By nondegeneracy it is pairing
+with a fixed label, so conjugation by that Pauli, a product across
+the cut, corrects all signs at once.
+
+The matched $Z$ checks impose a common classical string $i$. Each
+paired $X,Z$ constraint leaves the Bell line, and the unused bits
+supply $x,y$. This gives exactly \eqref{eq:encoding}, including empty
+strings. Projection of the check space to the left has rank $f+h+2d$.
+Its kernel consists precisely of the signed right-only group.
+Undoing the right Clifford transports that group back with its signs,
+so the residual projector in the next estimate is the actual
+right-only projector.
+
+\subsection{The strict local estimate}
+
+Write $G,H$ for the two operators after the local changes of basis.
+Write $G_{ij}$ for the sector matrix from $j$ to $i$, with the frozen
+bits set to zero and indices $(r,x)$, and similarly for $H_{ij}$.
+The compression $C$ of $G\otimes H$ in \eqref{eq:encoding} satisfies
+\[
+ C_{ij}[xy,x'y']=B^{-1}\sum_{r,s}
+     G_{ij}[rx,sx']H_{ij}[ry,sy'],\qquad
+ B^2\|C_{ij}\|_{\rm HS}^2\le\|G_{ij}\|_{\rm HS}^2\|H_{ij}\|_{\rm HS}^2.
+\]
+For $G\ge0$, factor $G_{ij}=R_i^\dagger R_j$. Cauchy--Schwarz on
+$R_iR_i^\dagger,R_jR_j^\dagger$ gives
+\[
+       \|G_{ij}\|_{\rm HS}^2
+       \le \|G_{ii}\|_{\rm HS}\|G_{jj}\|_{\rm HS}
+       \le Ba\,M(G)^2 .
+\]
+Let $\Pi_B$ be the code of right-only checks. Summing the estimates gives
+\begin{equation}\label{eq:residual}
+  \frac{\|C\|_{\rm HS}}{\sqrt{Kab}}\le
+       M(G)\frac{\|\Pi_B H\Pi_B\|_{\rm HS}}{\sqrt{KBb}} .
+\end{equation}
+Optimization and the reverse inequality from product codes give
+$M(G\otimes H)=M(G)M(H)$. We will use \eqref{eq:residual} before
+maximizing over the right code.
+
+For $G$ a Clifford conjugate of $A$, there is a uniform multiplier
+$0<\lambda<1$ on the right of \eqref{eq:residual} whenever the left
+projection rank is strictly between $0$ and $2m$. If $f>0$ or $K>1$,
+every $G_{ii}$ is a compression to a proper code, so condition 1 applies.
+In the remaining case $f=0$, $K=1$ and $1<B<D_0$ with $a>1$.
+Flatten $G$ into a matrix $F$ with rows indexed by $(x,x')$ and columns
+by $(r,s)$. For unit $v$ we have
+\[
+          \|F-Fvv^\dagger\|_{\rm HS}^2
+              =\|F\|_{\rm HS}^2-\|Fv\|_2^2 .
+\]
+Equality $\|Fv\|_2=\|F\|_{\rm HS}$ would give rank one and thus a tensor
+product, violating condition 2. Compactness of the sphere gives a strict
+bound $\|F\|_{\rm op}\le\lambda\|G\|_{\rm HS}$ for some
+$\lambda<1$, since $\|F\|_{\rm HS}=\|G\|_{\rm HS}$. Put
+$H'_{(r,s),(y,y')}=H_{11}[ry,sy']$, where $1$ denotes the sole
+classical sector. After reshaping entries, $C=B^{-1}FH'$ and
+$\|H'\|_{\rm HS}=\|\Pi_B H\Pi_B\|_{\rm HS}$. Applying the operator
+bound to each column of $H'$ gives
+\[
+ \frac{\|C\|_{\rm HS}}{\sqrt{ab}}
+ \le \frac{\lambda\|G\|_{\rm HS}\|\Pi_B H\Pi_B\|_{\rm HS}}
+          {B\sqrt{ab}}
+ = \lambda M(G)\frac{\|\Pi_B H\Pi_B\|_{\rm HS}}{\sqrt{Bb}} .
+\]
+Here $D_0=Ba$ and $\|G\|_{\rm HS}=\sqrt{D_0}\,M(G)$ by condition~1.
+Taking the largest of these factors and the proper-code ratios over
+the finite set of splits, codes and Clifford conjugates gives a single
+factor in $(0,1)$, increasing it slightly if necessary. It is
+independent of the other register and operator.
+
+\subsection{Arbitrary deletion orders and a balanced cut}
+
+Let $A_k=A^{\otimes k}$. Delete the $m$-qubit blocks in any specified
+order. At each deletion keep the code of checks with zero projection
+on the deleted block and restrict their labels to the remaining blocks.
+The right coordinate change in \eqref{eq:residual} is undone in both
+the code and its operator. The remaining operator is therefore still a
+product in the original remaining blocks. The binary dimension drops
+by the corresponding projection rank. If $p$ drops have rank strictly
+between $0$ and $2m$, the normalized compression is at most
+$\lambda^p M(A)^k$. This holds for every code and every order.
+
+The set $S$ of full drops has jointly surjective projection. This follows
+by induction from the end of the order. If the first drop is full,
+first match its prescribed label. Correct all requested later labels by
+adding a surviving label, which is zero in that first position. If the
+first drop is smaller, use surviving labels alone. Thus a pure stabilizer
+on $2N$ blocks, with check dimension $2mN$, satisfies
+\[
+                   2m|S|\le 2mN\le2m(|S|+p).
+\]
+Extend $S$ to $N$ blocks. The projected dimension on the enlarged half
+is at least $2m|S|$. In \eqref{eq:encoding} purity forces $K=a=b=1$.
+With $d$ Bell pairs the projected dimension is $mN+d$, hence
+\begin{equation}\label{eq:frozen}
+                  mN-d\le 2mp .
+\end{equation}
+
+Take a maximizing pure stabilizer. In the balanced coordinates let
+$G=U^\dagger A_N U$, $H=V^\dagger A_N V$. Its expectation multiplied
+by $2^d$ is $\operatorname{Tr}(G_{00}H_{00}^{\mathsf T})$, where the
+subscript now fixes the frozen string. For each binary string $z$ of
+length $mN-d$ let $Z_z$ give the sign $(-1)^{z\cdot u}$ on frozen string
+$u$. Character orthogonality gives
+\[
+ 2^{-(mN-d)}\sum_z \operatorname{Tr}(G Z_z H^{\mathsf T} Z_z)
+                  =\sum_u\operatorname{Tr}(G_{uu} H_{uu}^{\mathsf T}) .
+\]
+Every summand on the right is nonnegative by positivity. One of the
+left-hand terms thus dominates the frozen-zero term. Setting
+$W=U Z_z V^{\mathsf T}$, a Clifford, gives the two simultaneous bounds
+\begin{align}
+ d_+(A_{2N}) &\le \lambda^p M(A)^{2N},\label{eq:partial}\\
+ 2^d d_+(A_{2N}) &\le
+        \operatorname{Tr}(A_N W\bar A_N W^\dagger).\label{eq:belltrace}
+\end{align}
+This form of the Bell reduction keeps the cost of all frozen coordinates
+explicit.
+
+\section{Binary changes of variables and product laws}\label{sec:rigidity}
+
+Identify each block with $\mathbb F_2^b$, $b=2m$, ordering the $X$
+coordinates before the $Z$ coordinates. Interchange the two coordinate
+halves of a character label to write the symplectic character as an
+ordinary dot-product character. This change preserves the spanning
+and indecomposability hypotheses. Let $\mathsf J$ interchange the two halves
+and let $\Omega$ be its direct sum over $N$ blocks. For an invertible
+binary map $T$ put
+\[
+ p_N(x)=\prod_{i=1}^N p(x_i),\qquad
+ \mathcal A(T)=\sum_x\sqrt{p_N(x)p_N(Tx)}.
+\]
+
+\begin{lemma}\label{lem:rigidity}
+Under condition 4 of Proposition~\ref{prop:loss} there is a constant
+$\delta>0$ such that for every $N$ and every $T$ with
+$T^{\mathsf T}\Omega T=\Omega$, there is a permutation $\pi$ and a
+block map $(Bx)_i=B_i x_{\pi(i)}$ satisfying
+\[
+     B_i^{\mathsf T}\mathsf J B_i=\mathsf J,\qquad
+     \mathcal A(T)\le \exp\{-\delta\operatorname{rank}(T-B)\}.
+\]
+All ranks in this section are binary ranks.
+\end{lemma}
+\begin{proof}
+Put $c=\min_{v\in\mathcal H}|\widehat p(v)|>q^2$. The set is nonempty
+since the maximum $q$ is positive and $q<1$. Make a matrix $W$ of
+linear forms $v\cdot (Tx)_i$ for all output indices $i$ and heavy
+characters $v$. For a subset $I$ of input blocks, write $P_I$ for its
+diagonal coordinate projection.
+
+\paragraph{Independent rows on two sides.}
+Suppose $\ell$ rows of $W$ are independent on each side of the cut
+$I,I^c$. Keep a largest class with a common $v$, retaining at least
+$\ell/|\mathcal H|$ rows. Their output indices are distinct.
+Choose independent columns on the first side, keep one per represented
+block, and restrict to a square invertible minor. Repeat on the second
+side. Independence on the first restricted columns persists under the
+second row restriction, so extract a new first-side square minor.
+This gives $s\ge\ell/(b^2|\mathcal H|)$ rows and two invertible minors
+$U,V$ with one column per block and disjoint sets of blocks.
+
+Sign the corresponding output characters $\chi_i$ so that their individual
+means under the probability mass function $x\mapsto p_N(Tx)$ are
+$|\widehat p(v)|$. Indeed $Tx$ then has law $p_N$. For $0<t<1$ use $R(x)=\prod_{i=1}^s(1+t\chi_i(x))$.
+Weighted Cauchy--Schwarz gives
+\[
+ \mathcal A(T)^2\le
+ \left(\sum_x p_N(x)R(x)\right)
+ \left(\sum_x p_N(Tx)R(x)^{-1}\right).
+\]
+Since the selected output blocks are distinct, the second factor is at
+most $((1-tc)/(1-t^2))^s$. This follows from
+$(1+t\chi)^{-1}=(1-t\chi)/(1-t^2)$.
+To bound the first, expand over binary row selectors $a$. Every nonzero
+bit of $aU$ or $aV$ witnesses a distinct nontrivial block character.
+Writing $|\cdot|$ for Hamming weight gives
+\[
+ \sum_x p_N(x)R(x)\le
+     \sum_a t^{|a|}q^{|aU|+|aV|}\le(1+tq^2)^s .
+\]
+For the second inequality use Cauchy--Schwarz with weights $t^{|a|}$.
+In either resulting sum the map $a\mapsto aU$ or $a\mapsto aV$ permutes
+the list. The rearrangement inequality bounds it by
+$\sum_a t^{|a|}q^{2|a|}$. Choosing $t=(c-q^2)/2$ makes the product
+$(1+tq^2)(1-tc)/(1-t^2)$ strictly smaller than one. Thus
+$\mathcal A(T)\le e^{-\delta_0\ell}$ with a positive constant uniform
+in the cut and the block count.
+
+\paragraph{From independent rows to low-rank cuts.}
+For two row ranks $r_1,r_2$ on the same finite ground set $E$, the
+maximum size of a common independent set equals
+\begin{equation}\label{eq:intersection}
+              \min_{S\subseteq E}\{r_1(S)+r_2(E\setminus S)\}.
+\end{equation}
+Here is an induction proof. The upper bound follows by splitting any
+common independent set. Suppose every cut has sum at least $k>0$.
+If a nonempty proper cut $S$ has equality, put $B=E\setminus S$.
+On $S$ use $r_1$ and $r_2$ contracted by $B$, where contraction by
+$B$ sends $r(U)$ to $r(B\cup U)-r(B)$. The cut inequalities on $E$
+give lower bound $r_1(S)$ for this smaller problem. Likewise on $B$
+use $r_1$ contracted by $S$ and the original $r_2$, with bound $r_2(B)$.
+Let $X\subseteq S$, $Y\subseteq B$ be the two independent sets
+of these respective sizes. Then $r_1(X)=r_1(S)$ and
+$r_1(S\cup Y)=r_1(S)+|Y|$ by contraction. Submodularity applied to
+$X\cup Y$ and $S$ yields
+$r_1(X\cup Y)\ge r_1(X)+r_1(S\cup Y)-r_1(S)=|X|+|Y|$.
+Interchanging $S,B$ and the ranks gives the other independence.
+If no proper nonempty cut is tight,
+choose an element that is a nonloop on both sides. Such an element
+exists since otherwise a partition into loops gives a zero cut.
+Contract that element in both ranks. Every new cut has sum at least
+$k-1$ by the strict old inequalities, with the full and empty cuts
+following from the corresponding end bounds. Induct and restore the
+chosen element. The case $k=0$ starts the induction.
+
+Apply \eqref{eq:intersection} to $W P_I$ and $W P_{I^c}$. For each $I$
+choose a row partition minimizing the sum of the two restricted ranks.
+Let $r$ be the largest such minimum. We have
+$\mathcal A(T)\le e^{-\delta_0r}$.
+
+\paragraph{Recovery of block masks.}
+Write $W=XT$ with $X$ block diagonal and each diagonal rectangle the
+matrix of heavy rows. There is a block diagonal left inverse $L$ of
+$X$ by spanning. Fix a cut $I$ and put $Y=T P_I T^{-1}$. The chosen
+row partition gives a diagonal row mask $D$ with
+$\operatorname{rank}(XY-DX)\le r$. Indeed take $D=0$ on rows charged to
+$P_I$ and $D=1$ on the remaining rows, then multiply on the right by
+$T^{-1}$. Hence $Z=LDX$ is block diagonal and
+\[
+          \operatorname{rank}(Y-Z)\le r,\qquad
+          \operatorname{rank}(XZ-DX)\le 2r .
+\]
+Outside at most $2r$ blocks, every heavy row is a left eigenvector of
+$Z_i$ with eigenvalue zero or one. The two eigenspaces have trivial
+intersection, so indecomposability and spanning force $Z_i=0$ or $I_b$.
+Changing the exceptional blocks to masks costs at most $2br$ in rank.
+There is consequently a map $\phi$ on subsets with
+\begin{equation}\label{eq:masks}
+      \operatorname{rank}(TP_I-P_{\phi(I)}T)\le (1+2b)r=:L_0
+              \quad\text{for every }I.
+\end{equation}
+
+\paragraph{One permutation for all masks.}\label{par:mask-proof}
+We give the constants because the same argument will be used at a
+smaller error scale in Section~\ref{sec:cmp-neighbourhood}. Identify a
+subset with its indicator $x\in\mathbb F_2^N$. Write $d_H$ for Hamming
+distance, $|x|=d_H(x,0)$, $xy$ for coordinatewise multiplication,
+and $e=L_0/b$. The conjugated mask $Y_x=TP_xT^{-1}$ obeys the exact
+addition and multiplication identities. Two coordinate masks differ
+in rank by $b$ times their Hamming distance. Thus
+\begin{align*}
+ d_H(\phi(x+y),\phi(x)+\phi(y))&\le3e,\\
+ d_H(\phi(xy),\phi(x)\phi(y))&\le3e,\qquad
+ \big||\phi(x)|-|x|\big|\le e .
+\end{align*}
+For the first bound replace the three masks by their conjugates.
+For the second, the input product incurs at most $2L_0$ in rank
+by $AB-CD=(A-C)B+C(B-D)$, and replacing the output costs $L_0$.
+The weight bound uses $|\operatorname{rank}Y_x-\operatorname{rank}
+P_{\phi(x)}|\le L_0$.
+
+For each output bit $f$ put $g=(-1)^f$ and let $\nu$ be the fraction
+of pairs on which $f$ fails additivity. With uniform independent
+$x,y$ and $\widehat g(w)=\mathbb E_x g(x)(-1)^{w\cdot x}$, character
+orthogonality gives
+\[
+  1-2\nu=\mathbb E_{x,y}g(x)g(y)g(x+y)
+   =\sum_w\widehat g(w)^3
+   \le\max_w\widehat g(w)\sum_w\widehat g(w)^2
+   =\max_w\widehat g(w).
+\]
+A maximizing linear bit disagrees with $f$ on at most a $\nu$
+fraction of inputs. Use one such bit in each row of a linear map $L$.
+Writing $a(x)=d_H(\phi(x),Lx)$ and summing the failure probabilities
+over rows gives $\mathbb E_x a(x)\le3e$. For fixed $x$, linearity and
+the first error estimate imply
+\[
+ a(x)\le3e+a(x+y)+a(y),\qquad a(x)\le9e
+\]
+after averaging over $y$. The second estimate now gives
+\[
+ d_H(L(xy),(Lx)(Ly))\le a(xy)+3e+a(x)+a(y)\le30e.
+\]
+A parity row $\ell$ of support at least two has a nonzero bilinear
+defect $\ell(xy)+\ell(x)\ell(y)$, as seen on two distinct coordinate
+vectors in its support. For at least half the $x$ the resulting linear
+functional of $y$ is nonzero, and it is then one on half the $y$.
+Consequently the number of such rows is at most $4\cdot30e=120e$.
+
+Replace these rows by zeros to obtain $G$ whose rows are copies of
+input coordinates or zeros. Then $d_H(Gx,\phi(x))\le129e$ for all
+$x$. Let $z$ indicate the input coordinates never copied by $G$.
+Since $Gz=0$, the weight estimate gives $|z|\le e+|\phi(z)|\le130e$.
+Keep one copy of each used coordinate. The number of remaining output
+slots equals $|z|$, so assigning the missing coordinates to them
+gives one permutation $\pi$, independent of $x$, with
+\begin{equation}\label{eq:mask-259}
+ d_H(\phi(x),x\circ\pi)\le129e+130e=259e\quad\text{for all }x.
+\end{equation}
+We will also use a refinement. Keep the same representatives directly
+in $L$. Only $|z|$ slots must be changed, including all nonsingleton
+parities. This gives
+\begin{equation}\label{eq:mask-139}
+ d_H(\phi(x),x\circ\pi)\le9e+130e=139e\quad\text{for all }x.
+\end{equation}
+
+\paragraph{Recovering the map.}
+Let $P_\pi x=x\circ\pi$ on block indices and put $T_0=TP_\pi^{-1}$.
+By \eqref{eq:masks} and \eqref{eq:mask-259},
+\[
+ \operatorname{rank}(TP_I-P_{\pi^{-1}(I)}T)
+       \le L_0+259be=260L_0 .
+\]
+Multiplying on the right by $P_\pi^{-1}$ and varying $I$ gives the
+same bound on $\operatorname{rank}(T_0P_J-P_JT_0)$ for every mask $J$.
+The rectangle with columns in $J$ and rows outside $J$ is a submatrix
+of this commutator. Thus every rectangle on disjoint row and column
+block sets has rank at most $260L_0$.
+
+Choose a largest invertible scalar minor $P=(T_0)_{R,C}$ subject to
+disjointness of the blocks meeting $R$ and $C$. Let $s$ be its size,
+and let $E$ consist of the at most $2s$ blocks meeting $R$ or $C$.
+Set $Q=(T_0)_{:,C}P^{-1}(T_0)_{R,:}$, of rank at most $s$.
+For a row and a column from distinct blocks outside $E$, adjoining
+them to $P$ gives a singular minor by maximality. Its determinant
+is $\det P$ times the corresponding entry of $T_0-Q$, by elimination.
+Hence that entry vanishes. For $s=0$ the same statement follows from
+the vanishing of all eligible single entries, with $Q=0$.
+
+Keep the diagonal blocks of $T_0-Q$ outside $E$ and put zero blocks
+inside $E$, giving a block diagonal $B_0$. The remaining error after
+subtracting $Q$ is supported on the union of the rows and columns
+meeting $E$. Separating these rows and then the remaining columns
+gives
+\begin{equation}\label{eq:schur-cost}
+ t_0=\operatorname{rank}(T_0-B_0)\le s+2b|E|\le(1+4b)s .
+\end{equation}
+Since $T_0$ is invertible, $T_0-B_0$ is injective on $\ker B_0$.
+There are therefore at most $t_0$ singular blocks. Replacing them by
+identities gives an invertible block diagonal $B_1$ with error
+$t_1\le(1+b)t_0$. Permuting whole blocks preserves $\Omega$, so
+$T_0^{\mathsf T}\Omega T_0=\Omega$. Expanding the difference gives
+\[
+ \Omega-B_1^{\mathsf T}\Omega B_1
+ =(T_0-B_1)^{\mathsf T}\Omega T_0+
+ B_1^{\mathsf T}\Omega(T_0-B_1).
+\]
+This block diagonal defect has rank at most $2t_1$. Replacing each
+block with nonzero defect by the identity costs at most $2bt_1$.
+After restoring $P_\pi$ on the right, the symplectic block map $B$
+has $\operatorname{rank}(T-B)\le
+(1+2b)(1+b)(1+4b)\,260(1+2b)r$. Divide $\delta_0$ by this fixed
+factor to obtain the asserted exponent.
+\end{proof}
+
+\section{Recovering the Clifford phases}\label{sec:phases}
+
+Let $A_N=A^{\otimes N}$ as before and put
+\[
+           R_N(U)=\operatorname{Tr}(A_N U\bar A_N U^\dagger),
+           \qquad H_2=\operatorname{Tr}(A^2).
+\]
+The first quantity is the squared Hilbert--Schmidt norm of
+$A_N^{1/2}U(\bar A_N)^{1/2}$. Let $T$ be the symplectic matrix of $U$.
+The absolute Pauli coefficients of $\bar A_N$ agree with those of $A_N$,
+since entrywise conjugation changes each Hermitian Pauli by a sign.
+The squared, normalized coefficients on the $N$ blocks form precisely
+$p_N$ by tensor factorization of the trace. Expand $\bar A_N$ in Paulis,
+apply $U$, and take absolute values term by term. This yields
+\begin{equation}\label{eq:hellinger}
+ R_N(U)\le H_2^N \sum_x\sqrt{p_N(x)p_N(Tx)}.
+\end{equation}
+It is essential to restore phases after this step.
+
+By Lemma~\ref{lem:rigidity} choose $B$ and let
+$r=\operatorname{rank}(T-B)$. Lift its symplectic blocks to local
+Cliffords and compose with the block permutation to obtain $U_0$.
+On $\ker(T-B)$ the residual Clifford $V=U_0^\dagger U$ fixes each
+Pauli up to sign. Write $V=\sum_z c_z W_z$. For each fixed label $x$,
+all labels with $c_z\ne0$ give the same sign $(-1)^{[x,z]}$ by conjugation
+with $W_x$ and comparison of coefficients. Fixing one such $z_0$, the
+support is contained in $z_0+\ker(T-B)^\perp$, of cardinality $2^r$.
+Unitarity gives $\sum_z|c_z|^2=1$, hence $\sum_z|c_z|\le2^{r/2}$.
+
+The Clifford orbit of $\bar A$ is finite, since its Pauli images have
+only finitely many choices. For every one-block Clifford $C$,
+\[
+  2H_2-2R_1(C)=\|A-C\bar A C^\dagger\|_{\rm HS}^2>0
+\]
+by condition 3. Therefore a fixed $c>0$ satisfies
+$R_1(C)\le e^{-c}H_2$ for all $C$. Each $U_0W_z$ is, up to phase, a
+product of local Cliffords composed with the same permutation. The
+permutation fixes $\bar A_N$, so $R_N(U_0W_z)\le e^{-cN}H_2^N$.
+Applying the triangle inequality before squaring gives
+\[
+ R_N(U)\le 2^r e^{-cN}H_2^N.
+\]
+Together with \eqref{eq:hellinger} and Lemma~\ref{lem:rigidity} this implies
+$R_N(U)\le e^{-\eta N}H_2^N$ for some $\eta>0$.
+
+For detail, if a quantity is bounded by both
+$e^{-\delta r}Y$ and $e^{Lr-cN}Y$, with $Y,L\ge0$ and $\delta,c>0$,
+it is bounded by $e^{-\delta cN/(\delta+L)}Y$.
+Apply this first with $L=\log 2$. Then \eqref{eq:frozen} and
+\eqref{eq:belltrace}, using $H_2=2^m M(A)^2$, imply
+\[
+      d_+(A_{2N})\le
+       \exp\{(2m\log 2)p-\eta N\}\,M(A)^{2N}.
+\]
+Apply the same elementary bound again, now with \eqref{eq:partial},
+$\delta=-\log\lambda$ and $L=2m\log2$. For some $\xi>0$ we find
+$d_+(A_{2N})\le e^{-\xi N}M(A)^{2N}$ for every $N$.
+Since products of stabilizers remain stabilizers,
+$d_+(A_N)^2\le d_+(A_{2N})$. This proves Proposition~\ref{prop:loss}
+with $\epsilon=\xi/2$, including every odd power and the first copy.
+
+\section{Projector pairs}\label{sec:pairs}
+
+\begin{theorem}\label{thm:pair}
+Let $P$ be a rank-$r$ orthogonal projection in dimension $D_0=2^m$,
+$r>0$, and let $\rho=P/r$. Then
+\[
+               d(\rho\otimes\bar\rho)\le\log(D_0/r).
+\]
+Equality holds whenever the identity code maximizes $M(P)$.
+Under the four conditions of Proposition~\ref{prop:loss},
+$d(\rho)\ge\tfrac12\log(D_0/r)+\epsilon$ with some $\epsilon>0$.
+\end{theorem}
+
+\begin{proof}
+For a free reference $\omega$ supporting $\rho$, scalar Jensen in the
+spectral measure of $\omega$ gives
+$-\operatorname{Tr}\rho\log\omega\ge-\log\operatorname{Tr}(\rho\omega)$.
+Since $S(\rho)=\log r$ and
+$\operatorname{Tr}(P\omega)\le d_+(P)$, this gives the projection bound
+$R(\rho)\ge-\log d_+(P)$. A support failure satisfies the same inequality
+in the extended sense. Applying this to tensor powers proves the
+individual lower bound by Proposition~\ref{prop:loss}.
+Also $d_+\le M$ by the rank-one codes. When $M(P)^2=r/D_0$,
+multiplicativity and conjugation invariance of $M$ yield the lower
+bound $\log(D_0/r)$ for the pair.
+
+For the upper bound take a purification $X$ of $\rho$ on exactly $r$
+auxiliary columns, obtained by retaining an orthonormal basis of the
+image of $P$ and dividing by $\sqrt r$. Let $D=D_0r$ be the active joint
+dimension. On the two groups of $k$ copies, take the matrix of
+the equality constraint between corresponding joint strings. Permute
+the $k$ sites on one side by $\pi$, and vectorize on the paired physical
+and auxiliary registers. Denote this unnormalized vector by $Z_\pi$.
+Its physical part is a Bell stabilizer times $D_0^{k/2}$, since the
+permutation of qubit blocks is Clifford. Its auxiliary part has norm
+$r^{k/2}$. Thus $a(Z_\pi)\le D^{k/2}$. Each $Z_\pi$ has inner product
+one with $X_k\otimes\bar X_k$ by invariance under simultaneous
+permutations of the physical and auxiliary blocks.
+
+Take the coherent arithmetic average $Z$ of these vectors. Its entries
+are the averages of the permutation matrices on joint strings.
+They are zero between different occupation types, meaning different
+multisets of letters. Two strings with the same counts for every letter
+are related by a permutation, by matching each fiber of positions.
+The entries between strings of one type are therefore all equal, and
+each row sums to one. The average is the orthogonal projection onto
+the symmetric tensors. A type of cardinality $u$ contributes $u^2$
+entries of value $1/u$, hence one to the squared norm. Stars and bars
+gives
+\[
+            \|Z\|_{\rm HS}^2=L_k=\binom{D+k-1}{k}.
+\]
+Consequently $Z/\sqrt{L_k}$ has squared cost at most $D^k/L_k$ and
+squared overlap $1/L_k$. For fixed $D$ the bound
+$1\le L_k\le (kD)^{D-1}$ for $k\ge1$ implies $k^{-1}\log L_k\to0$.
+Regrouping the copies preserves the row cost and overlap. Thus the
+exponent at budget $\log D$ vanishes, and applying
+Theorem~\ref{thm:threshold} to the paired purification gives
+$d(\rho\otimes\bar\rho)\le\log(D_0r)-2\log r$, as desired.
+\end{proof}
+
+\section{The seven-word projector}\label{sec:seven}
+
+In left-to-right qubit order let
+\[
+ (\Gamma_1,\ldots,\Gamma_7)=(XII,YII,ZXI,ZYI,ZZX,ZZY,ZZZ),
+ \qquad a_i=\sqrt{(100+i)/728}.
+\]
+Write $\gamma_i$ for the binary label of $\Gamma_i$, $G_S=\sum_{i\in S}a_i\Gamma_i$,
+$P=(I+G_{[7]})/2$, and $\rho=P/4$. All signs refer to $Y=iXZ$.
+The symplectic products satisfy $[\gamma_i,\gamma_j]=1$ for $i\ne j$,
+as seen by comparing the first nonidentical nontrivial letters.
+The seven labels sum to zero. A label orthogonal to all of them vanishes,
+since the first two equations kill its two coordinates on the first qubit,
+the next two kill its coordinates on the second qubit, and the following two
+kill those on the third. Thus the labels span the six-dimensional space.
+Anticommutation cancels the cross terms in
+$G_S^2=(\sum_{i\in S}a_i^2)I$. Since $\sum_i a_i^2=1$ and
+$\operatorname{Tr}\Gamma_i=0$, $P$ is a Hermitian projection of rank four.
+
+\paragraph{Strict code compression.}
+Let $\Pi$ be a code projector with nonzero label space $L$ and rank $r$.
+A check anticommuting with $\Gamma_i$ forces $\Pi\Gamma_i\Pi=0$.
+For $S=\{i:\gamma_i\in L^\perp\}$ the remaining words commute with $\Pi$, so
+\[
+                 \Pi P\Pi=\tfrac12 (I+G_S)\Pi .
+\]
+If $\gamma_i\in L$ for some $i$, the only surviving label is $\gamma_i$,
+and $\Gamma_i$ acts by a sign on the code. Consequently
+\[
+ \frac{\|\Pi P\Pi\|_{\rm HS}^2}{r}\le (1+a_7)^2/4<1/2,
+\]
+where $a_7^2=107/728<4/25$.
+Otherwise $\operatorname{Tr}(\Gamma_i\Pi)=0$ for all $i$ by the signed
+check expansion and Pauli orthogonality. At least one label fails to
+survive because the seven span and $L\ne0$. Therefore
+\[
+ \frac{\|\Pi P\Pi\|_{\rm HS}^2}{r}
+      =\frac{1+\sum_{i\in S}a_i^2}{4}<\frac12 .
+\]
+The identity code gives $4/8=1/2$. This argument avoids any estimate
+on the maximal size of an anticommuting family in a logical space.
+
+\paragraph{Tensor factors.}
+Every Pauli commuting with $P$ fixes each supported Pauli word under
+conjugation, since it can only change its sign. Its label is then
+orthogonal to all $\gamma_i$, so the Pauli is scalar. Also any two
+distinct nonzero support labels anticommute. Both properties persist
+under Clifford conjugation.
+If $UPU^\dagger=B\otimes C$ across a nonempty cut, both traces are
+nonzero since their product is four. Neither factor can be scalar,
+as that would leave a nonscalar local Pauli in the centralizer. The
+Pauli expansion of each factor therefore contains a nonidentity term.
+Pair each such term with the identity on the opposite side. These two
+commuting terms have nonzero coefficients in the product, a contradiction.
+
+\paragraph{Complex conjugation.}
+The weights are positive and strictly increasing. A Clifford taking
+$\bar P$ to $P$ must carry $\bar\Gamma_i$ to $\Gamma_i$, because the
+absolute coefficients identify the indices and the signs are fixed by
+the coefficients themselves. In the specified order,
+\[
+ \Gamma_1\Gamma_2\Gamma_3\Gamma_4\Gamma_5\Gamma_6\Gamma_7=-iI.
+\]
+Indeed each consecutive pair of the first six words contributes $iZ$
+on its respective site and the last word cancels the three $Z$ factors.
+Conjugating the ordered product entrywise reverses its scalar sign.
+Unitary conjugation fixes both scalars, precluding this correspondence.
+
+\paragraph{Characters.}
+The distribution of the squared Pauli coefficients of $P$ has mass
+$1/2$ at zero and $a_i^2/2$ at $\gamma_i$. For $v$ write
+$F(v)=\{i:[\gamma_i,v]=1\}$. This is even since $\sum_i\gamma_i=0$,
+and it is nonempty for $v\ne0$. Its Fourier coefficient is
+\[
+                     \widehat p(v)=1-\sum_{i\in F(v)}a_i^2\ge0 .
+\]
+The edge $e_{ij}=\gamma_i+\gamma_j$ for $i\ne j$ has $F(e_{ij})=\{i,j\}$.
+The two least weights give $q=\widehat p(e_{12})=1-203/728$, and
+every edge satisfies $\widehat p(e_{ij})\ge 1-213/728>q^2$.
+The edges span, since $\sum_j e_{ij}=\gamma_i$ with $e_{ii}=0$.
+In any cover of the heavy characters by two subspaces of trivial intersection,
+all three edges of a triangle must lie in the same subspace by
+$e_{ij}+e_{jk}=e_{ik}$. From a fixed edge this forces all edges incident
+to either endpoint to lie on the same side, and then all edges.
+That subspace is the full space. The other is zero, proving indecomposability.
+
+We have verified all four conditions of Proposition~\ref{prop:loss}.
+In particular every rank-one code is proper. Its score on $P$ is its
+expectation of $P$, so finiteness of the stabilizer lines gives
+$d_+(P)<M(P)$. Scaling by $1/4$ preserves the strict inequality.
+For $\rho_*=\rho$ in this section, Theorem~\ref{thm:pair} with $D_0=8$
+and $r=4$ now gives
+\[
+         d(\rho_*\otimes\bar\rho_*)=\log2<2d(\rho_*).
+\]
+The next section extends this strict inequality to a full neighbourhood.
+
+\section{A uniform open family on three qubits}\label{sec:cmp-neighbourhood}
+
+Recall that $h(T)=d_+(T)$ is the maximum stabilizer expectation.
+We first separate the paired upper bound for general mixed states
+from the exact symmetric dimension used for projectors in
+Theorem~\ref{thm:pair}.
+
+\begin{lemma}\label{lem:mixedpair}
+For every $m$-qubit state $\rho$, with $d_0=2^m$,
+\[
+ d(\rho\otimes\bar\rho)\le\log d_0-S(\rho),\qquad
+ R(\rho)\ge -\tfrac12 S(\rho)-\log h(\sqrt\rho).
+\]
+In particular equality holds in the first inequality if
+$M(\sqrt\rho)=1/\sqrt{d_0}$.
+\end{lemma}
+\begin{proof}
+Diagonalize $\rho=U\operatorname{diag}(\lambda)U^\dagger$ and take
+$X=U\operatorname{diag}(\sqrt\lambda)$ with $d_0$ auxiliary columns,
+allowing zeros. Fix $u>S(\rho)$. On the auxiliary register of $k$
+copies let $F$ keep precisely the Schmidt strings with probability
+at least $e^{-ku}$. The rank is at most $e^{ku}$ and the retained
+probability $p_k$ tends to one by the law of large numbers on the
+positive probabilities. This projection commutes with all auxiliary
+copy permutations. Hence the simultaneous permutation average on the
+physical and auxiliary pairs, multiplied by $I\otimes F$, is again
+a projection $G$, of rank
+\[
+                 L_k\le\binom{d_0^2+k-1}{k}.
+\]
+In contrast to the full symmetric projection, this intersection may
+have smaller rank. Its expectation in $X^{\otimes k}$ as a vector is
+$p_k$. For large $k$ we have $p_k\ge1/2$, hence $L_k\ge1$.
+
+Vectorize $G/\sqrt{L_k}$ and regroup as in Theorem~\ref{thm:pair}.
+This unit test has overlap $p_k/\sqrt{L_k}$ with the paired
+purification. In the coherent permutation sum each physical factor
+is a Bell stabilizer times $d_0^{k/2}$. Each auxiliary permutation
+matrix restricted to the retained columns has Hilbert--Schmidt norm
+at most $e^{ku/2}$. Thus the squared row cost is at most
+$d_0^ke^{ku}/L_k$. At budget $\log d_0+u$ the loss is bounded by
+$\log(4\binom{d_0^2+k-1}{k})$. For fixed $\rho,u$ the loss per copy
+vanishes. The threshold theorem and paired marginal entropy $2S(\rho)$
+give the first inequality on letting $u\downarrow S(\rho)$.
+
+For the second inequality use the test $\sqrt\rho+\eta I$ in the
+variational upper bound $m_{\mathcal F}\le R$. Its logarithmic
+expectation is at least $-S(\rho)/2$, since the kernel of $\sqrt\rho$
+has zero weight. Its $h$ value is $h(\sqrt\rho)+\eta$. Let
+$\eta\downarrow0$. Applying this argument to every power of the pair,
+and using $h\le M$, multiplicativity of $M$ and invariance under
+conjugation, gives $d(\rho\otimes\bar\rho)\ge
+-S(\rho)-2\log M(\sqrt\rho)$. This proves the equality claim.
+\end{proof}
+
+\begin{theorem}\label{thm:cmp-open}
+For the seven words of Section~\ref{sec:seven}, let $a_i>0$,
+$\sum_i a_i^2=1$ and $|728a_i^2-(100+i)|<1/32$ for $1\le i\le7$.
+Set
+\[
+ P_a=\tfrac12(I+\textstyle\sum_i a_i\Gamma_i),\quad A_a=P_a/2,\quad
+ \epsilon_0=4\cdot10^{-20},\quad c_\rho=(\log 8-S(\rho))/2.
+\]
+If $\|\sqrt\rho-A_a\|_{\rm HS}<10^{-4}$ for some such $a$, then
+\[
+ h((\sqrt\rho)^{\otimes k})\le8^{-k/2}e^{-\epsilon_0 k}\quad(k\ge1),
+ \qquad d(\rho)\ge c_\rho+\epsilon_0,\quad
+ d(\rho\otimes\bar\rho)=2c_\rho .
+\]
+The family is relatively open among density matrices and contains
+full-rank states. At every center $\rho=P_a/4$ the paired value is
+$\log2$.
+\end{theorem}
+
+The radius and $\epsilon_0$ are explicit sufficient bounds.
+We make no claim that either is optimal.
+
+\begin{proof}
+Write $A=\sqrt\rho$ and $\delta=10^{-4}$. Anticommutation makes
+$P_a$ a rank-four projection, so both $A$ and $A_a$ have unit
+Hilbert--Schmidt norm. Here $0.37<a_i<0.39$.
+
+\paragraph{Local losses.}
+The two proper-code cases in Section~\ref{sec:seven} bound the
+normalized compression of $A_a$, relative to the identity code, by
+\[
+ \max\{(1+0.39)/\sqrt2,\sqrt{1-0.37^2/2}\}\le0.9897.
+\]
+Compression contracts Hilbert--Schmidt distance, so the ratio increases
+by at most $\sqrt8\,\delta$. Thus $M(A)=1/\sqrt8$ and all proper codes
+have relative score below $\lambda=0.99$.
+
+For a nontrivial cut of $X=V A_a V^\dagger$, with $V$ Clifford,
+some supported Pauli is nonidentity on both sides. Otherwise pairwise
+anticommutation would place all nonidentity terms on one side,
+contradicting spanning. Use Hilbert--Schmidt orthonormal Pauli coordinates
+and take entrywise moduli in the $2\times 2$ submatrix indexed by the
+two factors of this word and the two identity factors. Call the result
+$B$. At least one off-diagonal entry vanishes since the two single-side
+Paulis commute. The diagonal moduli are $1/\sqrt 2$ and $a_i/\sqrt2$,
+so $|\det B|\ge 0.37/2$. For a simple tensor $Y$ the analogous matrix
+$C$ still has rank at most one after taking moduli.
+Choose a unit vector $z$ with $Cz=0$. By Cauchy--Schwarz, Bessel's
+inequality and the reverse triangle inequality,
+\[
+ |\det B|=\|\operatorname{adj}(B)(B-C)z\|_2
+ \le \|B\|_{\mathrm F}\,\|B-C\|_{\mathrm F}
+ \le \|X\|_{\rm HS}\,\|X-Y\|_{\rm HS}.
+\]
+For the flattening $F$ of $X$ and unit $v$, $Fvv^\dagger$ reshapes to a
+simple tensor. Thus $1-\|Fv\|_2^2=\|F-Fvv^\dagger\|_{\mathrm F}^2
+\ge 0.37^2/4$. The perturbation changes the operator norm by at most
+$\|A-A_a\|_{\rm HS}$. This gives
+$\sqrt{1-0.37^2/4}+10^{-4}<0.99$ and excludes product structure
+across every such split.
+
+\paragraph{Conjugation and the heavy characters.}
+For $i\ne j$ the window gives
+$728|a_i^2-a_j^2|>15/16$. Since $a_i+a_j<0.78$, the numbers $a_i$
+are separated by at least $g_*=(15/16)/(728\cdot0.78)$.
+The nonconstant coefficients of $A_a$ in the orthonormal Pauli basis
+are $a_i/\sqrt2$, so their separation is $g_*/\sqrt2$ or larger.
+A nonidentity permutation of this support moves at least two entries,
+giving squared distance at least $2(g_*/\sqrt2)^2=g_*^2$.
+A change of support loses at least two entries of modulus above
+$0.37/\sqrt2$, and a sign change with fixed labels also costs more
+than $g_*$ in distance. Exact matching is impossible by the ordered
+product in Section~\ref{sec:seven}. Subtracting both perturbations from
+the distance before squaring gives
+\[
+ \gamma:=\max_C\operatorname{Tr}(AC\bar A C^\dagger)
+       \le1-(g_*-2\delta)^2/2<1-10^{-6}.
+\]
+
+The bias at a binary label $v$ is $\operatorname{Tr}(AW_vAW_v)$,
+nonnegative and within $2\delta$ of the central bias by
+Cauchy--Schwarz. The central biases are $1-\sum_{i\in S}a_i^2$
+as $S$ runs through even subsets. Thus the largest nontrivial bias
+$q$ satisfies
+\[
+ 1-(203+1/16)/728-2\delta\le q\le1-(203-1/16)/728+2\delta .
+\]
+Pair biases are at least $1-(213+1/16)/728-2\delta$ and all other
+nontrivial biases are at most $1-(410-1/8)/728+2\delta$.
+The 21 pairs are exactly the heavy characters, with margin
+$\Delta>9/50$ above $q^2$. Their spanning and indecomposability
+follow from the triangle relations. These arguments permit arbitrary
+Pauli support of the perturbation.
+
+\paragraph{Explicit rate in the Hellinger argument.}
+Let $b=6$, $h_*=21$, let $q$ be the largest nontrivial Fourier bias in modulus and put $c=\min_{v\in{\cal H}}|\widehat p(v)|$, $\Delta=c-q^2>9/50$. Use the reciprocal-weight Cauchy--Schwarz test on $k$ sampled rows of one common heavy character. The sign of this character is absorbed into the tilt. For $t=\Delta/2$ the squared affinity is at most
+\[
+ \left[(1+tq^2)\frac{1-tc}{1-t^2}\right]^k
+ \le (1-t^2)^k \le e^{-k\Delta^2/4}.
+\]
+Indeed $(1+tq^2)(1-tc)=1-2t^2-t^2q^2c\le(1-t^2)^2$.
+For any input cut, apply linear matroid intersection to the two restrictions of the pulled heavy rows. Its common independent set has size equal to the sum of the two wrong-side ranks for a suitable row partition. Retain its largest character class, then extract independent columns in distinct blocks on both sides. These steps lose at most $h_* b^2$ in cardinality. Thus for $L$ the negative log affinity the sum of wrong-side ranks on each cut is at most $8b^2h_*L/\Delta^2\le K_0 L$, where $K_0=8b^2(h_*+4)/\Delta^2$. When the affinity is zero the exponential upper bound is automatic.
+
+For the numerical bound we sharpen two rank estimates in the general proof. Let $X$ be the block-diagonal heavy-row dictionary and $R$ a blockwise left inverse, $RX=I$. As in Lemma~\ref{lem:rigidity}, write $Y$ for the transported mask and $D$ for the chosen diagonal mask on dictionary rows. The error $F=XY-DX$ has rank at most $K_0 L$. Put $Z=RDX$. Then $Y-Z=RF$ and $XZ-DX=(I-XR)F$, both of rank at most $K_0 L$. A block on which the latter vanishes must be scalar by indecomposability of the dictionary. Replacing every other block by a scalar costs at most $bK_0 L$. Consequently every transported mask is within rank $r=(1+b)K_0L$ of a site mask.
+
+In Hamming units let $e=r/b$. Use the refinement
+\eqref{eq:mask-139}, with $r$ in place of $L_0$.
+For clarity, the three translated addition errors give $9e$,
+the multiplication error is at most $3e+3\cdot9e=30e$, and at most
+$4\cdot30e=120e$ rows are nonsingleton parities. On the mask of
+missing input bits the linear image has weight at most $120e$.
+The original image thus has weight at most $129e$, so at most $130e$
+bits are missing. Retaining one copy per used coordinate directly in
+the linear map gives $9e+130e=139e$. This costs $139be=139r$ in
+rank. Including the original error $r$ gives $140r$, which we bound
+by $150r$.
+
+After removing the permutation, \eqref{eq:schur-cost} gives a block
+diagonal approximation $B_0$ with
+$t_0=\operatorname{rank}(T_0-B_0)\le (1+4b)150r$.
+Here we can repair the blocks before making them invertible.
+The global defect $\Omega-B_0^{\mathsf T}\Omega B_0$ is block
+diagonal of rank at most $2t_0$ by the same two-term expansion as in
+Lemma~\ref{lem:rigidity}. For a block $D$ let
+$U=\ker(\mathsf J-D^{\mathsf T}\mathsf J D)$.
+For $x\in U$ and \emph{every} $y$ one has
+$[Dx,Dy]=[x,y]$. Thus $D|_U$ is injective by nondegeneracy and
+preserves the form, even if the restriction of the form to $U$ is
+degenerate. The extension argument of Section~\ref{sec:normal} gives
+a symplectic block agreeing with $D$ on $U$.
+Its difference from $D$ has rank at most $\operatorname{codim}U$.
+Summing over blocks adds at most $2t_0$, so the repaired error is at
+most $3t_0$. Restoring the permutation does not change rank. The
+resulting bound is $K_1 L$ with
+\[
+ K_1=3\cdot150(1+4b)(1+b)K_0
+       <17\,500\,000\,000 .
+\]
+Substitution of $b=6$, $h_*=21$ and $\Delta=9/50$ gives equality in
+the numerical comparison. Strictness follows from $\Delta>9/50$.
+
+The maximum $\gamma$ is positive. Otherwise
+$\sqrt A\,C\sqrt{\bar A}=0$ for all Cliffords $C$, since its squared
+Hilbert--Schmidt norm is the corresponding trace. The Paulis span every
+matrix, and testing matrix units would force one factor to vanish.
+
+For the full Bell cut on $N$ blocks per side, let $s$ be
+the rank error. Normalize the overlap by $\operatorname{Tr}(A^2)^N=1$. The affinity and fixed-label bounds are $e^{-s/K_1}$
+and $2^s\gamma^N$. Their minimum is at most $e^{-uN}$ with
+$u=-\log\gamma/(1+K_1\log 2)$. On $2N$ blocks, $p$ partial drops give
+$\lambda^p$, and the balanced Bell cut gives $2^{6p}e^{-uN}$,
+both relative to $M(A)^{2N}$. The two exponents agree at
+$p=uN/(6\log 2-\log\lambda)$, and on either side the smaller bound
+can only decrease. Apply the even estimate with $N=k$ and use
+$h(A^{\otimes k})^2\le h(A^{\otimes 2k})$. For every $k\ge1$ this gives
+\[
+ \frac{-\log(h(A^{\otimes k})/M(A)^k)}{k}
+ \ge \frac{-\log\gamma}{2(1+K_1\log 2)(1+6\log 2/(-\log\lambda))}.
+\]
+Here $h(A^{\otimes k})>0$ by a computational-basis test.
+Since $-\log\lambda>1/100$ and $\log 2<1$, the right side exceeds
+the state-independent constant
+\[
+ \frac{10^{-6}}{2(1+17\,500\,000\,000\log 2)\,601}
+ >\frac{10^{-6}}{2(1+17\,500\,000\,000)\,601}>\epsilon_0.
+\]
+
+\paragraph{Entropy and rank.}
+The root test of Lemma~\ref{lem:mixedpair} on every power gives
+$R(\rho^{\otimes k})\ge-k S(\rho)/2-\log h(A^{\otimes k})$.
+The power bound proves $d(\rho)\ge c_\rho+\epsilon_0$, while
+$M(A)=1/\sqrt8$ gives the paired equality by the same lemma.
+At a center $S(\rho)=\log4$. This establishes a uniform gap of
+at least $2\epsilon_0$, including at rank changes.
+Continuity of the positive square root gives relative openness.
+In particular $\|\rho-P_a/4\|_1<10^{-8}$ suffices by the
+Powers--St\o rmer inequality. For $0<t<10^{-8}$ the state
+$(1-t)P_a/4+tI/8$ has rank eight and the squared distance of its
+root from $A_a$ is $2-2\sqrt{1-t/2}\le t$.
+\end{proof}
+
+Theorems~\ref{thm:cmp-local} and \ref{thm:cmp-open} together with
+Corollary~\ref{cor:cmp-pair} prove Theorem~\ref{thm:main}. The
+failure at three qubits already occurs for a product of two full-rank
+states.
+
+\section{Exponential strong converses}\label{sec:conversion}
+
+For a subnormalized positive operator $\zeta$ and a normalized target
+$\tau$ define the joint score on the entire target register by
+\[
+             \mathcal J(\zeta,\tau)=\|\sqrt{\zeta}\sqrt{\tau}\|_1^2 .
+\]
+If $\zeta=p\nu$ and $\nu$ is normalized, the score is $p$ times the
+squared fidelity. It is zero at $p=0$. We use $\mathcal J$ for this score and reserve $J_\theta$
+for the interpolation norm.
+
+A success map $\Lambda$ is completely positive and trace nonincreasing.
+Ordinary preservation means that $\Lambda$ sends the cone generated by
+free states into the corresponding output cone. Complete preservation
+requires this for $\Lambda\otimes\operatorname{id}$ on every finite
+ancillary qubit register. The condition applies to the success map itself.
+See \cite{channels} for the channel-level distinction between axiomatic
+and operational classes.
+
+\begin{theorem}\label{thm:conversion}
+Let $\rho,\tau$ be fixed finite states, $d(\tau)>0$ and $a>0$.
+For ordinary preservation suppose $a\,d(\tau)>d(\rho)$.
+For complete preservation it suffices that
+\[
+                        (1+a)d(\tau)>d(\rho\otimes\tau).
+\]
+In either case there are $\kappa>0$ and $n_0$ such that for every
+$n\ge n_0$, every integer $m\ge an$ and every success map in the
+specified class,
+\[
+     \mathcal J\bigl(\Lambda(\rho^{\otimes n}),\tau^{\otimes m}\bigr)
+                \le e^{-\kappa n}.
+\]
+\end{theorem}
+
+\paragraph{An approximation dominated by a free reference.}
+For each $\delta>0$ there are $\gamma>0$ and, for every sufficiently
+large $n$, a free state $\omega_n$ and a subnormalized positive
+operator $X_n$ satisfying
+\begin{equation}\label{eq:domination}
+ \|X_n-\rho^{\otimes n}\|_1\le e^{-\gamma n},\qquad
+ X_n\preceq e^{n(d(\rho)+\delta)}\omega_n .
+\end{equation}
+Indeed let $A=\rho^{\otimes n}$ and $\eta=\delta/2$.
+Take the spectral projector $P$ of $A$ on eigenvalues at most
+$e^{-n(S(\rho)-\eta)}$. The omitted probability is exponentially small
+by the lower tail for independent copies of the random variable
+$-\log\lambda$ in the spectrum of $\rho$. Zero eigenvalues have zero
+probability. Independently apply the direct cutoff in
+Theorem~\ref{thm:threshold} at $S(\rho)+d(\rho)+\eta$ to obtain
+$Q\preceq e^{n(S(\rho)+d(\rho)+\eta)}\omega_n$ with exponentially
+small failure under $A$. Choose $X_n=QPAPQ$. The bound
+$PAP\preceq e^{-n(S(\rho)-\eta)}I$ proves the domination.
+For a projection $E$, the estimate
+$\|EAE-A\|_1\le2\sqrt{1-\operatorname{Tr}(EA)}$
+follows by writing the difference in two terms with $\sqrt A$ factors
+and using trace-norm Cauchy--Schwarz. Apply it separately to $P$ and
+$Q$ on $A$, using trace-norm contraction of $Z\mapsto QZQ$ for the
+first difference. No commutation between $P$ and $Q$ is required.
+
+\paragraph{A bound uniform in the target-side reference.}
+For any $L<d(\tau)$ we claim exponential decay in $m$ of
+$\mathcal J(\zeta,\tau^{\otimes m})$ uniformly over all
+\[
+      0\preceq\zeta\preceq e^{mL}\sigma,\qquad
+      \operatorname{Tr}\zeta\le1,\qquad \sigma\in\mathcal F .
+\]
+The trace bound alone proves this for $L<0$. Otherwise fix
+$u>S(\tau)$ with $u+L<S(\tau)+d(\tau)$.
+Write $X=\sqrt\tau$ and $X_m=(\sqrt\tau)^{\otimes m}$.
+By polar decomposition there is a purification matrix $Z$ with
+$ZZ^\dagger=\zeta$ and $|\langle X_m,Z\rangle|^2=\mathcal J(\zeta,\tau^{\otimes m})$.
+On the \emph{column} register take the spectral projector $T$ of
+$X_m^\dagger X_m$ at eigenvalues at least $e^{-mu}$.
+Then $\operatorname{rank}T\le e^{mu}$ and $H(X_m(I-T))$ is exponentially
+small by the upper spectral tail. Put $W=ZT$. We have $H(W)\le1$ and
+\[
+ |\langle X_m,Z\rangle|\le|\langle W,X_m\rangle|+H(X_m(I-T)).
+\]
+For any test matrix $B$,
+\begin{align*}
+ |\langle W,B\rangle|^2
+ &\le \|T\|_{\rm HS}^2\,\|Z^\dagger B\|_{\rm HS}^2\\
+ &\le e^{m(u+L)}\operatorname{Tr}(B^\dagger\sigma B)
+ \le e^{m(u+L)}D(B)^2 .
+\end{align*}
+The row cost is consequently bounded by $a(W)^2\le e^{m(u+L)}$.
+The factor $e^{mu}$ comes from the column rank, accounting for the
+ordinary entropy of the mixed target.
+
+To apply the unit-test exponent, choose $R$ strictly between $u+L$ and
+$c_X=S(\tau)+d(\tau)$. Choose
+$0<q<\min\{R-u-L,E_X(R)\}$. If the squared overlap with $W$ exceeded
+$e^{-qm}$, then $H(W)^2>e^{-qm}$ as well. Normalization would yield a
+unit test of budget at most $mR$ with loss per copy below $q$, contrary
+to the infimum formula for $E_X(R)$. This proves the claim. The same
+trace argument also covers $d(\tau)=0$ whenever $L<d(\tau)$.
+
+\paragraph{Proof of Theorem~\ref{thm:conversion}.}
+In the ordinary case choose $\delta>0$ so that
+$L=(d(\rho)+\delta)/a<d(\tau)$. Apply the map to \eqref{eq:domination}.
+The free output $\Lambda(\omega_n)$ is a free state times a scalar in
+$[0,1]$, so $\Lambda(X_n)$ is dominated by $e^{mL}$ times a normalized
+free state, also when that scalar vanishes. The preceding bound gives
+exponential decay uniformly in $m\ge an$.
+For positive subnormalized $Y,Y'$ and a normalized $\omega$ one has
+\[
+ \left|\sqrt{\mathcal J(Y,\omega)}-\sqrt{\mathcal J(Y',\omega)}\right|
+     \le\|\sqrt Y-\sqrt{Y'}\|_{\rm HS}\le \sqrt{\|Y-Y'\|_1}.
+\]
+The last inequality is the Powers--St\o rmer estimate.
+One direct proof tests $Y-Y'$ against the sign of
+$B=\sqrt Y-\sqrt{Y'}$. Its trace pairing is
+$\operatorname{Tr}|B|(\sqrt Y+\sqrt{Y'})$, at least
+$\operatorname{Tr}B^2$ by separating the positive and negative spectral
+subspaces of $B$. Contraction on Hermitian inputs follows by their
+positive and negative parts. Therefore the exponentially small input
+error in \eqref{eq:domination} preserves the uniform conclusion.
+
+In the complete case append $n$ untouched copies of $\tau$ to the input
+and apply $\Lambda\otimes\operatorname{id}$. After regrouping, this
+is an ordinarily preserving success map on $(\rho\otimes\tau)^{\otimes n}$
+with target $\tau^{\otimes(m+n)}$. The extra register contributes exactly
+one to the product fidelity. The ordinary case at rate $1+a$ proves the
+second assertion. This is a test of the same protocol, which has no
+access to the additional register. \hfill$\square$
+
+\paragraph{A general conjugate-pair bound.}
+Suppose $d(\rho\otimes\bar\rho)=2c$ and $d(\rho)=c+b$ with $b>0$.
+In general $d(\rho)\le d(\rho\otimes\tau)$ for any state $\tau$.
+Indeed, otherwise apply the ordinary converse at rate one to the
+conversion from $\rho\otimes\tau$ to $\rho$. Regrouping the copies and
+discarding the second register gives a free-cone preserving channel
+with joint score exactly one at every length, a contradiction.
+Consequently $b\le c$ and $(c-b)/(c+b)\in[0,1)$.
+Conjugation preserves the free dictionary and the divergence, so both
+one-system values and both orders of the pair have identical respective
+values. The complete converse now applies in both directions at every
+rate strictly above $(c-b)/(c+b)$.
+
+\begin{corollary}\label{cor:explicit}
+For the state $\rho$ of Section~\ref{sec:seven}, completely preserving
+success maps in either direction between $\rho$ and $\bar\rho$ have
+exponentially small joint score at each fixed positive rate above
+\[
+             \frac{\log2-d(\rho)}{d(\rho)}\ \in\ [0,1).
+\]
+\end{corollary}
+\begin{proof}
+Use $c=(\log 2)/2$ and $b=d(\rho)-c$ in the general bound.
+Section~\ref{sec:seven} gives the exact pair value and $b>0$.
+\end{proof}
+
+This is an upper bound on achievable rates. The threshold itself and
+the optimal rate below it are undetermined here. Exponential decay of
+the joint score need not imply separate exponential bounds for the
+success probability and the conditional fidelity.
+
+\begin{corollary}\label{cor:rates-open}
+For every fixed state in Theorem~\ref{thm:cmp-open} put
+$b_\rho=d(\rho)-c_\rho$. Then
+\[
+ \epsilon_0\le b_\rho\le c_\rho,\qquad
+ 0\le\frac{c_\rho-b_\rho}{c_\rho+b_\rho}
+ \le\frac{c_\rho-\epsilon_0}{c_\rho+\epsilon_0}
+ \le\frac{(\log8)/2-\epsilon_0}{(\log8)/2+\epsilon_0}<1 .
+\]
+For any fixed $a$ strictly above the first fraction, there exist
+$\kappa>0$ and $n_0$ such that, for $n\ge n_0$ and $m\ge an$, every
+completely free-cone preserving success map $\Lambda$ satisfies
+\[
+ \begin{aligned}
+ \mathcal J(\Lambda(\rho^{\otimes n}),\bar\rho^{\otimes m})&\le e^{-\kappa n},\\
+ \mathcal J(\Lambda(\bar\rho^{\otimes n}),\rho^{\otimes m})&\le e^{-\kappa n}.
+ \end{aligned}
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:cmp-open} gives the lower bound on $b_\rho$.
+The general conjugate-pair argument gives its upper bound and
+both converses. Use the smaller exponent and the larger starting
+length for the two directions. The fractions are ordered because
+$(c-b)/(c+b)$ increases in $c$ and decreases in $b$ for $c,b>0$,
+and $S(\rho)\ge0$.
+\end{proof}
+The last fraction supplies a single sufficient rate bound for the
+family. The exponent and starting length may depend on the chosen
+state and rate. Equality at a threshold is left open. Ordinary cone
+preservation alone gives the condition $a>1$ from
+Theorem~\ref{thm:conversion} for these conjugate pairs.
+
+\clearpage
+\appendix
+\section{Guide to the formal proof}\label{sec:formal}
+
+The proof uses the namespaces \texttt{QuantumPhase3.Entropy} and
+\texttt{QuantumPhase3.CMP}. Each register is indexed by bit strings.
+\texttt{Common.hsNorm} denotes the Euclidean norm of the entries of a
+rectangular matrix. The older pairing \texttt{QuantumLayer.hs} divides
+the trace by the physical dimension, whereas \texttt{Entropy.pair}
+uses the unnormalized trace. A purification with $k$ copies initially
+has a tuple of auxiliary indices. The reordering lemmas identify this
+tuple with the corresponding column register when required.
+
+The first two tables give selected declarations under these namespaces.
+The first group is imported through
+\texttt{QuantumPhase3.Entropy.AboveThreshold}. The second includes
+the treatment of correlated inputs, support multiplicities and
+the uniform open family. The aggregate mathematical import for the
+second table is \texttt{QuantumPhase3.CMP}. The audit root
+\texttt{QL3Audit.CMP} also imports the earlier shared results.
+
+\smallskip
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.11}
+\noindent\begin{tabular}{@{}p{.42\linewidth}p{.54\linewidth}@{}}
+\hline
+Result & Declaration under \texttt{Entropy}\\
+\hline
+Positive products & \texttt{small\_factor\_product}\\
+Physical cost and support & \texttt{atom\_attained}, \texttt{extended\_minimum}\\
+Strip duality & \texttt{Strip.duality\_sup}, \texttt{Strip.restore\_primal}\\
+Finite loss and products & \texttt{Strip.finite\_comparison}, \texttt{Strip.J\_product}\\
+Optimal tests and penalties & \texttt{optimal\_score}, \texttt{finite\_charge\_duality}\\
+Copy limits & \texttt{score\_limit}, \texttt{hRate\_limit\_closed}\\
+Allocation and threshold & \texttt{budget\_allocation}, \texttt{threshold\_spec}\\
+Strictly above or below & \texttt{above\_threshold}, \texttt{below\_threshold}\\
+Single-block formula & \texttt{small\_formula\_closed}\\
+Product additivity (budget route) & \texttt{strong\_additivity}, \texttt{iterated\_additivity}\\
+Uniform deletion and Bell cut & \texttt{Defect.every\_order}, \texttt{Defect.bell\_cut}\\
+Character and signed bounds & \texttt{Defect.Criteria.rigidity}, \texttt{Defect.uniform\_raw}\\
+All-power loss & \texttt{Defect.proposition\_three\_original}\\
+Projector pairs & \texttt{projector\_pair\_value}, \texttt{individual\_gap}\\
+Product boundary, fixed example & \texttt{Seven.strict\_pair}, \texttt{sharp\_boundary}\\
+Strong converses & \texttt{ordinary\_converse}, \texttt{complete\_converse}\\
+Two conversion directions & \texttt{Seven.all\_above\_bound}\\
+\hline
+\end{tabular}
+\endgroup
+\par\medskip
+
+The shared namespace \texttt{QuantumPhase3.Common} supplies the signed code
+normal form, spectral and channel calculus, and rank estimates. In particular
+\texttt{Code.bipartite} gives the layout in \eqref{eq:encoding}, and
+\texttt{compression\_bound} gives the residual bound in
+\eqref{eq:residual}. The binary estimate in Lemma~\ref{lem:rigidity}
+is \texttt{BlockLaw.symplectic\_affinity}.
+The hypotheses of Proposition~\ref{prop:loss} are packaged as
+\texttt{Defect.Criteria}. The theorem \texttt{Defect.seven\_criteria}
+proves those hypotheses for the specified seven words.
+
+The two limits in the proof serve separate purposes. The budget
+calculation fixes the interpolation parameter and passes to many
+copies before optimizing the parameter. The marginal calculation
+takes the endpoint slope in each fixed dimension before passing to
+the hierarchy. The results on symmetric projections also have two
+forms. The active purification of a normalized projector gives an
+exact symmetric dimension. A general mixed state uses an additional
+Schmidt projection and only needs the upper bound on the rank of the
+intersection.
+
+\clearpage
+\noindent\textbf{Correlated inputs and the open family.}
+Here the namespace is \texttt{QuantumPhase3.CMP}.
+An arbitrary column type in the formalization represents an arbitrary
+fixed finite purification width.
+\par
+
+\smallskip
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.11}
+\noindent\begin{tabular}{@{}p{.42\linewidth}p{.54\linewidth}@{}}
+\hline
+Result & Declaration under \texttt{CMP}\\
+\hline
+Positive polar duality & \texttt{g\_minimum}, \texttt{g\_attained}\\
+Amplification & \texttt{b\_greatest}, \texttt{b\_amplified\_greatest}\\
+Product preparation & \texttt{Rays.Bell.dictionary\_gap}\\
+One-block test & \texttt{LocalTest.codewise}, \texttt{LocalTest.refJ\_eq}\\
+Ordered-ring formula & \texttt{FiniteTest.local\_criterion}\\
+Joint convexity & \texttt{joint\_positive\_sum}\\
+Measurement and forgetting & \texttt{Readout.test\_and\_forget}\\
+Conditioning & \texttt{conditioning}\\
+Permutation loss & \texttt{fixed\_F}, \texttt{fixed\_K}\\
+First-register hierarchy & \texttt{joint\_hierarchy}, \texttt{hierarchy\_copies}\\
+Right polar representation & \texttt{Polar.right\_path}, \texttt{Polar.tilted\_trace\_right}\\
+Trace derivative & \texttt{tiltedTrace\_derivative}\\
+Endpoint and block slopes & \texttt{slope\_bounds}, \texttt{hierarchy\_slopes}\\
+Weak hypothesis & \texttt{Germ.relCost}, \texttt{Germ.finite}\\
+Finite and correlated bounds & \texttt{LocalTest.finite}, \texttt{LocalTest.correlated}\\
+Small blocks & \texttt{small\_correlated}, \texttt{disjoint\_superadditivity}\\
+Symmetry reduction & \texttt{Projective.finite\_lift}, \texttt{Symmetry.sectors\_exist}\\
+Multiplicity restriction & \texttt{Symmetry.Sectors.rank\_criterion}\\
+Overlap and plane projection & \texttt{Rays.weak\_three}, \texttt{Rays.pair\_projection}\\
+Two stabilizer lines & \texttt{Rays.pair\_finite}, \texttt{Rays.pair\_correlated}\\
+Mixed pair bounds & \texttt{Rays.mixed\_pair\_upper}, \texttt{root\_magic\_bound}\\
+Flattening bound & \texttt{Gap.Sharper.sharpRoot}\\
+Rate before rounding & \texttt{Gap.attained\_chain}, \texttt{Gap.improved\_uniform}\\
+Mask and rank bounds & \texttt{Gap.correctMask}, \texttt{Gap.nearRank}\\
+Numerical comparison & \texttt{Gap.K\textsubscript{1}\_bounds}\\
+Quantitative loss & \texttt{Gap.all\_powers}, \texttt{Gap.codeM\_sqrt}\\
+Open family & \texttt{Gap.paired\_value}, \texttt{Gap.gap\_bound}\\
+Rank and trace distance & \texttt{Gap.explicit\_interior}, \texttt{Gap.trace\_family}\\
+Boundaries for all input sizes & \texttt{Gap.boundary}, \texttt{Gap.product\_boundary}\\
+Conjugate conversions & \texttt{Gap.both\_directions}, \texttt{Gap.uniform\_both}\\
+\hline
+\end{tabular}
+\endgroup
+\par\medskip
+
+The import \texttt{QuantumPhase3.CMP.Pairs.Directions} covers
+the open-family conclusions and conversions. Its dependency chain uses
+the $0.145$ distance estimate and the rounded exponent in
+\texttt{Gap.Uniform}. The sharper minor estimate in
+\texttt{Gap.Sharper.Estimate} and the logarithmic calculation in
+\texttt{Certified.Final} give parallel refinements used in the text.
+Both routes imply the same $0.99$ local bound and $\epsilon_0$ loss.
+The full import also covers the finite formula, arbitrary disjoint
+coordinates and the applications of the symmetry test.
+
+For each shape \texttt{FiniteTest.local\_criterion} gives one
+ordered-ring formula in the real and imaginary matrix entries.
+Quantifier elimination is outside the formalization.
+
+In \texttt{Symmetry.Sectors}, the matrix units within one class
+are products of partial isometries with common initial projection.
+The construction \texttt{inflate} realizes the blocks
+$I_{W_i}\otimes G_i$ from Proposition~\ref{prop:multiplicities}.
+The scalar spectral function in \texttt{Polar.intertwine} is arbitrary,
+whereas the cyclic trace identity in \texttt{Polar.trace\_switch}
+contains a factor of the eigenvalue, so it assigns zero to a kernel
+of any dimension. In \texttt{Gap.uniform\_both} one fixes the rate, then
+the state, and only then chooses the exponent and starting length.
+
+\clearpage
+\noindent\textbf{Verifying the statements.}
+The source files use the \texttt{QuantumPhase3} and \texttt{QL3Audit}
+directory trees under the Lean project root. The audit statements
+are ordinary Lean theorems. For instance, the original
+\texttt{QL3Audit.Third.E02\_min} supplies an attaining expansion.
+The additional statements below give both inequalities and make the
+other conclusions independently accessible. Names in the next table
+are relative to \texttt{QL3Audit.CMP}.
+
+\medskip
+\begingroup\small
+\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular}{@{}p{.41\linewidth}p{.55\linewidth}@{}}
+\hline
+Result & Audit statement\\
+\hline
+Alignment and its failure & \texttt{Alignment.E01\_aligned}, \texttt{Alignment.E06\_unaligned}\\
+Signed residual code & \texttt{Revision.G04\_signed}\\
+Minimum over free states & \texttt{Revision.G07\_minimum\_full}\\
+Minimum over all dictionaries & \texttt{Revision.E02\_min\_full}\\
+Duality and norm bounds & \texttt{Revision.E02\_duality}, \texttt{Revision.E02\_norm}\\
+Actions and tensor products & \texttt{Revision.E02\_actions}, \texttt{Revision.E02\_products}\\
+Dominating projection & \texttt{Revision.E03\_dominating}\\
+All-size strip comparison & \texttt{Revision.E04\_comparison}\\
+Pauli edge bias & \texttt{Revision.E06\_physical\_edge}\\
+Binary rigidity & \texttt{Mask.E08\_binary}, \texttt{Mask.N04\_masks}\\
+Full Clifford invariance & \texttt{Revision.A01\_clifford}\\
+Trace normalization & \texttt{Alignment.A04\_trace\_domain}\\
+Final support projection & \texttt{Revision.A07\_final\_space}\\
+Weak endpoint criterion & \texttt{Revision.A08\_correlated}, \texttt{Revision.A08\_product}\\
+Small-factor product & \texttt{Revision.A10\_small\_product}\\
+Mixed-pair equality, any size & \texttt{Revision.N06\_mixed\_pair}\\
+\hline
+\end{tabular}
+\endgroup
+
+\medskip
+The shared argument for \eqref{eq:mask-259} is in
+\texttt{QuantumPhase3/Common/Boolean/Boolean.lean}.
+The binary statement makes its character and rank hypotheses explicit.
+The application to a positive operator uses the full criterion of
+Proposition~\ref{prop:loss}. The fixed-block statements take a
+\texttt{Reference} with four properties. \texttt{CopyClosed} is required
+for averaging copies and \texttt{ReorderClosed} for general invertible
+binary reindexings. The two concrete families satisfy both.
+
+The companion archive \texttt{p3-entropy-lean.zip} provides build
+instructions for Lean 4.36.0 and pinned dependencies. It includes
+the entry types, import lists in the sources, per-declaration axiom output,
+kernel replay log and a SHA-256 manifest of the sources and logs.
+The permitted logical axioms are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The manuscript
+uses natural logarithms throughout. Standard background results and
+literature comparisons are distinguished from the formal statements
+in the index.
+\clearpage
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+
+\bibitem{resource}
+V. Veitch, S. A. H. Mousavian, D. Gottesman and J. Emerson,
+\emph{The resource theory of stabilizer computation},
+New J. Phys. \textbf{16}, 013009 (2014).
+\href{https://arxiv.org/abs/1307.7171}{arXiv:1307.7171}.
+
+\bibitem{rtt}
+R. Rubboli, R. Takagi and M. Tomamichel,
+\emph{Mixed-state additivity properties of magic monotones based on
+quantum relative entropies for single-qubit states and beyond},
+Quantum \textbf{8}, 1492 (2024).
+\href{https://arxiv.org/abs/2307.08258}{arXiv:2307.08258}.
+
+\bibitem{deckers}
+C. Deckers, J. Neumann, H. Kampermann and D. Bru{\ss},
+\emph{The relative entropy of magic and its nonadditivity} (2026).
+\href{https://arxiv.org/abs/2605.22392}{arXiv:2605.22392}.
+
+\bibitem{yu}
+Y. Yu, \emph{Two-qubit stabilizer alignment, additivity of boundary
+R\'enyi magic for finite products, and a three-qubit counterexample},
+Zenodo preprint, 30 November 2026.
+\href{https://doi.org/10.5281/zenodo.24703201}{doi:10.5281/zenodo.24703201}.
+\href{https://aixiv.online/abs/2612.00072}{aiXiv:2612.00072}.
+
+\bibitem{extent}
+A. Heimendahl, F. Montealegre-Mora, F. Vallentin and D. Gross,
+\emph{Stabilizer extent is not multiplicative},
+Quantum \textbf{5}, 400 (2021).
+\href{https://arxiv.org/abs/2007.04363}{arXiv:2007.04363}.
+
+\bibitem{design}
+R. Kueng and D. Gross,
+\emph{Qubit stabilizer states are complex projective 3-designs} (2015).\newline
+\href{https://arxiv.org/abs/1510.02767}{arXiv:1510.02767}.
+
+\bibitem{bravyi}
+S. Bravyi, D. Browne, P. Calpin, E. Campbell, D. Gosset and M. Howard,
+\emph{Simulation of quantum circuits by low-rank stabilizer
+decompositions}, Quantum \textbf{3}, 181 (2019).
+\href{https://arxiv.org/abs/1808.00128}{arXiv:1808.00128}.
+
+\bibitem{channels}
+A. Heimendahl, M. Heinrich and D. Gross,
+\emph{The axiomatic and the operational approaches to resource theories
+of magic do not coincide},
+J. Math. Phys. \textbf{63}, 112201 (2022).
+\href{https://arxiv.org/abs/2011.11651}{arXiv:2011.11651}.
+
+\bibitem{fkrv}
+O. Fawzi, J. Kochanowski, C. Rouz\'e and T. Van Himbeeck,
+\emph{Additivity and chain rules for quantum entropies via multi-index
+Schatten norms}, Commun. Math. Phys. \textbf{407}, 75 (2026).
+\href{https://doi.org/10.1007/s00220-026-05567-8}{doi:10.1007/s00220-026-05567-8}.
+\href{https://arxiv.org/abs/2502.01611v3}{arXiv:2502.01611v3}.
+
+\bibitem{brt}
+S. Beigi, R. Rubboli and M. Tomamichel,
+\emph{Additivity of quantum relative entropies as a single-copy criterion},
+Commun. Math. Phys. \textbf{407}, 134 (2026).
+\href{https://doi.org/10.1007/s00220-026-05653-x}{doi:10.1007/s00220-026-05653-x}.
+\href{https://arxiv.org/abs/2507.05696v3}{arXiv:2507.05696v3}.
+
+\bibitem{bft}
+M. Berta, O. Fawzi and M. Tomamichel,
+\emph{On variational expressions for quantum relative entropies}.
+\href{https://arxiv.org/abs/1512.02615}{arXiv:1512.02615}.
+
+\bibitem{bbh}
+M. Berta, F. G. S. L. Brand\~ao and C. Hirche,
+\emph{On composite quantum hypothesis testing}.\newline
+\href{https://arxiv.org/abs/1709.07268}{arXiv:1709.07268}.
+
+\bibitem{bl}
+J. Bergh and J. L\"ofstr\"om, \emph{Interpolation Spaces: An Introduction},
+Grundlehren der mathematischen Wissenschaften \textbf{223}, Springer (1976).
+\href{https://doi.org/10.1007/978-3-642-66451-9}{doi:10.1007/978-3-642-66451-9}.
+
+\bibitem{sion}
+M. Sion, \emph{On general minimax theorems},
+Pacific J. Math. \textbf{8}, 171--176 (1958).
+\href{https://doi.org/10.2140/pjm.1958.8.171}{doi:10.2140/pjm.1958.8.171}.
+
+\bibitem{bpr}
+S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry},
+2nd ed., Springer (2006).
+\href{https://doi.org/10.1007/3-540-33099-2}{doi:10.1007/3-540-33099-2}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

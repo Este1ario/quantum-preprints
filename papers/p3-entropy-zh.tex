@@ -1,0 +1,1287 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cn{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\linespread{1.14}
+\emergencystretch=2em
+\renewcommand{\abstractname}{\cn 摘要}
+\renewcommand{\refname}{\cn 参考文献}
+\renewcommand{\proofname}{\cn 证明}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{123C53}
+\definecolor{sea}{HTML}{006B62}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\pdfstringdefDisableCommands{\def\cn{}}\hypersetup{pdfauthor={Dongjun Fang}}
+\hypersetup{pdftitle={正则化魔性相对熵强超可加性的双量子比特边界},pdfsubject={Quantum information theory},pdfkeywords={magic, stabilizers, relative entropy, strong converse}}
+\allowdisplaybreaks
+\newtheorem{theorem}{\cn 定理}[section]
+\newtheorem{lemma}[theorem]{\cn 引理}
+\newtheorem{proposition}[theorem]{\cn 命题}
+\newtheorem{corollary}[theorem]{\cn 推论}
+\title{正则化魔性相对熵强超可加性的双量子比特边界}
+\author{Dongjun Fang}
+\date{17 December 2026}
+\begin{document}
+\begin{center}
+{\LARGE\color{ink}\cn\bfseries 正则化魔性相对熵强超可加性的双量子比特边界\par}
+\vspace{6pt}
+{\large\bfseries Dongjun Fang}\quad {\cn 北京理工大学，中国北京}\\[2pt]
+{\small\href{https://orcid.org/0009-0009-1430-4201}{ORCID 0009-0009-1430-4201}\quad $\cdot$ \quad {\cn 2026 年 12 月 17 日　中文译稿}}\\[4pt]
+{\footnotesize\cn 研究、证明、Lean 形式化与写作由 OpenAI Codex 辅助完成。以英文稿为准。}
+\end{center}
+\begin{abstract}
+{\cn 我们证明，只要一个边缘态至多含两个量子比特，正则化魔性相对熵就满足强超可加性。对该边缘态的}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 份拷贝的任意扩张，联合态与另一寄存器上的单份值之差至少为边缘态正则化值的}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 倍减去一个显式对数损失，该损失与另一寄存器无关。只需对一个纯化检验的充分条件还涵盖任意比特数上支撑于两个稳定子向量张成空间的态。即使限于乘积态，双比特边界也精确成立。在一个包含满秩态的显式三比特开族上，共轭对的值恰为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\log 8-S(\rho)${\cn ，比}\hskip 0.11em plus 0.25em minus 0.1em\relax $2d(\rho)${\cn 至少小}\hskip 0.11em plus 0.25em minus 0.1em\relax $8\cdot10^{-20}${\cn 。这一缺口对所有张量幂一致成立。我们还给出纯化预算阈值和混合目标态的指数强逆定理。}
+\end{abstract}
+\section{{\cn 设定与结果}}
+{\cn 除非另加说明，寄存器均含有限个量子比特。态是迹为一的半正定矩阵。全文采用自然对数和未归一化的} Hilbert--Schmidt {\cn 范数。自由态集}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal F_m${\cn 为}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 比特上纯稳定子射线投影的凸包}\cite{resource}{\cn 。稳定子码是相容对易} Pauli {\cn 校验算子的非零联合特征空间，恒等码表示整个寄存器。纯稳定子射线即秩一码。记}
+\[
+ R(\rho)=\min_{\omega\in\mathcal F_m}D_{\rm U}(\rho\Vert\omega),\qquad
+ d(\rho)=\lim_{k\to\infty}\frac{R(\rho^{\otimes k})}{k}.
+\]
+{\cn 其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $D_{\rm U}(\rho\Vert\omega)=\operatorname{Tr}\rho(\log\rho-\log\omega)${\cn 成立的条件是}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 的支撑包含于}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega${\cn 的支撑，对数限制在各自的支撑上。否则取值}\hskip 0.11em plus 0.25em minus 0.1em\relax $+\infty${\cn 。最大混合态是自由态。自由集紧且目标函数下半连续，故最小值可达。事实上，交叉熵可由}\hskip 0.11em plus 0.25em minus 0.1em\relax $-\log${\cn 的连续谱截断单调逼近，支撑条件失效时发散项的权重为正。自由集对张量积封闭，相对熵对符合支撑条件的乘积可加，故有次可加性，上述极限等于关于}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\ge1${\cn 的下确界。每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 下，参考态都可由跨全部}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 份拷贝纠缠的稳定子态混合而成。记}\hskip 0.11em plus 0.25em minus 0.1em\relax $S(\rho)=-\operatorname{Tr}\rho\log\rho${\cn 。}
+
+\begin{theorem}[{\cn 精确边界}]\label{thm:main} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 为}\hskip 0.11em plus 0.25em minus 0.1em\relax $m\le2${\cn 比特态，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $q=2^m${\cn 。对每个整数}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\ge1${\cn 和任意联合态}\hskip 0.11em plus 0.25em minus 0.1em\relax $\zeta_{A^k B}${\cn ，若}\hskip 0.11em plus 0.25em minus 0.1em\relax $\zeta_{A^k}=\rho^{\otimes k}${\cn 且}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn 为任意有限比特寄存器，则}
+\[
+ R(\zeta)\ \ge\ R(\zeta_B)+k d(\rho)
+                    -\log\binom{k+q^2-1}{q^2-1}.
+\]
+{\cn 对任意}\hskip 0.11em plus 0.25em minus 0.1em\relax $\tau_{AB}${\cn ，若}\hskip 0.11em plus 0.25em minus 0.1em\relax $\tau_A=\rho${\cn ，则有}
+\[
+ d(\tau_{AB})\ge d(\rho)+d(\tau_B),
+ \qquad d(\rho\otimes\tau_B)=d(\rho)+d(\tau_B).
+\]
+{\cn 对任意}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn ，若}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 的支撑包含于两个稳定子向量的张成空间，则上述界及乘积等式仍成立。此处}\hskip 0.11em plus 0.25em minus 0.1em\relax $q=2^m${\cn 仍取单份完整物理维数。}
+
+{\cn 在三比特上，存在一个显式的相对开态集，包含秩四及满秩实例，满足}
+\[
+ d(\rho\otimes\bar\rho)=\log 8-S(\rho)\le 2d(\rho)-8\cdot10^{-20}.
+\]
+{\cn 上横线均指计算基下的复共轭。}
+\end{theorem}
+{\cn 边界按较小边缘系统的比特数衡量。任一侧均可充当}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 。反例两侧各有三个比特，甚至乘积输入也违反强超可加性。}
+
+{\cn 正面结果的关键是比较首寄存器上的两个范数。只需一个线性压缩映射（定理}\ref{thm:cmp-local}{\cn ），测量该寄存器即可为任意扩张提供可加贡献。推论}\ref{cor:cmp-pair}{\cn 处理两条稳定子射线。第}\ref{sec:rates}{\cn 、}\ref{sec:threshold}{\cn 节另证乘积可加性。定理}\ref{thm:threshold}{\cn 的预算阈值还给出单块公式（定理}\ref{thm:strong}{\cn ），并可控制共轭对的代价。反面结果先在第}\ref{sec:seven}{\cn 节分析秩四实例，再将张量幂论证定量化，得到定理}\ref{thm:cmp-open}{\cn 的整个开族。同一缺口还表明，在完全保持自由锥的条件下，某些严格小于一的速率已使联合转换得分指数衰减。本文未确定最优转换速率。}
+
+\paragraph{{\cn 相关工作}} Rubboli{\cn 、}Takagi {\cn 和} Tomamichel \cite[Sec.~10, Definition~13]{rtt}{\cn 按码秩}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^j${\cn 对归一化压缩得分分组。按第}\ref{sec:alignment}{\cn 、}\ref{sec:loss}{\cn 节的记号，他们的}\hskip 0.11em plus 0.25em minus 0.1em\relax $F_0(\rho)${\cn 即}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+(\rho)${\cn ，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\max_j F_j(\rho)${\cn 即}\hskip 0.11em plus 0.25em minus 0.1em\relax $M(\rho)${\cn 。对齐指这两者相等。他们证明了}\hskip 0.11em plus 0.25em minus 0.1em\relax $F_0${\cn 对两个对齐因子的乘性及单比特对齐性}\cite[Lemmas~14--15]{rtt}{\cn ，并提出双比特和三比特问题。}
+
+Yu \cite[Theorems~3, 6 and 11]{yu}{\cn 证明了双比特对齐性及}\hskip 0.11em plus 0.25em minus 0.1em\relax $M${\cn 对正算子的乘性，给出呈现单份缺口的秩四共轭对。本文证明所用的正算子估计。第}\ref{sec:seven}{\cn 节的不等权投影也满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+(P)<M(P)${\cn ，故其归一化态在八维不对齐。}Deckers{\cn 、}Neumann{\cn 、}Kampermann {\cn 和} Bru{\ss} \cite{deckers}{\cn 证明了比特态乘积的单份非可加性具有一般性。稳定子广度研究亦用到共轭对和最大纠缠测试态}\cite{extent}{\cn 。正则化情形下，单份或任意固定份数的严格不等式尚不足以决定任意高张量幂的行为。命题}\ref{prop:loss}{\cn 的一致指数解决了这一困难。}
+
+Fawzi{\cn 、}Kochanowski{\cn 、}Rouz\'e {\cn 和} Van Himbeeck \cite[Theorem~4.16 in v3]{fkrv}{\cn 研究带张量化线性约束的完全正映射的完全有界范数。本文的带域范数作用于矩形纯化，参考字典包含跨所有物理寄存器纠缠的稳定子。应用该定理尚需另证两种设定的对应。}Beigi{\cn 、}Rubboli {\cn 和} Tomamichel \cite[Proposition~9 in v3]{brt}{\cn 在其假设} 4 {\cn 下证明正则化散度的强可加性，其中} 4.C {\cn 要求正极集的张量包含关系。我们的充分条件仅在指定边缘态上检验，未对整个字典施加该包含假设。}
+
+\section{{\cn 正算子的对齐性}}\label{sec:alignment} {\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+(A)=\max_s\langle s|A|s\rangle${\cn ，极大值遍取}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 所在寄存器上的单位稳定子向量。稳定子射线有限，故最大值存在。}
+\begin{lemma}\label{lem:alignment} {\cn 若}\hskip 0.11em plus 0.25em minus 0.1em\relax $A\ge0${\cn 作用于}\hskip 0.11em plus 0.25em minus 0.1em\relax $j\le2${\cn 个比特，则}
+\[
+            d_+(A)\ \ge\ \|A\|_{\rm HS}/\sqrt{2^j}.
+\]
+{\cn 对任意半正定算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn ，其所在的}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 比特寄存器只需有限，就有}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+(A\otimes B)=d_+(A)d_+(B)${\cn 。}
+\end{lemma}
+\begin{proof} {\cn 取} Hermitian Pauli {\cn 代表元}\hskip 0.11em plus 0.25em minus 0.1em\relax $W_x${\cn ，记}\hskip 0.11em plus 0.25em minus 0.1em\relax $t=\operatorname{Tr}A${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_x=\operatorname{Tr}(AW_x)${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $u=\|A\|_{\rm HS}${\cn 。正交性给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum_x r_x^2=2^ju^2${\cn 。特征值}\hskip 0.11em plus 0.25em minus 0.1em\relax $\lambda_i${\cn （对应}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn ）非负。因此}\hskip 0.11em plus 0.25em minus 0.1em\relax $u\le t${\cn ，由} Cauchy--Schwarz {\cn 不等式有}\hskip 0.11em plus 0.25em minus 0.1em\relax $u^4\le t\sum_i\lambda_i^3${\cn 。单比特情形令}\hskip 0.11em plus 0.25em minus 0.1em\relax $D=d_+(A)${\cn 。测试任一非恒等} Pauli {\cn 算子的两个本征态得}\hskip 0.11em plus 0.25em minus 0.1em\relax $t\pm r_x\le2D${\cn 。于是}\hskip 0.11em plus 0.25em minus 0.1em\relax $t\le2D${\cn 且}
+\[
+    2u^2 \le t^2+3(2D-t)^2.
+\]
+{\cn 若}\hskip 0.11em plus 0.25em minus 0.1em\relax $u\le D${\cn ，结论成立。否则}\hskip 0.11em plus 0.25em minus 0.1em\relax $D\le t\le 2D${\cn ，故右侧至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $4D^2${\cn ，这里用了}\hskip 0.11em plus 0.25em minus 0.1em\relax $4(t-D)(t-2D)\le0${\cn 。标量情形显然。}
+
+Kueng {\cn 和} Gross {\cn 的射影设计定理}\cite{design}{\cn 给出所需各阶矩。下面直接计算双比特情形。容许有序对由不同的非零标号}\hskip 0.11em plus 0.25em minus 0.1em\relax $x,y${\cn 组成，满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $[x,y]=0${\cn 。首标号有} 15 {\cn 种选法，其辛正交补含八个标号，除去零与自身后有六个搭档。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $\varepsilon,\delta\in\{-1,1\}${\cn 构造}
+\[
+ Q=\tfrac14(I+\varepsilon W_x)(I+\delta W_y).
+\]
+{\cn 两个独立对易校验给出秩一稳定子投影。反过来，双比特稳定子射线的无符号校验构成二元平面。平面恰有六组有序基，射线唯一确定每组基的符号。这给出全部原像。因此在} 360 {\cn 个样本中，}60 {\cn 条射线等频出现。}
+
+{\cn 记}\hskip 0.11em plus 0.25em minus 0.1em\relax $z_{xy}=\operatorname{Tr}(AW_xW_y)${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $X=\operatorname{Tr}(AQ)${\cn 。在容许对上有}\hskip 0.11em plus 0.25em minus 0.1em\relax $z_{xy}^2=r_{x+y}^2${\cn 。映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $(x,y)\mapsto(y,x)${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $(x,y)\mapsto(x,x+y)${\cn 均置换容许对。以}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum'${\cn 表示对这些有序对求和，则}
+\[
+ \sum' (r_x^2+r_y^2+z_{xy}^2)=18(4u^2-t^2).
+\]
+{\cn 三次项从}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum_{x,y}r_xr_y z_{xy}=16\operatorname{Tr}A^3${\cn 出发，此式由展开}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 的两个因子得到。反对易项逆序相消。三个排除集}\hskip 0.11em plus 0.25em minus 0.1em\relax $x=0${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $y=0${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $x=y${\cn 各贡献}\hskip 0.11em plus 0.25em minus 0.1em\relax $4tu^2${\cn ，公共原点被计三次。故}
+\[
+ \sum' r_xr_y z_{xy}=16\operatorname{Tr}A^3-12tu^2+2t^3 .
+\]
+{\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $X=(t+\varepsilon r_x+\delta r_y+\varepsilon\delta z_{xy})/4${\cn 先平均两个符号，再平均各有序对，得到}
+\[
+ \mathbb EX=t/4,\qquad \mathbb EX^2=(t^2+u^2)/20,\qquad
+ \mathbb EX^3=(t^3+3tu^2+2\operatorname{Tr}A^3)/120 .
+\]
+{\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $A\ne0${\cn 并归一化为}\hskip 0.11em plus 0.25em minus 0.1em\relax $u=1${\cn 。若每条射线均有}\hskip 0.11em plus 0.25em minus 0.1em\relax $X<1/2${\cn ，则}\hskip 0.11em plus 0.25em minus 0.1em\relax $1\le t<2${\cn 。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $a=\mathbb E(1/2-X)${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $b=\mathbb E[(1/2-X)X]${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $c=\mathbb E[(1/2-X)X^2]${\cn 。表达式}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathbb E[(1/2-X)(b-aX)^2]=a(ac-b^2)${\cn 非负。然而}
+\[
+ 4800t(ac-b^2)=-(2-t)^2(2t^3-2t^2-7t+10)
+             -20(2-t)(t\operatorname{Tr}A^3-1)<0 .
+\]
+{\cn 事实上，三次式在}\hskip 0.11em plus 0.25em minus 0.1em\relax $1+s${\cn 处为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2s^3+(8s-5)^2/16+23/16${\cn 。这与}\hskip 0.11em plus 0.25em minus 0.1em\relax $a>0${\cn 矛盾。恢复尺度即得估计，零矩阵亦成立。}
+
+{\cn 最后，略去局域} Clifford {\cn 变换，跨分割的任意稳定子可写为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^{-k/2}\sum_z|0,z\rangle|0,z\rangle${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\le\min(j,m)${\cn （见第}\ref{sec:normal}{\cn 节）。把} Clifford {\cn 变换移到观测量上，并将两者压缩到所示自由坐标，得到}\hskip 0.11em plus 0.25em minus 0.1em\relax $G,H${\cn 。每个逻辑稳定子经补位和局域} Clifford {\cn 变换可延拓成物理稳定子，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+(G)\le d_+(A)${\cn 且}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+(H)\le d_+(B)${\cn 。期望值为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^{-k}\sum_{x,y}G_{xy}H_{xy}${\cn ，上界为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^{-k}\|G\|_{\rm HS}\|H\|_{\rm HS}\le d_+(A)d_+(B)${\cn 。最后一步将刚证的估计用于两个压缩算子，它们均作用在}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\le2${\cn 个逻辑比特上。两个取到最大值的稳定子之积达到此界。}
+
+{\cn 更一般地，若}\hskip 0.11em plus 0.25em minus 0.1em\relax $V${\cn 编码秩为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^k${\cn 的码，物理比特数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn ，则}\hskip 0.11em plus 0.25em minus 0.1em\relax $V^\dagger A V${\cn 半正定，且同样由补位论证得}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+(V^\dagger A V)\le d_+(A)${\cn 。故}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^{-k/2}\|V^\dagger A V\|_{\rm HS}\le d_+(A)${\cn 。秩一码达到}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+(A)${\cn ，从而得到文献}\cite{rtt}{\cn 意义下的对齐性。}
+\end{proof}
+
+\section{{\cn 矩形纯化上的范数}}\label{sec:row-cost} {\cn 设矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 有}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^n${\cn 个物理行，列指标集任意有限。采用}\hskip 0.11em plus 0.25em minus 0.1em\relax $\langle X,Y\rangle=\operatorname{Tr}(X^\dagger Y)${\cn 。应用中}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|X\|_{\rm HS}=1${\cn ，}\hskip 0.11em plus 0.25em minus 0.1em\relax $XX^\dagger${\cn 是目标密度矩阵。系数矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 的各行不受限制。定义}
+\[
+ a(X)=\min_{X=SZ}\sum_i\|Z_{i,:}\|_2,\qquad
+ D(Y)=\max_s\|s^\dagger Y\|_2=\sqrt{d_+(YY^\dagger)},
+\]
+{\cn 其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $S${\cn 的列为单位稳定子向量，}\hskip 0.11em plus 0.25em minus 0.1em\relax $s${\cn 遍取这样的列。}
+\begin{lemma}\label{lem:atomic} {\cn 最小值可达。这两个范数互为对偶，且}
+\[
+ D(X)\le\|X\|_{\rm HS}\le a(X)\le 2^{n/2}\|X\|_{\rm HS}.
+\]
+{\cn 物理} Clifford {\cn 作用和辅助酉作用均保持}\hskip 0.11em plus 0.25em minus 0.1em\relax $a${\cn 。对任意大小有}\hskip 0.11em plus 0.25em minus 0.1em\relax $a(X\otimes Y)\le a(X)a(Y)${\cn 。此外}\hskip 0.11em plus 0.25em minus 0.1em\relax $D(X\otimes Y)=D(X)D(Y)${\cn 成立，只要}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 至多含两个物理比特。}
+\end{lemma}
+\begin{proof} Cauchy--Schwarz {\cn 不等式给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $D\le\|\cdot\|_{\rm HS}${\cn ，测试计算基向量得到}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|\cdot\|_{\rm HS}\le 2^{n/2}D${\cn 。以}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_0${\cn 表示}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 的对偶范数。任意分解与测试矩阵配对可得}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_0(X)\le\sum_i\|Z_{i,:}\|_2${\cn 。反向取}\hskip 0.11em plus 0.25em minus 0.1em\relax $S${\cn ，每条稳定子射线取一归一化列。分析映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y\mapsto S^\dagger Y${\cn 将}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 等距映入以各行欧氏范数最大值为范数的空间。用} Hahn--Banach {\cn 定理把泛函}\hskip 0.11em plus 0.25em minus 0.1em\relax $S^\dagger Y\mapsto\langle X,Y\rangle${\cn 从其像保范延拓。在同一迹配对下用矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 表示延拓。逐行以该行的归一化向量测试，零行仍取零，得到泛函范数等于}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 各行的范数之和。因此}\hskip 0.11em plus 0.25em minus 0.1em\relax $X=SZ${\cn 且}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_0(X)=a(X)${\cn 。由对偶性即得范数界。}
+
+{\cn 左乘} Clifford {\cn 在相位意义下置换字典，右乘辅助酉保持各行范数。对逆作用重复论证得等式。将极小展开取张量积即得次乘性。由}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 的公式，最后一项归结于引理}\ref{lem:alignment}{\cn 。}
+\end{proof}
+\begin{lemma}\label{lem:inverse} {\cn 在支撑上取逆，若}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{supp}(XX^\dagger)\nsubseteq\operatorname{supp}\omega${\cn 则代价为无穷，有}
+\[
+              a(X)^2=\min_{\omega\in\mathcal F_n}
+                         \operatorname{Tr}(X^\dagger\omega^+X).
+\]
+\end{lemma}
+\begin{proof} {\cn 谱逆}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega^+${\cn 在正特征值上取倒数，在核上为零。于是}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q=\omega\omega^+${\cn 是支撑上的正交投影，支撑条件等价于}\hskip 0.11em plus 0.25em minus 0.1em\relax $QX=X${\cn 。对自由态}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega${\cn 记}\hskip 0.11em plus 0.25em minus 0.1em\relax $q_\omega(Y)=\operatorname{Tr}(Y^\dagger\omega Y)${\cn 。由参考变量的凸性有}\hskip 0.11em plus 0.25em minus 0.1em\relax $q_\omega(Y)\le D(Y)^2${\cn 。若}\hskip 0.11em plus 0.25em minus 0.1em\relax $QX=X${\cn ，将}\hskip 0.11em plus 0.25em minus 0.1em\relax $T=\omega^+X${\cn 代入}
+\[
+       |\langle\omega T,Y\rangle|^2\le q_\omega(T)q_\omega(Y).
+\]
+{\cn 取对偶上确界得到}\hskip 0.11em plus 0.25em minus 0.1em\relax $a(X)^2\le q_\omega(T)${\cn ，即所述代价。反过来，取极小展开并令}\hskip 0.11em plus 0.25em minus 0.1em\relax $w_i=\|Z_{i,:}\|_2${\cn 。正组合}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum_i w_i |s_i\rangle\langle s_i|${\cn 等于}\hskip 0.11em plus 0.25em minus 0.1em\relax $a(X)\omega${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega${\cn 为自由态（零点处任选）。加权} Cauchy--Schwarz {\cn 不等式给出}
+\[
+ |\langle X,Y\rangle|^2\le
+ \left(\sum_i w_i\right)\sum_i w_i\|s_i^\dagger Y\|_2^2
+ =a(X)^2 q_\omega(Y).
+\]
+{\cn 取}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y=(I-Q)X${\cn 迫使}\hskip 0.11em plus 0.25em minus 0.1em\relax $QX=X${\cn 。再取}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y=\omega^+X${\cn 得}\hskip 0.11em plus 0.25em minus 0.1em\relax $q_\omega(Y)^2\le a(X)^2q_\omega(Y)${\cn ，即使二次型为零结论也成立。}
+\end{proof}
+
+\section{{\cn 带域对偶与有限比较}}\label{sec:strip} {\cn 下述等距性是复插值} Calder\'on {\cn 对偶的有限维形式}\cite[Sec.~4.5]{bl}{\cn 。为使有限比较及其形式化自足，我们用三角和、}Hahn--Banach {\cn 定理和三线定理给出证明。}
+
+{\cn 记}\hskip 0.11em plus 0.25em minus 0.1em\relax $H=\|\cdot\|_{\rm HS}${\cn 并固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $0<\theta<1${\cn 。在闭带域}\hskip 0.11em plus 0.25em minus 0.1em\relax $0\le\Re z\le1${\cn 上取有界连续、内部解析的矩阵函数。代价定义为左边界}\hskip 0.11em plus 0.25em minus 0.1em\relax $H${\cn 的上确界与右边界}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 的上确界之较大者。以}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_\theta(Y)${\cn 表示}\hskip 0.11em plus 0.25em minus 0.1em\relax $F(\theta)=Y${\cn 处代价的下确界。对原始路径}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn ，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\bar G${\cn 的各项解析，两个范数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $H,a${\cn 。特别地，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}(G(z)^\dagger F(z))${\cn 是解析分量的双线性配对。等价地，}\hskip 0.11em plus 0.25em minus 0.1em\relax $z\mapsto G(\bar z)${\cn 解析，在实中心值相同且两边代价不变。定义}
+\[
+ \mathcal P_\theta(Y)=\sup_{X\ne0}
+       \frac{|\langle X,Y\rangle|}{H(X)^{1-\theta}a(X)^\theta}.
+\]
+{\cn 端点处两个范数均取原端点范数，左端}\hskip 0.11em plus 0.25em minus 0.1em\relax $H${\cn ，右端}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 。零维空间上这些范数均取零。}
+
+\begin{proposition}\label{prop:strip} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $0<\theta<1${\cn 。在代价至多为一的原始路径中，}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\langle G(\theta),Y\rangle|${\cn 的上确界为}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_\theta(Y)${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $n${\cn 个物理比特和任意列维数有}
+\[
+                 \mathcal P_\theta(Y)\le J_\theta(Y)
+                 \le (2+2en)\mathcal P_\theta(Y).
+\]
+{\cn 若首因子至多含两个物理比特，则}
+\[
+              J_\theta(X\otimes Y)=J_\theta(X)J_\theta(Y).
+\]
+\end{proposition}
+\paragraph{{\cn 边界泛函}} {\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $\langle X,F(z)\rangle${\cn 用三线定理得}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal P_\theta\le J_\theta${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $\langle G(z),F(z)\rangle${\cn 用同一定理，中心配对以两个代价之积为界。选一个对}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y${\cn 在}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_\theta${\cn 下取到范数的线性泛函，与中心求值复合。它由边界代价控制，故可用} Hahn--Banach {\cn 定理延拓为任意有界边界数据上的线性泛函}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda${\cn ，允许数据不连续。等价地，可在带有边界半范数的全带域函数上延拓。两边均为零的函数被消去。对常值函数有}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda(Y)=J_\theta(Y)${\cn ，对任意容许解析函数}\hskip 0.11em plus 0.25em minus 0.1em\relax $F${\cn 有}
+\[
+                 \Lambda(F)=\Lambda(F(\theta)).
+\]
+{\cn 这里不需要极小路径。逼近路径可缩放、相加，故代价下确界为半范数。}
+
+\paragraph{{\cn 有限伸缩和}} {\cn 对各整数}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\ge0${\cn ，分别只在左边界和右边界上将}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda${\cn 作用于}\hskip 0.11em plus 0.25em minus 0.1em\relax $\exp(k(z-\theta))X${\cn 。用迹配对把所得关于}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 的泛函表示为矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $L_k,U_k${\cn 。由}\hskip 0.11em plus 0.25em minus 0.1em\relax $D^*=a${\cn 得到}
+\[
+ H(L_k)\le e^{-k\theta},\qquad a(U_k)\le e^{k(1-\theta)},\qquad
+ L_k+U_k=Q,
+\]
+{\cn 其中常值函数上有}\hskip 0.11em plus 0.25em minus 0.1em\relax $\langle Q,X\rangle=\Lambda(X)${\cn 。分解为}
+\[
+                 Q=U_0+\sum_{k=0}^{n-1}(L_k-L_{k+1})+L_n.
+\]
+{\cn 几何代价}\hskip 0.11em plus 0.25em minus 0.1em\relax $H^{1-\theta}a^\theta${\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $U_0${\cn 至多为一。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $L_n${\cn 亦然，因为}\hskip 0.11em plus 0.25em minus 0.1em\relax $a\le2^{n/2}H\le e^nH${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $L_k-L_{k+1}=U_{k+1}-U_k${\cn ，两范数分别至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2e\,e^{-k\theta}${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $2e\,e^{k(1-\theta)}${\cn 。将这一有限分解与}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y${\cn 配对即证上界。}
+
+\paragraph{{\cn 边界控制}} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_\theta(Y)>0${\cn 。用此值归一化中心。对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $0<\delta\le1${\cn 选解析路径}\hskip 0.11em plus 0.25em minus 0.1em\relax $F${\cn ，满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda(F)=1${\cn 且代价至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $1+\delta^2${\cn 。设}\hskip 0.11em plus 0.25em minus 0.1em\relax $\psi${\cn 为有界解析标量路径，满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $\psi(\theta)=1${\cn ，且各边上}\hskip 0.11em plus 0.25em minus 0.1em\relax $T(z)${\cn 的相应范数至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Re\psi(z)${\cn 。即使}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\Lambda(T)|\le1${\cn 不连续，仍断言}\hskip 0.11em plus 0.25em minus 0.1em\relax $T${\cn 。用单位标量旋转}\hskip 0.11em plus 0.25em minus 0.1em\relax $T${\cn 使}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda(T)\ge0${\cn 。将}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda${\cn 作用于}
+\[
+                    (1-\delta\psi)F+\delta T.
+\]
+{\cn 其值为}\hskip 0.11em plus 0.25em minus 0.1em\relax $1-\delta+\delta\Lambda(T)${\cn 。若}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\psi|\le b${\cn ，则边界范数至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $1+(b^2+2+b)\delta^2${\cn ，这里用了}\hskip 0.11em plus 0.25em minus 0.1em\relax $2|w|\le1+|w|^2${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $w=1-\delta\psi${\cn 。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $\delta\downarrow0${\cn 即对每个固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $\psi${\cn 得到结论。}
+
+\paragraph{{\cn 重构原始路径}} {\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $v(z)=e^{i\pi z}${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $\alpha=v(\theta)${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $s_\theta=\Im\alpha>0${\cn ，并令}
+\[
+            w(z)=\frac{v(z)-\alpha}{v(z)-\bar\alpha}.
+\]
+{\cn 这是有界解析路径，满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $w(\theta)=0${\cn 且两边模均为一。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $z=1+it${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Re y=0${\cn 有}
+\[
+ |w(z)-w(y)|=
+ \frac{2s_\theta(|v(z)|+|v(y)|)}{|v(z)-\bar\alpha||v(y)-\bar\alpha|}
+ \ge s_\theta e^{-\pi |t|}.
+\]
+{\cn 事实上}\hskip 0.11em plus 0.25em minus 0.1em\relax $q=e^{-\pi |t|}${\cn 满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $q\le1${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $q\le|v(z)|${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $q|v(z)|\le1${\cn ，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $q(1+|v(z)|)\le2\min(1,|v(z)|)${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $N\ge1${\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $T_N(s)=\sum_{0\le j<k<N}s^{k-j}${\cn 。在单位圆上} Fej\'er {\cn 核满足}
+\[
+ K_N(u,w)=\frac1N\left|\sum_{k=0}^{N-1}(w\bar u)^k\right|^2
+ =1+\frac{T_N(w\bar u)+T_N(u\bar w)}{N},
+ \qquad K_N(u,w)|w-u|^2\le4/N.
+\]
+{\cn 因此}\hskip 0.11em plus 0.25em minus 0.1em\relax $K_N(u,w(y))${\cn 是中心值为一的解析控制函数}\hskip 0.11em plus 0.25em minus 0.1em\relax $1+2T_N(w(y)\bar u)/N${\cn 的实部。定义关于}\hskip 0.11em plus 0.25em minus 0.1em\relax $u${\cn 的多项式}
+\[
+ P_N(u)[Z]=\Lambda_y\!\left(\left[1+T_N(u\overline{w(y)})/N\right]Z\right).
+\]
+{\cn 常数项为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda(Z)${\cn 。在}\hskip 0.11em plus 0.25em minus 0.1em\relax $|u|=1${\cn 时取值}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda_y(K_N(u,w(y)) Z)${\cn 。核恒等式只需在边界成立，因为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda${\cn 消去边界为零的函数。略去的}\hskip 0.11em plus 0.25em minus 0.1em\relax $w(y)${\cn 的正幂乘常矩阵，在中心为零，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda${\cn 亦消去这些项。由边界控制得}\hskip 0.11em plus 0.25em minus 0.1em\relax $|P_N(u)[Z]|\le H(Z)${\cn ，这里用了}\hskip 0.11em plus 0.25em minus 0.1em\relax $D\le H${\cn 。}
+{\cn 若}\hskip 0.11em plus 0.25em minus 0.1em\relax $u=w(1+it)${\cn ，只在右边界用上述控制，左边界用原范数界。由分离估计及计算基测试给出的}\hskip 0.11em plus 0.25em minus 0.1em\relax $H(Z)\le 2^{n/2}D(Z)${\cn 得到}
+\[
+ |P_N(u)[Z]|
+ \le D(Z)+\frac{4e^{2\pi |t|}}{Ns_\theta^2}H(Z)
+ \le\left(1+\frac{4\cdot 2^{n/2}e^{2\pi |t|}}{Ns_\theta^2}\right)D(Z).
+\]
+{\cn 将}\hskip 0.11em plus 0.25em minus 0.1em\relax $P_N(w(z))${\cn 表示为迹配对下的矩阵。用相应矩阵单位测试，知各共轭分量解析。将泛函乘以}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{\eta(z-\theta)^2}${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $\eta>0${\cn 。中心不变，原始边界范数至多为}
+\[
+ e^\eta\left(1+\frac{4\cdot 2^{n/2}e^{\pi^2/\eta}}{Ns_\theta^2}\right),
+\]
+{\cn 这是因为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2\pi|t|-\eta t^2\le\pi^2/\eta${\cn 。给定余量}\hskip 0.11em plus 0.25em minus 0.1em\relax $\epsilon>0${\cn ，取}\hskip 0.11em plus 0.25em minus 0.1em\relax $\eta=\tfrac12\log(1+\epsilon)${\cn ，再令}\hskip 0.11em plus 0.25em minus 0.1em\relax $N${\cn 充分大。所得代价至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $1+\epsilon${\cn ，中心配对恰为}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_\theta(Y)${\cn 。重新缩放并令余量趋零即证等距性。情形}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_\theta(Y)=0${\cn 由第一个三线界得到。}
+
+\paragraph{{\cn 张量积}} {\cn 由引理}\ref{lem:atomic}{\cn ，两原始路径的乘积代价至多为代价之积。以这些路径测试得到}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_\theta${\cn 的超乘性。首因子至多含两个物理比特时，对解析路径作同样构造得到反向不等式，因为对这种大小的任意一对边界矩阵，}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 满足乘法等式。命题}\ref{prop:strip}{\cn 得证。}
+
+\section{{\cn 单个边缘态上的条件}}\label{sec:one-sided} {\cn 下文仅通过单个物理寄存器上的范数使用双比特乘积估计。在第}\ref{sec:one-sided}{\cn 至}\ref{sec:applications}{\cn 节记}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(T)=d_+(T)${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $V${\cn 遍取将}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn 个逻辑比特编码至}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 个物理比特的等距映射。即}\hskip 0.11em plus 0.25em minus 0.1em\relax $V${\cn 先补固定零串再施以} Clifford{\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y\ge0${\cn 定义}
+\[
+ g(Y)=\min\{t:Y\le t\omega,\ \omega\in\mathcal F\}.
+\]
+{\cn 对由正算子组成的紧族}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal C${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $s_{\mathcal C}(T)=\max_{\omega\in\mathcal C}\operatorname{Tr}\omega T${\cn 。定义}
+\[
+ \mathcal K_m=\operatorname{conv}\{2^{-j}V G V^\dagger:
+    0\le j\le m,\ G\ge0,\ h(G)\le1\},\qquad b(T)=s_{\mathcal K_m}(T).
+\]
+{\cn 在计算基上测试}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn 得}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}G\le2^j${\cn 。因此容许的}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn 构成紧集，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal K_m${\cn 的生成元的迹至多为一。}Pauli {\cn 基的像确定共轭作用，故} Clifford {\cn 共轭只有有限种。因此}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal K_m${\cn 紧，包含}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal F_m${\cn （取}\hskip 0.11em plus 0.25em minus 0.1em\relax $j=0${\cn 项），并在} Clifford {\cn 共轭下不变。}
+\begin{proposition}\label{prop:amplification} {\cn 对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $T\ge0${\cn ，}
+\begin{equation}\label{eq:cmp-amplification}
+ b(T)=\max_{j,V} 2^{-j}g(V^\dagger TV)
+     =\sup_{Q\ge0,\ Q\ne0}\frac{h(T\otimes Q)}{h(Q)} .
+\end{equation}
+{\cn 辅助半正定算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q${\cn 可作用在任意有限比特寄存器上。至多用}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 个辅助比特即能达到上确界。特别地，对正因子有}\hskip 0.11em plus 0.25em minus 0.1em\relax $h\le b${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $b(T\otimes T')\le b(T)b(T')${\cn 。}
+\end{proposition}
+\begin{proof} {\cn 首先有}
+\[
+ g(Y)=\max\{\operatorname{Tr}GY:G\ge0,\ h(G)\le1\}.
+\]
+{\cn 右侧不超过任何可行的}\hskip 0.11em plus 0.25em minus 0.1em\relax $t${\cn 。反过来，以}\hskip 0.11em plus 0.25em minus 0.1em\relax $r${\cn 记此非负最大值。若}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y${\cn 不属于}\hskip 0.11em plus 0.25em minus 0.1em\relax $r\mathcal F-\{Z:Z\ge0\}${\cn （由紧性这是闭凸集），则严格分离给出} Hermitian {\cn 算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn 使}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}GY>r h(G)${\cn 。该集合沿每个负半定方向无限延伸，故分离泛函在正锥上为正。于是}\hskip 0.11em plus 0.25em minus 0.1em\relax $G\ge0${\cn ，由基测试得}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(G)>0${\cn 。归一化表明在所述最大值处可控制}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y${\cn 。再对生成元取最大即得第一式。}
+
+{\cn 由第}\ref{sec:normal}{\cn 节的二分稳定子正规形，每个联合稳定子测试向量均为}\hskip 0.11em plus 0.25em minus 0.1em\relax $(V\otimes W)|\Phi_{2^j}\rangle${\cn 。其期望为}
+\[
+ 2^{-j}\operatorname{Tr}\big((W^\dagger QW)^{\mathsf T}V^\dagger TV\big).
+\]
+{\cn 转置压缩的}\hskip 0.11em plus 0.25em minus 0.1em\relax $h${\cn 至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(Q)${\cn ，因为共轭与编码均保持稳定子向量。上界得证。反向选择取到最大值的生成元。若最大值为正，取}\hskip 0.11em plus 0.25em minus 0.1em\relax $W=I${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q=G^{\mathsf T}${\cn 的编码} Bell {\cn 测试达到此值，并迫使}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(G)=1${\cn 。最大值为零时取}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q=I${\cn 。两次应用放大界即得末个不等式，无需}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal K${\cn 在张量积下封闭。}
+\end{proof}
+{\cn 在第}\ref{sec:strip}{\cn 节的同一矩形空间中令}
+\[
+ D_{\mathcal C}(Y)=s_{\mathcal C}(YY^\dagger)^{1/2}
+     =\max_{\omega\in\mathcal C}\|\sqrt{\omega}\,Y\|_{\rm HS},
+ \qquad D_\#=D_{\mathcal K},\qquad D=D_{\mathcal F}.
+\]
+{\cn 二者均为半范数的最大值，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $q^{-1/2}H\le D\le D_\#\le H${\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $q=2^m${\cn 成立，故均为范数。用}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_{\mathcal C,\theta}${\cn 记}\hskip 0.11em plus 0.25em minus 0.1em\relax $H,D_{\mathcal C}${\cn 的带域范数，在}\hskip 0.11em plus 0.25em minus 0.1em\relax $0${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $1${\cn 沿用端点约定。}
+
+\begin{theorem}\label{thm:cmp-local} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho=XX^\dagger${\cn 为密度矩阵，纯化的列数任意固定且有限。设矩形空间上的复线性映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn 满足}
+\begin{equation}\label{eq:cmp-retract}
+ EX=X,\qquad H(EY)\le H(Y),\qquad D_\#(EY)\le D(Y)\quad\text{for all }Y.
+\end{equation}
+{\cn 则定理}\ref{thm:main}{\cn 中的扩张界和强超可加性对该边缘态成立。}
+\end{theorem}
+{\cn 由}\eqref{eq:cmp-amplification}{\cn ，末个条件逐编码检验}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^{-j}g(V^\dagger(EY)(EY)^\dagger V)\le h(YY^\dagger)${\cn 。固定形状后，极集公式给出有序环语言的一阶公式，自由变量为}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 各项的实部与虚部。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn 的系数量化，用} Gram {\cn 分解检验正性，并在有限} Pauli {\cn 字母表上展开} Clifford {\cn 共轭。另由实闭域量词消去}\cite{bpr}{\cn 可知实代数坐标情形可判定。形式证明仅覆盖公式的等价性。至多两个比特时，乘积估计给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $b=h${\cn ，取}\hskip 0.11em plus 0.25em minus 0.1em\relax $E=I${\cn 即可。更一般地，}
+\[
+ J_{\mathcal K,\theta}(X)=J_{\mathcal F,\theta}(X)\quad(0\le\theta\le1)
+\]
+{\cn 只需对带域路径逐参数应用}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn 。反向界来自}\hskip 0.11em plus 0.25em minus 0.1em\relax $D\le D_\#${\cn 。无需}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn 幂等。下两节证明定理}\ref{thm:cmp-local}{\cn 。}
+
+\paragraph{{\cn 乘积字典与联合字典}} {\cn 制备信道}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Phi(X)=\sum_i X_{ii}P_i${\cn 使用单比特稳定子投影}\hskip 0.11em plus 0.25em minus 0.1em\relax $P_i${\cn 。在矩阵单位上有}\hskip 0.11em plus 0.25em minus 0.1em\relax $(\Phi\otimes\Phi)(X)=\sum_{ij}X_{ij,ij} P_i\otimes P_j${\cn 。任意标号态即使带有纠缠，输出仍为乘积投影的凸组合。对角输入能实现全部这样的混合。}Bell {\cn 投影的期望为}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\langle\bar s|t\rangle|^2/2${\cn （在}\hskip 0.11em plus 0.25em minus 0.1em\relax $|s\rangle|t\rangle${\cn 上），因此在该凸包上的最大值为}\hskip 0.11em plus 0.25em minus 0.1em\relax $1/2${\cn ，由}\hskip 0.11em plus 0.25em minus 0.1em\relax $|00\rangle${\cn 达到。联合字典在} Bell {\cn 态自身上达到一。故将这种制备信道取张量积无法生成联合字典。}
+
+\section{{\cn 首寄存器上的测试}}\label{sec:conditioning} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal C${\cn 为迹至多为一的半正定算子组成的紧凸集，包含所有自由态。对态}\hskip 0.11em plus 0.25em minus 0.1em\relax $\lambda${\cn （特别地，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}\lambda=1${\cn ）令}
+\[
+ R_{\mathcal C}(\lambda)=\min_{\omega\in\mathcal C}
+ D_{\rm U}(\lambda\Vert\omega),\qquad
+ m_{\mathcal C}(\lambda)=\sup_{T>0}
+ \{\operatorname{Tr}\lambda\log T-\log s_{\mathcal C}(T)\}.
+\]
+$m_{\mathcal C}${\cn 中的归一化必不可少。因}\hskip 0.11em plus 0.25em minus 0.1em\relax $s_{\mathcal C}(\alpha I)=\alpha${\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $\alpha>0${\cn 成立，取测试}\hskip 0.11em plus 0.25em minus 0.1em\relax $\alpha I${\cn 得到}\hskip 0.11em plus 0.25em minus 0.1em\relax $(\operatorname{Tr}\lambda-1)\log\alpha${\cn ，若迹不为一，沿尺度的一端即无上界。下文对各块，}\hskip 0.11em plus 0.25em minus 0.1em\relax $D_{\rm U}${\cn 表示任意有限迹正算子上的有符号迹公式，不加迹修正。支撑不满足仍取}\hskip 0.11em plus 0.25em minus 0.1em\relax $+\infty${\cn 。目标归一化且参考次归一化时，由} Klein {\cn 不等式知其非负。由引言中的谱截断论证知极小值存在。}
+
+\paragraph{{\cn 正输入的比较}} {\cn 为跟踪归一化，先证明所需的数据处理性质。设}\hskip 0.11em plus 0.25em minus 0.1em\relax $A,D${\cn 满足支撑条件，特征值为}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_i,d_j${\cn ，两组本征基间的重叠平方为}\hskip 0.11em plus 0.25em minus 0.1em\relax $w_{ij}${\cn ，令}
+\[
+ f(r)=\sum_{i,j}w_{ij}a_i\big[\log(ra_i+(1-r)d_j)-\log d_j\big],
+       \qquad 0\le r\le1 .
+\]
+{\cn 前因子为零的项恒为零。由支撑包含，其余对数的真数均为正。端点差为}\hskip 0.11em plus 0.25em minus 0.1em\relax $D_{\rm U}(A\Vert D)${\cn 。在两组本征基中配方，对}\hskip 0.11em plus 0.25em minus 0.1em\relax $0<r<1${\cn 有}
+\begin{align*}
+ (1-r)f'(r)=\max_X\big\{
+ &2\Re\operatorname{Tr}XA-r\operatorname{Tr}XX^\dagger A\\
+ &-(1-r)\operatorname{Tr}X^\dagger XD-\operatorname{Tr}A\big\}.
+\end{align*}
+{\cn 事实上，矩阵元}\hskip 0.11em plus 0.25em minus 0.1em\relax $ij${\cn 的二次系数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $ra_i+(1-r)d_j${\cn ，线性系数的模为}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_i\sqrt{w_{ij}}${\cn 。二次系数为零时线性项亦消失。}
+
+{\cn 逐点比较最大值再取端点差得三条性质。按正交基测量一个寄存器并保留其余系统不会增加散度，因为块对角的}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 可实现全部输出测试。遗忘块指标也不会增加散度，因为可在各块采用相同的}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 。按正序增大参考算子会使散度不增，这由二次项的符号可知。输出端所需的支撑包含可由压缩原支配关系}\hskip 0.11em plus 0.25em minus 0.1em\relax $A\le cD${\cn （某个有限的}\hskip 0.11em plus 0.25em minus 0.1em\relax $c${\cn ）或对各块的支配关系求和得到。对两对按比例缩放的输入应用遗忘不等式还得到联合凸性。}
+
+\begin{proposition}\label{prop:conditioning} {\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 个比特与任意有限比特寄存器}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn 上的联合态有}
+\begin{equation}\label{eq:cmp-conditioning}
+                R(\tau_{AB})\ge R(\tau_B)+m_{\mathcal K_m}(\tau_A).
+\end{equation}
+\end{proposition}
+\begin{proof} {\cn 在}\hskip 0.11em plus 0.25em minus 0.1em\relax $T>0${\cn 的本征基中测量首寄存器。记}\hskip 0.11em plus 0.25em minus 0.1em\relax $t_i${\cn 为特征值，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\tau_i,\omega_i${\cn 为输入和满足支撑条件的联合自由参考的未归一化块。在遗忘测量结果前重新加权参考块，得}
+\begin{align*}
+ D_{\rm U}(\tau\Vert\omega)
+ &\ge\sum_i D_{\rm U}(\tau_i\Vert\omega_i)\\
+ &\ge\operatorname{Tr}\tau_A\log T+
+ D_{\rm U}\left(\tau_B\middle\Vert\sum_i t_i\omega_i\right).
+\end{align*}
+{\cn 加权和的迹可能超过一。对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $G\ge0${\cn 满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(G)\le1${\cn ，其与}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn 的配对为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}\omega(T\otimes G)\le h(T\otimes G)\le b(T)${\cn 。由极集公式，它受}\hskip 0.11em plus 0.25em minus 0.1em\relax $b(T)${\cn 倍的}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn 上自由态控制。由参考序及缩放可得最后一个散度的下界}\hskip 0.11em plus 0.25em minus 0.1em\relax $R(\tau_B)-\log b(T)${\cn 。对联合参考取极小，再对}\hskip 0.11em plus 0.25em minus 0.1em\relax $T${\cn 取上确界即证。}
+\end{proof}
+\begin{lemma}\label{lem:pinch} {\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal C_{km}=\mathcal F_{km}${\cn 或}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal K_{km}${\cn ，}\hskip 0.11em plus 0.25em minus 0.1em\relax $q=2^m${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\ge1${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $A=\rho^{\otimes k}${\cn ，有}
+\begin{equation}\label{eq:cmp-pinch}
+ R_{\mathcal C_{km}}(A)-\log v_k\le m_{\mathcal C_{km}}(A)
+ \le R_{\mathcal C_{km}}(A),\qquad
+ v_k=\binom{k+q^2-1}{q^2-1}.
+\end{equation}
+\end{lemma}
+\begin{proof} {\cn 这是文献}\cite[Lemma~1]{bft}{\cn 和}\cite[Lemma~2.4]{bbh}{\cn 的变分及分块投影论证，现纳入次归一化集合。在测试算子的本征基中测量，把参考权重乘以特征值后归一化，应用标量相对熵不等式即得上界。记}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal C=\mathcal C_{km}${\cn 。对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $T>0${\cn ，关于}\hskip 0.11em plus 0.25em minus 0.1em\relax $W\in\mathcal C${\cn 的}\hskip 0.11em plus 0.25em minus 0.1em\relax $L(W,\alpha T)${\cn 的最小值为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}A\log T+\log\alpha+1-\alpha s_{\mathcal C}(T)${\cn ，在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\alpha=1/s_{\mathcal C}(T)${\cn 取最大。故}\hskip 0.11em plus 0.25em minus 0.1em\relax $m_{\mathcal C}(A)${\cn 等于对}\hskip 0.11em plus 0.25em minus 0.1em\relax $T>0${\cn 取上确界、对}\hskip 0.11em plus 0.25em minus 0.1em\relax $W\in\mathcal C${\cn 取极小的下式}
+\[
+              L(W,T)=\operatorname{Tr}A\log T+1-\operatorname{Tr}WT.
+\]
+{\cn 存在共同参考}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn 使}\hskip 0.11em plus 0.25em minus 0.1em\relax $L(W,T)\le m_{\mathcal C}(A)${\cn 对所有}\hskip 0.11em plus 0.25em minus 0.1em\relax $T>0${\cn 成立。事实上，}\hskip 0.11em plus 0.25em minus 0.1em\relax $L${\cn 关于}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn 仿射且连续。由前述凸性结果，它关于}\hskip 0.11em plus 0.25em minus 0.1em\relax $T${\cn 凹，且因矩阵对数连续而在正定锥上连续。}Sion {\cn 定理}\cite{sion}{\cn 允许交换极小和上确界。只需}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal C${\cn 紧。等价地，若不存在共同的}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn ，则集合}\hskip 0.11em plus 0.25em minus 0.1em\relax $\{W:L(W,T)>m_{\mathcal C}(A)\}${\cn 有有限子覆盖。这有限多个测试的最大值之极小值将严格超过}\hskip 0.11em plus 0.25em minus 0.1em\relax $m_{\mathcal C}(A)${\cn ，与其紧凸包上的极小极大定理矛盾。}
+
+{\cn 现在利用两族特有的对称性。}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal F_{km}${\cn 与}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal K_{km}${\cn 均对拷贝置换封闭。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn 作置换平均仍在族中，且因}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 不变及测试锥对共轭封闭，全部不等式仍成立。不同谱投影线性无关且置换不变。在乘积基中其矩阵元在轨道上恒定，轨道由}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 个行列对组成的多重集标记，每对有}\hskip 0.11em plus 0.25em minus 0.1em\relax $q^2${\cn 种选择。故谱投影数}\hskip 0.11em plus 0.25em minus 0.1em\relax $v${\cn 至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $v_k${\cn 。若}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 在}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn 的核上有正质量，取}\hskip 0.11em plus 0.25em minus 0.1em\relax $T${\cn 在支撑上为恒等，在核上为发散标量，即与一致不等式矛盾。}
+
+{\cn 将}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 分块投影为}\hskip 0.11em plus 0.25em minus 0.1em\relax $P=\sum_j P_j A P_j${\cn ，所用分块由}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn 的不同谱投影给出。不等式}\hskip 0.11em plus 0.25em minus 0.1em\relax $A\le vP${\cn 可由}\hskip 0.11em plus 0.25em minus 0.1em\relax $(P_i-P_j)A(P_i-P_j)\ge0${\cn 对所有指标对求和推出。由参考序得}\hskip 0.11em plus 0.25em minus 0.1em\relax $D_{\rm U}(A\Vert P)\le\log v${\cn 。把}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn 在核上的值补成一，得到}\hskip 0.11em plus 0.25em minus 0.1em\relax $W'>0${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $P'=e^{-\epsilon}P+(1-e^{-\epsilon})I/q^k${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $\epsilon>0${\cn 。对易似然比}\hskip 0.11em plus 0.25em minus 0.1em\relax $T=P'(W')^{-1}${\cn 正定，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}WT\le1${\cn 。补核不影响}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 下的对数期望，由}\hskip 0.11em plus 0.25em minus 0.1em\relax $P'\ge e^{-\epsilon}P${\cn 得}
+\[
+ m_{\mathcal C}(A)\ge L(W,T)
+ \ge D_{\rm U}(A\Vert W)-D_{\rm U}(A\Vert P)-\epsilon .
+\]
+{\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $\epsilon\downarrow0${\cn 即得下界。这里分块投影仅用于比较散度。}
+\end{proof}
+\paragraph{{\cn 单侧层级}} {\cn 令}
+\[
+ \ell(\rho)=\sup_{k\ge1} k^{-1}m_{\mathcal K_{km}}(\rho^{\otimes k}).
+\]
+{\cn 乘积测试和}\hskip 0.11em plus 0.25em minus 0.1em\relax $b${\cn 的次乘性使分子超可加。上确界是极限，且由最大混合参考知其有限。因}\hskip 0.11em plus 0.25em minus 0.1em\relax $\log v_k=o(k)${\cn ，由}\eqref{eq:cmp-pinch}{\cn 得}
+\[
+ \ell(\rho)=\lim_{k\to\infty} k^{-1}R_{\mathcal K_{km}}(\rho^{\otimes k})
+ \le d(\rho)=\lim_{k\to\infty}k^{-1}m_{\mathcal F_{km}}(\rho^{\otimes k}).
+\]
+{\cn 对任意联合态的多份拷贝用}\eqref{eq:cmp-conditioning}{\cn 并分别组合}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn 寄存器，得}
+\begin{equation}\label{eq:cmp-hierarchy}
+                 d(\tau_{AB})\ge\ell(\tau_A)+d(\tau_B).
+\end{equation}
+{\cn 特别地，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\ell(\rho)=d(\rho)${\cn 足以保证该边缘态上的强超可加性。}
+
+\section{{\cn 初始斜率与向所有幂的传递}}\label{sec:slopes} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal C${\cn 满足第}\ref{sec:conditioning}{\cn 节的紧性、凸性、迹和包含假设。以下固定块比较无需置换不变性。取}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 的单位纯化，令}
+\[
+ p_{\mathcal C,\theta}(X)=-\frac2\theta\log J_{\mathcal C,\theta}(X)
+ \qquad (0<\theta<1).
+\]
+{\cn 由}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_{\mathcal C,\theta}\ge J_\theta\ge \mathcal P_\theta${\cn 且非零矩阵与自身配对非零，知对数有限。}
+\begin{lemma}\label{lem:cmp-slope} {\cn 固定有限维数时，}
+\begin{equation}\label{eq:cmp-slope}
+\begin{split}
+ S(\rho)+m_{\mathcal C}(\rho)
+ &\le\liminf_{\theta\downarrow0}p_{\mathcal C,\theta}(X)\\
+ &\le\limsup_{\theta\downarrow0}p_{\mathcal C,\theta}(X)
+       \le S(\rho)+R_{\mathcal C}(\rho).
+\end{split}
+\end{equation}
+\end{lemma}
+\begin{proof} {\cn 固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $T>0${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y_\theta=T^{-\theta/2}X${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $B_\theta=Y_\theta Y_\theta^\dagger${\cn 。写左极分解}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y_\theta=B_\theta^{1/2}U_\theta${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $U_\theta U_\theta^\dagger${\cn 为}\hskip 0.11em plus 0.25em minus 0.1em\relax $B_\theta${\cn 的支撑投影。此处}\hskip 0.11em plus 0.25em minus 0.1em\relax $\ker Y_\theta=\ker X${\cn ，故部分等距的初始空间固定。取路径}
+\[
+ F(z)=T^{z/2}B_\theta^{(1-z)/(2(1-\theta))}U_\theta .
+\]
+{\cn 幂仅作用于支撑，在核上为零，即使指数实部为零也如此。按坐标，后两个因子的乘积为}\hskip 0.11em plus 0.25em minus 0.1em\relax $B_\theta^{(\theta-z)/(2(1-\theta))}Y_\theta${\cn 。等价地，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $W_\theta=(Y_\theta^\dagger Y_\theta)^{1/2}${\cn ，则}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y_\theta=U_\theta W_\theta${\cn 且同一路径为}\hskip 0.11em plus 0.25em minus 0.1em\relax $T^{z/2}U_\theta W_\theta^{(1-z)/(1-\theta)}${\cn 。事实上}\hskip 0.11em plus 0.25em minus 0.1em\relax $f(YY^\dagger)Y=Yf(Y^\dagger Y)${\cn 对有限谱上的任意标量函数成立。在两组本征基中，若特征值不同，}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y${\cn 的相应矩阵元为零。两侧} Gram {\cn 矩阵取正实指数幂后的迹也相同，因为零特征值没有贡献。各项均为带域上有界解析指数函数的有限和，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $F(\theta)=X${\cn 。右边界上}\hskip 0.11em plus 0.25em minus 0.1em\relax $FF^\dagger\le T${\cn ，左边界上}\hskip 0.11em plus 0.25em minus 0.1em\relax $H(F)^2=l_\theta=\operatorname{Tr}B_\theta^{1/(1-\theta)}${\cn 。乘以}\hskip 0.11em plus 0.25em minus 0.1em\relax $\exp((z-\theta)(\log l_\theta-\log s_{\mathcal C}(T))/2)${\cn 得到}
+\[
+ 2\log J_{\mathcal C,\theta}(X)
+ \le(1-\theta)\log l_\theta+\theta\log s_{\mathcal C}(T).
+\]
+{\cn 下面说明有核时如何求导，无须选取可微本征向量。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $0\le x\le2${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $0\le u\le1${\cn 有}
+\[
+ 0\le x^{1+u}-x-u x\log x\le32u^2 .
+\]
+{\cn 事实上，对}\hskip 0.11em plus 0.25em minus 0.1em\relax $x>0${\cn 取}\hskip 0.11em plus 0.25em minus 0.1em\relax $v=u\log x${\cn 。因}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^v\le2${\cn ，在}\hskip 0.11em plus 0.25em minus 0.1em\relax $0${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $v${\cn 处的切线界给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $0\le e^v-1-v\le2v^2${\cn 。将}\hskip 0.11em plus 0.25em minus 0.1em\relax $\log y\le y-1${\cn 用于}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sqrt x${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $1/\sqrt x${\cn 得}\hskip 0.11em plus 0.25em minus 0.1em\relax $x\log^2 x\le16${\cn 。零点用连续延拓即可。现在}\hskip 0.11em plus 0.25em minus 0.1em\relax $B_\theta\to\rho${\cn ，因此在零附近其迹至多为二。取}\hskip 0.11em plus 0.25em minus 0.1em\relax $u=\theta/(1-\theta)${\cn ，由上式得}
+\[
+ l_\theta=\operatorname{Tr}B_\theta-u S(B_\theta)+O(q u^2),
+ \qquad S(B)=-\operatorname{Tr}B\log B .
+\]
+{\cn 由}\hskip 0.11em plus 0.25em minus 0.1em\relax $x\log x${\cn 的连续性得}\hskip 0.11em plus 0.25em minus 0.1em\relax $S(B_\theta)\to S(\rho)${\cn 。余项为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}\rho T^{-\theta}${\cn ，其在零点的导数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $-\operatorname{Tr}\rho\log T${\cn 。故}\hskip 0.11em plus 0.25em minus 0.1em\relax $l_0=1${\cn 且}\hskip 0.11em plus 0.25em minus 0.1em\relax $l'_{0+}=-S(\rho)-\operatorname{Tr}\rho\log T${\cn 。对固定的}\hskip 0.11em plus 0.25em minus 0.1em\relax $T${\cn 先取极限，再取上确界即证首个界。}
+
+{\cn 为证上界，固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega>0${\cn 属于}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal C${\cn 。对每条容许路径}\hskip 0.11em plus 0.25em minus 0.1em\relax $F${\cn ，代价为}\hskip 0.11em plus 0.25em minus 0.1em\relax $a${\cn 且经过}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn ，标量}
+\[
+ \operatorname{Tr} X^\dagger\omega^{(z-\theta)/2}F(z)
+\]
+{\cn 在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\theta${\cn 处等于一。由} Cauchy--Schwarz {\cn 不等式，其在任一边界的模至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $aH(\omega^{-\theta/2}X)${\cn ，这里用了}\hskip 0.11em plus 0.25em minus 0.1em\relax $H(\omega^{1/2}F)\le D_{\mathcal C}(F)${\cn 。由三线定理并对}\hskip 0.11em plus 0.25em minus 0.1em\relax $F${\cn 取下确界得}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_{\mathcal C,\theta}^{-2}(X)\le\operatorname{Tr}\rho\,\omega^{-\theta}${\cn 。取对数导数得到上极限的界}\hskip 0.11em plus 0.25em minus 0.1em\relax $-\operatorname{Tr}\rho\log\omega${\cn 。对容许的奇异参考，改用}\hskip 0.11em plus 0.25em minus 0.1em\relax $t\omega+(1-t)I/q${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $0<t<1${\cn 。在满足支撑条件的目标上，交叉熵至多增加}\hskip 0.11em plus 0.25em minus 0.1em\relax $-\log t${\cn 。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $t\uparrow1${\cn 即得结论，次归一化参考亦然。}
+\end{proof}
+\begin{proof}[{\cn 定理}\ref{thm:cmp-local}{\cn 的证明}] {\cn 带域对偶证明对任意物理维数给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_{\mathcal F,\theta}(X\otimes Y)\ge
+J_{\mathcal F,\theta}(X)J_{\mathcal F,\theta}(Y)${\cn 。反向将解析路径取张量积，由}\eqref{eq:cmp-amplification}{\cn 得}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_{\mathcal K,\theta}(X\otimes Y)\le
+J_{\mathcal K,\theta}(X)J_{\mathcal K,\theta}(Y)${\cn 。重排物理线路和辅助列不改变两个范数。固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\ge1${\cn 。在每个内点}\hskip 0.11em plus 0.25em minus 0.1em\relax $\theta${\cn ，对两条张量界取对数并乘以}\hskip 0.11em plus 0.25em minus 0.1em\relax $-2/\theta${\cn ，得}
+\[
+ k^{-1}p_{\mathcal F_{km},\theta}(X^{\otimes k})\le p_{\mathcal F_m,\theta}(X),
+ \qquad p_{\mathcal K_m,\theta}(X)\le k^{-1}p_{\mathcal K_{km},\theta}(X^{\otimes k}).
+\]
+{\cn 取零点右侧的下极限和上极限，分别记作}\hskip 0.11em plus 0.25em minus 0.1em\relax $p^-${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $p^+${\cn 。将}\eqref{eq:cmp-slope}{\cn 用于固定块，结合}\hskip 0.11em plus 0.25em minus 0.1em\relax $S(\rho^{\otimes k})=kS(\rho)${\cn 得}
+\begin{align}
+ S(\rho)+k^{-1}m_{\mathcal F_{km}}(\rho^{\otimes k})
+   &\le p^-_{\mathcal F}(X),\label{eq:cmp-F}\\
+ p^+_{\mathcal K}(X)
+   &\le S(\rho)+k^{-1}R_{\mathcal K_{km}}(\rho^{\otimes k}).
+   \label{eq:cmp-K}
+\end{align}
+{\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\to\infty${\cn ，由}\eqref{eq:cmp-F}{\cn 得下界}\hskip 0.11em plus 0.25em minus 0.1em\relax $S(\rho)+d(\rho)${\cn 。下面只需}
+\begin{equation}\label{eq:cmp-germ}
+ \liminf_{\theta\downarrow0}\frac1\theta
+ \log\frac{J_{\mathcal K,\theta}(X)}{J_{\mathcal F,\theta}(X)}=0.
+\end{equation}
+{\cn 事实上，极限内表达式是差值}\hskip 0.11em plus 0.25em minus 0.1em\relax $p_{\mathcal F,\theta}-p_{\mathcal K,\theta}${\cn 的一半。若有严格不等式}\hskip 0.11em plus 0.25em minus 0.1em\relax $p^-_{\mathcal F}>p^+_{\mathcal K}${\cn ，差值将远离零。故}\eqref{eq:cmp-K}{\cn 给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $R_{\mathcal K_{km}}(\rho^{\otimes k})\ge kd(\rho)${\cn ，对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\ge1${\cn 成立。结合}\eqref{eq:cmp-pinch}{\cn 与}\eqref{eq:cmp-conditioning}{\cn 即得扩张界。假设}\eqref{eq:cmp-retract}{\cn 推出}\eqref{eq:cmp-germ}{\cn ，由带域范数相等还迫使两个斜率均收敛到}\hskip 0.11em plus 0.25em minus 0.1em\relax $S(\rho)+d(\rho)${\cn ，这里用了}\hskip 0.11em plus 0.25em minus 0.1em\relax $\ell\le d${\cn 。即使仅假定}\eqref{eq:cmp-germ}{\cn 也有}\hskip 0.11em plus 0.25em minus 0.1em\relax $\ell(\rho)=d(\rho)${\cn 。故}\eqref{eq:cmp-hierarchy}{\cn 给出强超可加性，次可加性又给出乘积等式。迭代得}
+\[
+ d(\tau)\ \ge\ \sum_i d(\tau_{A_i})+d(\tau_B)
+\]
+{\cn 其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $A_i${\cn 为互不相交的至多双比特块，}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn 为其补集。重排坐标使所选块居前。逐次取边缘态相当于对初始的相应补坐标求和，故右侧各项均取自初态。}
+\end{proof}
+\paragraph{{\cn 完整层级}} {\cn 对任意}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn ，将}\eqref{eq:cmp-K}{\cn 用于包含}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 份拷贝的固定块，令重复次数趋于无穷，得}
+\[
+ \frac{p^+_{\mathcal K_{km}}(X^{\otimes k})}{k}
+   \le S(\rho)+\ell(\rho),
+\]
+{\cn 因为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\ell(\rho^{\otimes k})=k\ell(\rho)${\cn 可由}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 的倍数子列得到。反向由}\eqref{eq:cmp-slope}{\cn 可知对应的每份下斜率至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $S(\rho)+m_{\mathcal K_{km}}(\rho^{\otimes k})/k${\cn 。因此}
+\[
+ S(\rho)+\ell(\rho)
+ =\sup_{k\ge1}\frac{p^-_{\mathcal K_{km}}(X^{\otimes k})}{k}
+ =\sup_{k\ge1}\frac{p^+_{\mathcal K_{km}}(X^{\otimes k})}{k}.
+\]
+{\cn 这些式子描述首寄存器测试得到的贡献。我们不主张两个充分条件中任何一个是必要条件。}
+
+\section{{\cn 检验局部条件的两种方法}}\label{sec:applications}
+\subsection{{\cn 考虑支撑重数的对称性检验}}
+{\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal G${\cn 为保持}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 的有限} Clifford {\cn 酉群。取支撑上的标准正交标架}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $WW^\dagger${\cn 为支撑投影，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $X=\sqrt\rho\,W${\cn 。这里用到}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{rank}\rho${\cn 列。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $U\in\mathcal G${\cn ，限制}\hskip 0.11em plus 0.25em minus 0.1em\relax $U_s=W^\dagger U W${\cn 为酉。令}
+\[
+             E(Y)=|\mathcal G|^{-1}\sum_{U\in\mathcal G} UYU_s^\dagger .
+\]
+{\cn 有限射影作用下，取各群元所有行列式为一的提升。它们构成有限中心扩张。事实上每根纤维由满足次数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $q${\cn 的标量方程的相位组成，物理作用和支撑作用中的相位抵消，平均不变。每个加项保持}\hskip 0.11em plus 0.25em minus 0.1em\relax $H,D${\cn 且固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 。均值在左平移下不变，故像恰为交织算子空间}\hskip 0.11em plus 0.25em minus 0.1em\relax $UZ=ZU_s${\cn 。因此}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn 满足}\eqref{eq:cmp-retract}{\cn 当且仅当该像上有}\hskip 0.11em plus 0.25em minus 0.1em\relax $b(ZZ^\dagger)=h(ZZ^\dagger)${\cn 。}
+\begin{proposition}\label{prop:multiplicities} {\cn 写物理表示为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\bigoplus_i W_i\otimes\mathbb C^{m_i}${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $W_i${\cn 是互不等价的不可约表示，记}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_i${\cn 为它们在支撑上的重数。需检验的矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $ZZ^\dagger${\cn 恰为}
+\[
+         \bigoplus_i I_{W_i}\otimes G_i,\qquad
+         G_i\ge0,\qquad \operatorname{rank}G_i\le r_i .
+\]
+\end{proposition}
+\begin{proof} {\cn 将支撑及其正交补分别分解为与表示对易的极小非零投影。每当存在对易的非零真子投影就分拆，两部分秩均减小。极小角块上的对易算子为标量。事实上，对非零} Hermitian {\cn 算子，非零特征值的谱投影与表示对易，因极小性而占满角块。分别处理} Hermitian {\cn 和斜} Hermitian {\cn 部分即可。}
+
+{\cn 若两个极小角块之间的对易算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $L${\cn 非零，则}\hskip 0.11em plus 0.25em minus 0.1em\relax $LL^\dagger${\cn 与}\hskip 0.11em plus 0.25em minus 0.1em\relax $L^\dagger L${\cn 为相应投影的正标量倍。结合律保证两个标量相等，缩放得到等同两表示的部分等距。按等价类分组，选取等距}\hskip 0.11em plus 0.25em minus 0.1em\relax $V_j${\cn 把共同代表映至每个同型副本}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn 。同型内乘积}\hskip 0.11em plus 0.25em minus 0.1em\relax $V_jV_k^\dagger${\cn 构成矩阵单位。任一对易算子的角块拉回后是标量，不同型间为零，因而均可按该组矩阵单位展开。}
+
+{\cn 映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z\mapsto ZW^\dagger${\cn 把交织算子等同于在支撑补上消失的对易算子，逆映射为}\hskip 0.11em plus 0.25em minus 0.1em\relax $A\mapsto AW${\cn 。用矩阵单位表示时，尚有}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_i${\cn 列可用于块}\hskip 0.11em plus 0.25em minus 0.1em\relax $i${\cn ，因而} Gram {\cn 矩阵恰呈所述分块。反之任意允许的}\hskip 0.11em plus 0.25em minus 0.1em\relax $G_i${\cn 均有宽度}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_i${\cn 的因子，取非零特征值分解再补零列即可。合并各因子得到}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 。}
+\end{proof}
+{\cn 平凡群下仅余}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{rank}G\le\operatorname{rank}\rho${\cn 。特别地，只要}\hskip 0.11em plus 0.25em minus 0.1em\relax $g(G)\le2^j h(G)${\cn 对秩不超过此界的每个正算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn 在各}\hskip 0.11em plus 0.25em minus 0.1em\relax $j\le m${\cn 逻辑寄存器上成立即可。压缩不增加秩或}\hskip 0.11em plus 0.25em minus 0.1em\relax $h${\cn 。}
+
+\subsection{{\cn 任意维数的两条稳定子射线}}
+\begin{corollary}\label{cor:cmp-pair} {\cn 若}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 的支撑包含于两个稳定子向量的张成空间，则定理}\ref{thm:cmp-local}{\cn 适用。这包括稳定子秩至多为二的所有纯态。混合态可在该共同空间内具有任意相干性。}
+\end{corollary}
+\paragraph{{\cn 充分的重叠估计}} {\cn 以}\hskip 0.11em plus 0.25em minus 0.1em\relax $f_j${\cn 记单位}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn 比特向量的最大稳定子重叠平方的最小值。由紧性和稳定子射线有限性，最小值存在。我们使用}
+\begin{equation}\label{eq:weak-three}
+ 8 f_3\ \ge\ 2(1+1/\sqrt3)\ >\ \frac{2}{1-1/\sqrt8}.
+\end{equation}
+{\cn 给定单位向量}\hskip 0.11em plus 0.25em minus 0.1em\relax $x${\cn ，作用在}\hskip 0.11em plus 0.25em minus 0.1em\relax $j\ge1${\cn 个比特上，测量二元标号非零的} Hermitian Pauli {\cn 算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 。概率较大的结果概率为}\hskip 0.11em plus 0.25em minus 0.1em\relax $p=(1+|\langle x,Px\rangle|)/2${\cn 。将该分支解码到}\hskip 0.11em plus 0.25em minus 0.1em\relax $j-1${\cn 个比特，再通过编码提升最优稳定子。它与}\hskip 0.11em plus 0.25em minus 0.1em\relax $x${\cn 的重叠平方至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $p f_{j-1}${\cn ，因为另一分支正交。取极小得}\hskip 0.11em plus 0.25em minus 0.1em\relax $f_j\ge f_{j-1}/2${\cn ，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^j f_j${\cn 单调不减。单比特时由} Bloch {\cn 球得}\hskip 0.11em plus 0.25em minus 0.1em\relax $f_1=(1+1/\sqrt3)/2${\cn ，在体对角线上达到。}
+
+{\cn 对双比特纯态，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $t${\cn 为非零标号的} Pauli {\cn 期望绝对值的最大值。假设}\hskip 0.11em plus 0.25em minus 0.1em\relax $t<1/2${\cn 。将取到最大值的} Pauli {\cn 共轭至首个}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 并使期望为正。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $u,v${\cn 为第二比特条件态的单位} Bloch {\cn 向量。测试}\hskip 0.11em plus 0.25em minus 0.1em\relax $I\otimes\sigma_i${\cn 与}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z\otimes\sigma_i${\cn 得}
+\[
+                    (1+t)|u_i|+(1-t)|v_i|\le2t.
+\]
+{\cn 每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $|u_i|<2/3${\cn ，故由单位范数知每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $|u_i|>1/3${\cn 。平方求和导致矛盾，}
+\[
+  2(1-t^2)/3\le2(1-t^2)\sum_i |u_i v_i|\le10t^2-2,
+\]
+{\cn 因为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|v\|_1\ge1${\cn 。故}\hskip 0.11em plus 0.25em minus 0.1em\relax $f_2\ge(3/4)f_1${\cn 。三比特时，由} Pauli {\cn 正交性，}63 {\cn 个期望的平方和为七，得}\hskip 0.11em plus 0.25em minus 0.1em\relax $t\ge1/3${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $f_3\ge(2/3)f_2${\cn 。这证明了}\eqref{eq:weak-three}{\cn ，其中严格性来自}\hskip 0.11em plus 0.25em minus 0.1em\relax $1+\sqrt3<\sqrt8${\cn 。}
+
+\paragraph{{\cn 投影与支配}} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Pi${\cn 投影至所考虑的支撑空间。设它是} Clifford {\cn 酉的凸组合，且某自由态}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Omega${\cn 满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Omega\ge c\Pi${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $c\ge 1/(8f_3)${\cn 。取}\hskip 0.11em plus 0.25em minus 0.1em\relax $EY=\Pi Y${\cn 可保持中心并收缩}\hskip 0.11em plus 0.25em minus 0.1em\relax $H,D${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $G=(EY)(EY)^\dagger${\cn 有}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(G)\ge c\operatorname{Tr}G${\cn 。在}\eqref{eq:cmp-amplification}{\cn 中，满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $j\le2${\cn 的项至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(V^\dagger GV)\le h(G)${\cn ，这里使用}\hskip 0.11em plus 0.25em minus 0.1em\relax $b=h${\cn ，所作用的逻辑比特数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $j\ge3${\cn ，极集测试}\hskip 0.11em plus 0.25em minus 0.1em\relax $T${\cn 若满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(T)\le1${\cn ，则最大特征值至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $1/f_j${\cn ，只需用最优稳定子测试最大特征向量。故}
+\[
+ 2^{-j}g(V^\dagger GV)\le
+       \frac{\operatorname{Tr}G}{2^j f_j}\le h(G).
+\]
+{\cn 所需收缩性得证。}
+
+{\cn 另一个充分情形是支撑包含于至多有两个逻辑比特的稳定子码。取其投影，即带符号校验群的平均。}Clifford {\cn 将}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn 解码为固定零串投影与逻辑正算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $G_0${\cn 之积。由次乘性和单比特情形，零串因子满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $b=h=1${\cn 。编码逻辑测试得}\hskip 0.11em plus 0.25em minus 0.1em\relax $b(G)\le h(G_0)\le h(G)${\cn 。此论证也含零个逻辑比特的情形。}
+
+\begin{proof}[{\cn 推论}\ref{cor:cmp-pair}{\cn 的证明}] {\cn 选单位代表元}\hskip 0.11em plus 0.25em minus 0.1em\relax $s,t${\cn 。射线重合归入零逻辑比特情形。若不同且不正交，经过同一个} Clifford {\cn 及相位调整可化为}
+\[
+       |0^m\rangle,\qquad |0^{m-k}\rangle |+^k\rangle,\quad 1\le k\le m .
+\]
+{\cn 事实上，把}\hskip 0.11em plus 0.25em minus 0.1em\relax $s${\cn 送到原点后，}\hskip 0.11em plus 0.25em minus 0.1em\relax $t${\cn 的仿射支撑含零，故为线性空间。取到此支撑的线性回缩}\hskip 0.11em plus 0.25em minus 0.1em\relax $R${\cn ，定义}\hskip 0.11em plus 0.25em minus 0.1em\relax $D_{xx}=t(Rx)/t(0)${\cn 。因}\hskip 0.11em plus 0.25em minus 0.1em\relax $t${\cn 的非零分量等模，}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 为对角酉。稳定化平移说明，每个差分方向的比值为四次单位根与二元特征标之积。该比值公式说明}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 正规化} Pauli {\cn 群。施加}\hskip 0.11em plus 0.25em minus 0.1em\relax $D^\dagger${\cn 于}\hskip 0.11em plus 0.25em minus 0.1em\relax $t${\cn 可消去相位，并固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $|0^m\rangle${\cn 。利用可逆二元线性变换把支撑移至最后}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 个位置。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\le2${\cn 使用小码情形。否则，在前若干比特上平均所有}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 串，所涉及的}\hskip 0.11em plus 0.25em minus 0.1em\relax $m-k${\cn 个比特便投至原点。在最后}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 个比特上令}\hskip 0.11em plus 0.25em minus 0.1em\relax $u=(2^k-1)^{-1/2}\sum_{y\ne0}|y\rangle${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $U_L|x\rangle=|Lx\rangle${\cn 有}
+\[
+ \frac1{|{\rm GL}(k,2)|}\sum_{L\in{\rm GL}(k,2)} U_L
+    = |0^k\rangle\langle0^k|+|u\rangle\langle u|.
+\]
+{\cn 零点固定，把给定非零输入送至每个非零输出的群元素等多，故像为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{span}\{|0^k\rangle,|+^k\rangle\}${\cn 。两均值的张量积即所需平面投影，也是} Clifford {\cn 酉的凸组合。自由态}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Omega=(ss^\dagger+tt^\dagger)/2${\cn 在该平面的较小特征值为}\hskip 0.11em plus 0.25em minus 0.1em\relax $(1-2^{-k/2})/2${\cn ，由}\eqref{eq:weak-three}{\cn 知这已足够。}
+
+{\cn 若两射线正交，则有共同} Hermitian Pauli {\cn 算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q${\cn 给出相反读数。否则交集上的校验符号一致，展开两投影即得其乘积的迹为正。取}\hskip 0.11em plus 0.25em minus 0.1em\relax $E_\pm=(I\pm Q)/2${\cn ，首态的带符号校验}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 与}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q${\cn 对易，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $E_+A+E_-${\cn 为} Clifford{\cn 。实际上可把}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q${\cn 移至单个控制比特，余下受控} Pauli {\cn 和可能的控制相位。对第一校验群平均得}\hskip 0.11em plus 0.25em minus 0.1em\relax $ss^\dagger+E_-${\cn ，另一分支的相应平均为}\hskip 0.11em plus 0.25em minus 0.1em\relax $tt^\dagger+E_+${\cn 。两者的乘积即平面投影，取相同的}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Omega${\cn 得}\hskip 0.11em plus 0.25em minus 0.1em\relax $c=1/2${\cn 。}
+\end{proof}
+{\cn 固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 时只需有限搜索稳定子射线对。两射线}\hskip 0.11em plus 0.25em minus 0.1em\relax $|0^m\rangle${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $|+^m\rangle${\cn 没有共同非平凡} Pauli {\cn 校验，故当}\hskip 0.11em plus 0.25em minus 0.1em\relax $m>2${\cn 时，它们的张成空间不在小码情形内。仅凭普通矩阵秩无法指定所需支撑。例如取}\hskip 0.11em plus 0.25em minus 0.1em\relax $v=|10\rangle+2|01\rangle${\cn 时，双比特态}\hskip 0.11em plus 0.25em minus 0.1em\relax $(|00\rangle\langle00|+vv^\dagger)/6${\cn 的秩为二。支撑中只有一条稳定子射线，因为每个含非零}\hskip 0.11em plus 0.25em minus 0.1em\relax $v${\cn 分量的向量都有模长不同的非零坐标。双比特界对该态依然成立。}
+
+\section{{\cn 速率与对数预算分配}}\label{sec:rates} {\cn 现在先固定插值参数，再取拷贝极限。这给出第}\ref{sec:threshold}{\cn 节的操作阈值，供第}\ref{sec:pairs}{\cn 、}\ref{sec:conversion}{\cn 节的共轭对界和转换逆定理使用。}
+
+{\cn 对单位纯化}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn ，设有}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 个物理比特，记}\hskip 0.11em plus 0.25em minus 0.1em\relax $X_k${\cn 为它的}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 重积。辅助指标集任意有限，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 份拷贝的指标是元组。在预算}\hskip 0.11em plus 0.25em minus 0.1em\relax $R\ge0${\cn 下定义}
+\[
+ s_k(R)=\sup\{|\langle Z,X_k\rangle|^2:
+          H(Z)=1,\ a(Z)^2\le e^{kR}\},\qquad
+ E_X(R)=\lim_{k\to\infty}-k^{-1}\log s_k(R).
+\]
+{\cn 对每个有限}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn ，由有限维行范数连续性，可行集是单位球面的闭子集，故上确界可达。零预算下最大值为}\hskip 0.11em plus 0.25em minus 0.1em\relax $D(X_k)^2>0${\cn 。事实上，取最优稳定子}\hskip 0.11em plus 0.25em minus 0.1em\relax $v${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q=vv^\dagger${\cn 。则}\hskip 0.11em plus 0.25em minus 0.1em\relax $H(QX_k)=D(X_k)${\cn ，从单行分解得}\hskip 0.11em plus 0.25em minus 0.1em\relax $a(QX_k)=H(QX_k)${\cn 。归一化即使对偶界取等。因此}
+\[
+                 s_k(0)\le s_k(R)\le e^{kR}s_k(0).
+\]
+{\cn 等价地，总损失}\hskip 0.11em plus 0.25em minus 0.1em\relax $-\log s_k(R)${\cn 是所有满足以下条件的}\hskip 0.11em plus 0.25em minus 0.1em\relax $s${\cn 的下确界，即存在预算为}\hskip 0.11em plus 0.25em minus 0.1em\relax $kR${\cn 且重叠平方至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{-s}${\cn 的单位测试。由此无须对零取实对数。拼接测试给出总损失的次可加性。重组拷贝置换辅助列，并在物理寄存器上作可逆二元重标号，即} Clifford {\cn 变换。由} Fekete {\cn 引理，极限存在且等于所有正长度上的下确界。}
+
+{\cn 指数非负且单调不增。为证凸性，选预算}\hskip 0.11em plus 0.25em minus 0.1em\relax $R_0\le R_1${\cn 和每份损失至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $E_X(R_i)+\varepsilon${\cn 的有限测试，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $i=0,1${\cn 。重复至同一长度}\hskip 0.11em plus 0.25em minus 0.1em\relax $l${\cn ，不增大任一界。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $t\in[0,1]${\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $u_j=\lfloor jt\rfloor/j${\cn 。在}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn 块中恰选}\hskip 0.11em plus 0.25em minus 0.1em\relax $ju_j${\cn 块用第二测试。总预算至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $jl((1-t)R_0+tR_1)${\cn ，故}
+\[
+ E_X((1-t)R_0+tR_1)
+ \le (1-u_j)E_X(R_0)+u_jE_X(R_1)+\varepsilon.
+\]
+{\cn 先令}\hskip 0.11em plus 0.25em minus 0.1em\relax $j\to\infty${\cn 再令}\hskip 0.11em plus 0.25em minus 0.1em\relax $\varepsilon\downarrow0${\cn 。由}\hskip 0.11em plus 0.25em minus 0.1em\relax $E_X(0)\le E_X(R)+R${\cn ，所有斜率属于}\hskip 0.11em plus 0.25em minus 0.1em\relax $[-1,0]${\cn ，包括零点处。因此}\hskip 0.11em plus 0.25em minus 0.1em\relax $E_X${\cn 连续。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $0\le\theta\le1${\cn 令}
+\[
+ \psi_X(\theta)=\inf_{R\ge0}\{E_X(R)+\theta R\}.
+\]
+{\cn 支撑斜率}\hskip 0.11em plus 0.25em minus 0.1em\relax $-\theta${\cn 在每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $R\ge0${\cn 处存在。由凸性对相邻割线排序，可取}\hskip 0.11em plus 0.25em minus 0.1em\relax $\theta=\sup_{u>R}(E_X(R)-E_X(u))/(u-R)${\cn 。故}
+\[
+ E_X(R)=\max_{0\le\theta\le1}(\psi_X(\theta)-\theta R).
+\]
+{\cn 只取开区间也能确定曲线。对正支撑参数，使用}\hskip 0.11em plus 0.25em minus 0.1em\relax $\psi_X(a\theta)\ge a \psi_X(\theta)${\cn （其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $0<a<1${\cn ），再令}\hskip 0.11em plus 0.25em minus 0.1em\relax $a\uparrow1${\cn 。在零处用}\hskip 0.11em plus 0.25em minus 0.1em\relax $\psi_X(t)\ge \psi_X(0)${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $t\downarrow0${\cn 。}
+
+\begin{proposition}\label{prop:penalty} {\cn 对每个固定的}\hskip 0.11em plus 0.25em minus 0.1em\relax $0\le\theta\le1${\cn ，}
+\[
+ \psi_X(\theta)
+  =\lim_{k\to\infty}\frac{-2\log \mathcal P_\theta(X_k)}k
+  =\lim_{k\to\infty}\frac{-2\log J_\theta(X_k)}k .
+\]
+{\cn 设单位纯化}\hskip 0.11em plus 0.25em minus 0.1em\relax $X,Y${\cn 的列维数任意有限，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 至多含两个物理比特，则有下列恒等式。}
+\[
+ \begin{aligned}
+ \psi_X(\theta)&=-2\log J_\theta(X),\\
+ \psi_{X\otimes Y}(\theta)&=\psi_X(\theta)+\psi_Y(\theta),\\
+ E_{X\otimes Y}(R)&=\min_{0\le r\le R}\{E_X(r)+E_Y(R-r)\}.
+ \end{aligned}
+\]
+\end{proposition}
+\begin{proof} {\cn 对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\ge1${\cn 均有下式，包括两个端点，}
+\[
+ \frac{-2\log \mathcal P_\theta(X_k)}k
+  =\inf_{R\ge0}\left\{\frac{-\log s_k(R)}k+\theta R\right\}.
+\]
+{\cn 非零测试可归一化。计入实际预算和损失给出一个方向。反向，最优预算测试以不超过给定预算的实际代价达到其重叠。再对}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 取下确界并交换两个下确界得}\hskip 0.11em plus 0.25em minus 0.1em\relax $\psi_X(\theta)${\cn 。特别地，命题中惩罚速率的极限也等于下确界。}
+
+{\cn 对内点参数有}\hskip 0.11em plus 0.25em minus 0.1em\relax $k \psi_X(\theta)\le-2\log \mathcal P_\theta(X_k)${\cn 。总预算}\hskip 0.11em plus 0.25em minus 0.1em\relax $b${\cn 、总损失}\hskip 0.11em plus 0.25em minus 0.1em\relax $s${\cn 的测试蕴含}\hskip 0.11em plus 0.25em minus 0.1em\relax $-2\log J_\theta(X_k)\le-2\log \mathcal P_\theta(X_k)\le s+\theta b${\cn 。由}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_\theta${\cn 的超乘性得非负次可加序列}\hskip 0.11em plus 0.25em minus 0.1em\relax $-2\log J_\theta(X_k)${\cn 。由上式和两个下确界，其极限速率至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\psi_X(\theta)${\cn 。两个有限速率之差至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2\log(2+2ekm)/k${\cn ，趋于零。比较只在整个寄存器上使用一次。由张量恒等式逐一分离小因子得}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_\theta((X\otimes Y)_k)=J_\theta(X)^k J_\theta(Y_k)${\cn ，故内点的两条惩罚公式均成立。零处两范数在单位目标上均为一，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $\psi_X(0)=0${\cn 。一处两范数均为}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn ，由初始斜率界得}\hskip 0.11em plus 0.25em minus 0.1em\relax $-2\log \mathcal P_1(X_k)=-\log s_k(0)${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $\psi_X(1)=E_X(0)${\cn 。由}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 的小因子乘性，端点量满足同样的公式。}
+
+{\cn 由紧性，预算分配有最小值。所得函数非负、单调不增，混合极小分配知其凸，且具有相同的初始斜率界。对两个非负预算独立优化知其惩罚等于两惩罚之和。由刚证的开区间对偶性即得等式。}
+\end{proof}
+
+\section{{\cn 熵阈值}}\label{sec:threshold} {\cn 对单位纯化}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn ，设其}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 比特物理边缘态为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $c_X=S(\rho)+d(\rho)${\cn 。}
+\begin{theorem}\label{thm:threshold} {\cn 对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $R\ge0${\cn ，}\hskip 0.11em plus 0.25em minus 0.1em\relax $E_X(R)=0${\cn 当且仅当}\hskip 0.11em plus 0.25em minus 0.1em\relax $R\ge c_X${\cn 。}
+\end{theorem}
+\paragraph{{\cn 正向界}} {\cn 固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $c_X<u<R${\cn 。选块长}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn 及整个块上的自由参考，使之与}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho^{\otimes j}${\cn 的交叉熵严格低于}\hskip 0.11em plus 0.25em minus 0.1em\relax $ju${\cn 。混入少量最大混合态可使参考正定。在其本征基下，独立分组的参考负对数的谱测度对应独立有界随机变量之和。故在均值与}\hskip 0.11em plus 0.25em minus 0.1em\relax $ju${\cn 之间截断，舍弃质量指数小。少于}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn 份的余项原样保留，其恒等算子可由最大混合参考的固定倍数控制。将常数吸收进严格余量，得对充分大的}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn ，存在物理投影}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 及自由态}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega${\cn 满足}
+\[
+  1-\operatorname{Tr}(P\rho^{\otimes k})\le e^{-\gamma k},
+  \qquad P\preceq e^{ku}\omega .
+\]
+{\cn 特别地}\hskip 0.11em plus 0.25em minus 0.1em\relax $q=\|P X_k\|_{\rm HS}^2\ge1-e^{-\gamma k}${\cn 。由} Cauchy--Schwarz {\cn 不等式有}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\langle PX_k,Y\rangle|^2\le\|PY\|_{\rm HS}^2\le e^{ku}D(Y)^2${\cn 。故}\hskip 0.11em plus 0.25em minus 0.1em\relax $PX_k/\sqrt q${\cn 的代价平方至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{ku}/q${\cn ，重叠平方为}\hskip 0.11em plus 0.25em minus 0.1em\relax $q${\cn 。这证明}\hskip 0.11em plus 0.25em minus 0.1em\relax $E_X(R)=0${\cn 。阈值处等号情形由连续性得到。恰在阈值时，零指数本身只说明损失为次指数级。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $R>c_X${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $s_k(R)\to1${\cn ，成功率指数趋于一。低于阈值时，}\hskip 0.11em plus 0.25em minus 0.1em\relax $s_k(R)\le e^{-k E_X(R)}${\cn 对每个正}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 成立。}
+
+\paragraph{{\cn 离散} Chebyshev {\cn 滤波器}} {\cn 将单个矩阵视为物理寄存器与列寄存器上的向量。记}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Pi=|X\rangle\langle X|${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $U_z=\Pi+z(I-\Pi)${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $|z|=1${\cn 保持} Hilbert--Schmidt {\cn 范数。存在有限常数}\hskip 0.11em plus 0.25em minus 0.1em\relax $C_X${\cn ，使任意矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 在}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 块上满足}
+\[
+     a(U_z^{\otimes k} Z)\le (1+C_X|1-z|)^k a(Z).                  \tag{A}
+\]
+{\cn 按辅助输入输出坐标写出}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Pi${\cn 的矩阵，将各物理矩阵块在} Hermitian Pauli {\cn 基中展开。其作用即有限和}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum_{v,i,j} c_{vij}W_v Z E_{ij}${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $E_{ij}${\cn 为辅助矩阵单位。取}\hskip 0.11em plus 0.25em minus 0.1em\relax $C_X=\sum|c_{vij}|${\cn 。将}\hskip 0.11em plus 0.25em minus 0.1em\relax $U_z=zI+(1-z)\Pi${\cn 跨所有块展开。每项由物理} Pauli {\cn 和辅助部分等距作用，后者不增加系数各行的欧氏长度，因为}\hskip 0.11em plus 0.25em minus 0.1em\relax $VV^\dagger${\cn 对任意这样的}\hskip 0.11em plus 0.25em minus 0.1em\relax $V${\cn 都是投影。将系数模求和得} (A){\cn ，亦适用于物理块间纠缠的输入。}
+
+{\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $0<b\le1/2${\cn 定义解析多项式}
+\[
+ \begin{aligned}
+ H_0&=2,\qquad H_1=1+2bz+z^2,\\
+ H_{j+2}&=(1+2bz+z^2)H_{j+1}-(1-b)^2 z^2 H_j .
+ \end{aligned}
+\]
+{\cn 次数至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $2j${\cn ，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $H_j(0)=1${\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $j\ge1${\cn 成立。单位圆上由递推得}\hskip 0.11em plus 0.25em minus 0.1em\relax $|H_j|\le 2\cdot7^j${\cn 。若}\hskip 0.11em plus 0.25em minus 0.1em\relax $|z-1|\ge 2\sqrt b${\cn ，则}\hskip 0.11em plus 0.25em minus 0.1em\relax $x=(\Re z+b)/(1-b)${\cn 属于}\hskip 0.11em plus 0.25em minus 0.1em\relax $[-1,1]${\cn 。余弦递推给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $H_j(z)=2((1-b)z)^j\cos(j\arccos x)${\cn ，故此时}\hskip 0.11em plus 0.25em minus 0.1em\relax $|H_j(z)|\le 2(1-b)^j${\cn 。固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $j\ge1${\cn 及整数}\hskip 0.11em plus 0.25em minus 0.1em\relax $N>k+2j${\cn 。}\hskip 0.11em plus 0.25em minus 0.1em\relax $H_j(z)U_z^{\otimes k}${\cn 的元素是次数至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $k+2j${\cn 的多项式。由几何和，按}\hskip 0.11em plus 0.25em minus 0.1em\relax $N${\cn 次单位根平均消去所有非常数单项式。平均作用于}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 恰得}\hskip 0.11em plus 0.25em minus 0.1em\relax $\langle X_k,Z\rangle X_k${\cn 。只保留}\hskip 0.11em plus 0.25em minus 0.1em\relax $|z-1|<2\sqrt b${\cn 的项，平均分母仍取}\hskip 0.11em plus 0.25em minus 0.1em\relax $N${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $H(Z)\le1${\cn 所得矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $V${\cn 满足}
+\[
+ \begin{aligned}
+ H(V-\langle X_k,Z\rangle X_k)&\le 2(1-b)^j,\\
+ a(V)&\le 2\cdot7^j(1+2\sqrt b\,C_X)^k a(Z).
+ \end{aligned}
+\]
+{\cn 这仅用联合纯化空间内的单位模相位实现滤波。}
+
+\paragraph{{\cn 滤波后的交叉熵}} {\cn 对任意单位矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn ，由引理}\ref{lem:inverse}{\cn 的最优行展开得自由态}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega_0${\cn ，与最大混合态等权混合得到}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega${\cn 。该证明的二次型界变为}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\langle W,Y\rangle|^2\le 2a(W)^2q_{\omega}(Y)${\cn 。取}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y=\omega^{-1}W${\cn ，对}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega${\cn 的谱测度用标量} Jensen {\cn 不等式得}\hskip 0.11em plus 0.25em minus 0.1em\relax $-\operatorname{Tr}WW^\dagger\log\omega\le\log(2a(W)^2)${\cn 。}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega${\cn 的谱包含于}\hskip 0.11em plus 0.25em minus 0.1em\relax $[2^{-km-1},1]${\cn ，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|\log\omega\|_{\rm op}\le(km+1)\log2${\cn 。}\hskip 0.11em plus 0.25em minus 0.1em\relax $X_k X_k^\dagger${\cn 相对}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega${\cn 的交叉熵至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $kc_X${\cn ，由}\hskip 0.11em plus 0.25em minus 0.1em\relax $d${\cn 的下确界公式即知。将关于}\hskip 0.11em plus 0.25em minus 0.1em\relax $X_k,W${\cn 的两个二次型相减，对含}\hskip 0.11em plus 0.25em minus 0.1em\relax $W-X_k${\cn 的两项用} Cauchy--Schwarz {\cn 不等式得}
+\[
+ k c_X\le \log(2a(W)^2)+
+     2(km+1)\log 2\, H(W-X_k).                                     \tag{B}
+\]
+\paragraph{{\cn 反向界}} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $E_X(R)=0${\cn 。固定整数}\hskip 0.11em plus 0.25em minus 0.1em\relax $L\ge1${\cn 并取}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sqrt b=1/[2(1+LC_X)]${\cn ，则}\hskip 0.11em plus 0.25em minus 0.1em\relax $2L\sqrt b\,C_X\le1${\cn 。由指数的下确界刻画，存在长度}\hskip 0.11em plus 0.25em minus 0.1em\relax $l\ge1${\cn 的块，其测试每份损失小于}\hskip 0.11em plus 0.25em minus 0.1em\relax $b/L${\cn 。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn 遍取}\hskip 0.11em plus 0.25em minus 0.1em\relax $l${\cn 的正倍数。重复测试}\hskip 0.11em plus 0.25em minus 0.1em\relax $Lj/l${\cn 次得到长度}\hskip 0.11em plus 0.25em minus 0.1em\relax $k=Lj${\cn 与测试}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn ，满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $a(Z)^2\le e^{kR}${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\langle X_k,Z\rangle|\ge e^{-bj/2}${\cn 。对这些长度，把滤波后的}\hskip 0.11em plus 0.25em minus 0.1em\relax $V${\cn 除以}\hskip 0.11em plus 0.25em minus 0.1em\relax $\langle X_k,Z\rangle${\cn ，与}\hskip 0.11em plus 0.25em minus 0.1em\relax $X_k${\cn 的距离至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $2e^{-bj/2}${\cn 。当}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn 充分大时，此值至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $1/2${\cn ，故归一化得单位矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn 满足}
+\[
+ H(W-X_k)\le4e^{-bj/2},\qquad
+ a(W)\le4 e^{bj/2}7^j(1+2\sqrt b\,C_X)^k a(Z).
+\]
+{\cn 在} (B) {\cn 中，误差项至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn ，只需}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn 充分大并固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $L${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $b${\cn 。代价平方的对数贡献至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $kR+2\log4+bj+2j\log7+2k\log(1+2\sqrt b\,C_X)${\cn 。末项至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $2j${\cn ，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $bj\le j${\cn 。除以}\hskip 0.11em plus 0.25em minus 0.1em\relax $Lj${\cn 并在分子额外放宽一个单位得}
+\[
+ c_X\le R+\frac{\log2+2(\log4+2+\log7)+1}{L}.
+\]
+{\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $L${\cn 增大即证定理}\ref{thm:threshold}{\cn 。}
+
+{\cn 定理}\ref{thm:main}{\cn 的乘积等式也可由阈值得到。这一证明给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $d${\cn 的单块表达式，相关输入的论证无需用到它。}
+\begin{theorem}[{\cn 乘积可加性与单块公式}]\label{thm:strong} {\cn 若}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 至多含两个物理比特，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sigma${\cn 是任意有限比特态，则}\hskip 0.11em plus 0.25em minus 0.1em\relax $d(\rho\otimes\sigma)=d(\rho)+d(\sigma)${\cn 。结论可迭代到任意有限列小态及一个不受限的余项。对小态的每个单位纯化}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn ，}
+\[
+ d(\rho)=\sup_{0<\theta\le1}
+       \frac{-2\log J_\theta(X)}{\theta}-S(\rho).
+\]
+\end{theorem}
+\begin{proof} {\cn 指数分配公式和两个非负指数的闭零射线给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $c_{X\otimes Y}=c_X+c_Y${\cn 。减去可加的普通熵，逐个小因子迭代。由惩罚对偶性有}\hskip 0.11em plus 0.25em minus 0.1em\relax $c_X=\sup_{0<\theta<1}\psi_X(\theta)/\theta${\cn 。端点}\hskip 0.11em plus 0.25em minus 0.1em\relax $\theta=1${\cn 也可纳入，因为}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_1(X)=D(X)${\cn 且由斜率界知}\hskip 0.11em plus 0.25em minus 0.1em\relax $E_X(0)\le c_X${\cn 。这些比值关于}\hskip 0.11em plus 0.25em minus 0.1em\relax $\theta${\cn 单调不增，这由}\hskip 0.11em plus 0.25em minus 0.1em\relax $\psi_X${\cn 的缩放不等式得到。命题}\ref{prop:penalty}{\cn 的所有拷贝极限均固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $\theta${\cn 取得，随后才取此上确界。}
+\end{proof}
+
+\section{{\cn 一致损失判据}}\label{sec:loss} {\cn 记}\hskip 0.11em plus 0.25em minus 0.1em\relax $D_0=2^m${\cn 为单块} Hilbert {\cn 空间维数，}\hskip 0.11em plus 0.25em minus 0.1em\relax $V=\mathbb F_2^{2m}${\cn 为其二元相空间，}\hskip 0.11em plus 0.25em minus 0.1em\relax $[v,w]${\cn 为辛形式。对非零正算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 令}
+\[
+ M(A)=\max_{\Pi}
+      \frac{\|\Pi A\Pi\|_{\rm HS}}{\sqrt{\operatorname{rank}\Pi}},
+ \qquad
+ p(z)=\frac{|\operatorname{Tr}(AW_z)|^2}{D_0\operatorname{Tr}(A^2)} .
+\]
+{\cn 其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Pi${\cn 遍取所有码投影，包括}\hskip 0.11em plus 0.25em minus 0.1em\relax $I${\cn 。由} Pauli {\cn 正交性，}\hskip 0.11em plus 0.25em minus 0.1em\relax $p${\cn 是概率分布。令}
+\[
+ \widehat p(v)=\sum_z p(z)(-1)^{[v,z]},\qquad
+ q=\max_{v\ne0}|\widehat p(v)|,\qquad
+ \mathcal H=\{v\ne0:|\widehat p(v)|>q^2\}.
+\]
+{\cn 此处}\hskip 0.11em plus 0.25em minus 0.1em\relax $q${\cn 表示特征标偏差。前述有限拷贝估计中的维数指物理寄存器维数。}
+
+\begin{proposition}[{\cn 一致损失}]\label{prop:loss} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $m\ge1${\cn ，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 为}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 个比特上的非零半正定算子。假设}
+\begin{enumerate}
+\item {\cn 只有}\hskip 0.11em plus 0.25em minus 0.1em\relax $I${\cn 达到}\hskip 0.11em plus 0.25em minus 0.1em\relax $M(A)${\cn 。}
+\item $A${\cn 的任何} Clifford {\cn 共轭都不能沿非空分割写成张量积。}
+\item {\cn 没有} Clifford {\cn 算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $C${\cn 满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $C\bar A C^\dagger=A${\cn 。}
+\item $0<q<1${\cn ，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal H${\cn 张成}\hskip 0.11em plus 0.25em minus 0.1em\relax $V${\cn 并不可分解。不可分解是指把}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal H${\cn 划成任意两个非空子集时，两者张成的空间有非平凡交。}
+\end{enumerate}
+{\cn 存在仅由单块决定的}\hskip 0.11em plus 0.25em minus 0.1em\relax $\epsilon>0${\cn ，其唯一依赖对象为}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn ，使每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\ge1${\cn 均有}
+\[
+                   d_+(A^{\otimes k})\le e^{-\epsilon k}M(A)^k .
+\]
+\end{proposition}
+{\cn 等价地，覆盖重特征标集的两个交为零的子空间中必有零空间。若两者都非零，由张成性知均须与重集相交。零特征标已排除，故两个交集不交。逆向取假想分割中两部分的张成空间即可。张量积条件只需检验连续非空分割，因为计算基串的可逆加性重标号均为} Clifford {\cn 操作。形式命题也包括这些等价关系和定义}\hskip 0.11em plus 0.25em minus 0.1em\relax $q${\cn 的最大值。以下三节证明本命题，对每个张量幂分别使用同一组单块常数。}
+
+\subsection{{\cn 二分码及剩余校验}}\label{sec:normal} {\cn 回顾}\hskip 0.11em plus 0.25em minus 0.1em\relax $M${\cn 乘性背后的压缩论证}\cite[Theorem~6]{yu}{\cn 。由二分稳定子正规形}\cite[Corollary~2]{bravyi}{\cn ，经局部} Clifford {\cn 坐标变换后，码有如下标准正交基}
+\begin{equation}\label{eq:encoding}
+ |i,x,y\rangle_{\rm enc}=
+ B^{-1/2}\sum_{r=1}^B |0,i,r,x\rangle_A |0,i,r,y\rangle_B .
+\end{equation}
+$i,r,x,y${\cn 的字母表大小依次为}\hskip 0.11em plus 0.25em minus 0.1em\relax $K,B,a,b${\cn ，均为二的幂，可为一。记}\hskip 0.11em plus 0.25em minus 0.1em\relax $K=2^h${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $B=2^d${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $f,g${\cn 计数两侧冻结比特。码秩为}\hskip 0.11em plus 0.25em minus 0.1em\relax $Kab${\cn 。仅作用于右侧的校验恰固定右侧零串，故其右侧码秩为}\hskip 0.11em plus 0.25em minus 0.1em\relax $KBb${\cn 。以}\hskip 0.11em plus 0.25em minus 0.1em\relax $S\subset V_A\oplus V_B${\cn 表示校验的二元空间，选符号使其在码上有特征值}\hskip 0.11em plus 0.25em minus 0.1em\relax $+1${\cn 。带符号校验构成不含非恒等标量的群。标号对两侧辛形式之和各向同性。下面说明换基过程，包含限制形式退化的情形。}
+
+\paragraph{{\cn 延拓部分等距}} {\cn 在非退化二元辛空间的子空间内，只要可能就分出配对为一的向量对，每次与该对的正交补相交。余下向量张成根空间。在这些对的环境正交补中取根空间基}\hskip 0.11em plus 0.25em minus 0.1em\relax $z_1,\ldots,z_h${\cn 。由非退化性，泛函}\hskip 0.11em plus 0.25em minus 0.1em\relax $[z_i,\cdot]${\cn 线性无关，故可选}\hskip 0.11em plus 0.25em minus 0.1em\relax $x_j${\cn 使}\hskip 0.11em plus 0.25em minus 0.1em\relax $[z_i,x_j]=\delta_{ij}${\cn 。依次将}\hskip 0.11em plus 0.25em minus 0.1em\relax $x_j${\cn 替换为}\hskip 0.11em plus 0.25em minus 0.1em\relax $x_j+\sum_{i<j}[x_i,x_j]z_i${\cn ，使用先前调整的伙伴。这样既消去与先前伙伴的配对，又保持与}\hskip 0.11em plus 0.25em minus 0.1em\relax $z_i${\cn 的指定配对。所得向量对张成非退化空间。在其正交补中补全辛基。对基和它的像各做一次此构造，即知子空间上的任意保形单射均可延拓为辛自同构。}
+
+{\cn 这种换基可提升为} Clifford {\cn 酉。对标准}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z_i,X_i${\cn 的像选} Hermitian Pauli {\cn 代表。新}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z_i${\cn 的正本征投影之积迹为一，因为每个非空乘积的标号非零且迹为零。以新}\hskip 0.11em plus 0.25em minus 0.1em\relax $X_i${\cn 的所有乘积作用于该射线上的单位向量，得到具有不同}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 本征值串的标准正交基。从计算基到该基的酉映射将标准生成元共轭到所选} Pauli{\cn 。}
+
+\paragraph{{\cn 局部校验、共享标号与符号}} {\cn 记}\hskip 0.11em plus 0.25em minus 0.1em\relax $S_A=\{u:(u,0)\in S\}${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $S_B=\{v:(0,v)\in S\}${\cn ，维数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $f,g${\cn 。两侧分别使用上述构造，将这些各向同性空间化为前}\hskip 0.11em plus 0.25em minus 0.1em\relax $f,g${\cn 个单点}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 空间。对易性排除了这些位置上的}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 分量。减去局部校验也消去其全部}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 分量。剩余空间代表}\hskip 0.11em plus 0.25em minus 0.1em\relax $S/(S_A\oplus S_B)${\cn ，向任一未冻结侧的投影均为单射，否则投影为零的向量本身就是已被移除的局部校验。两个像的限制配对相同，因为其配对之和在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathbb F_2${\cn 上为零。把一个像分解成}\hskip 0.11em plus 0.25em minus 0.1em\relax $d${\cn 个辛对和}\hskip 0.11em plus 0.25em minus 0.1em\relax $h${\cn 个根向量，另一侧取匹配的基。由上述局部延拓，除冻结校验外，在分开的各对位置上还得到}\hskip 0.11em plus 0.25em minus 0.1em\relax $h${\cn 个匹配的}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z\otimes Z${\cn 校验和}\hskip 0.11em plus 0.25em minus 0.1em\relax $d${\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $X\otimes X,Z\otimes Z${\cn 校验。}
+
+{\cn 将实际带符号校验与这些正号标准校验生成的群比较。每个标号的两个代表之商为符号，由两群的乘法知它是}\hskip 0.11em plus 0.25em minus 0.1em\relax $S${\cn 上的特征标。将其二元指数延拓到整个标号空间。由非退化性它是与某个固定标号的配对，故用相应} Pauli {\cn 共轭即可同时校正全部符号，且该} Pauli {\cn 沿分割为乘积。匹配的}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 校验施加共同经典串}\hskip 0.11em plus 0.25em minus 0.1em\relax $i${\cn 。每对}\hskip 0.11em plus 0.25em minus 0.1em\relax $X,Z${\cn 约束留下} Bell {\cn 射线，未用比特提供}\hskip 0.11em plus 0.25em minus 0.1em\relax $x,y${\cn 。由此恰得}\eqref{eq:encoding}{\cn ，包括空串情形。}
+
+{\cn 校验空间向左侧投影的秩为}\hskip 0.11em plus 0.25em minus 0.1em\relax $f+h+2d${\cn 。其核恰为带符号的纯右侧群。撤销右侧} Clifford {\cn 将该群连同符号还原，故下个估计的剩余投影正是实际的纯右侧投影。}
+
+\subsection{{\cn 严格局部估计}} {\cn 以}\hskip 0.11em plus 0.25em minus 0.1em\relax $G,H${\cn 记局部换基后的两个算子。记}\hskip 0.11em plus 0.25em minus 0.1em\relax $G_{ij}${\cn 为从}\hskip 0.11em plus 0.25em minus 0.1em\relax $j${\cn 到}\hskip 0.11em plus 0.25em minus 0.1em\relax $i${\cn 的扇区矩阵，冻结比特取零，指标为}\hskip 0.11em plus 0.25em minus 0.1em\relax $(r,x)${\cn ，对}\hskip 0.11em plus 0.25em minus 0.1em\relax $H_{ij}${\cn 类似。压缩}\hskip 0.11em plus 0.25em minus 0.1em\relax $C${\cn （对}\hskip 0.11em plus 0.25em minus 0.1em\relax $G\otimes H${\cn 按}\eqref{eq:encoding}{\cn 压缩）满足}
+\[
+ C_{ij}[xy,x'y']=B^{-1}\sum_{r,s}
+     G_{ij}[rx,sx']H_{ij}[ry,sy'],\qquad
+ B^2\|C_{ij}\|_{\rm HS}^2\le\|G_{ij}\|_{\rm HS}^2\|H_{ij}\|_{\rm HS}^2.
+\]
+{\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $G\ge0${\cn 分解}\hskip 0.11em plus 0.25em minus 0.1em\relax $G_{ij}=R_i^\dagger R_j${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $R_iR_i^\dagger,R_jR_j^\dagger${\cn 用} Cauchy--Schwarz {\cn 不等式得}
+\[
+       \|G_{ij}\|_{\rm HS}^2
+       \le \|G_{ii}\|_{\rm HS}\|G_{jj}\|_{\rm HS}
+       \le Ba\,M(G)^2 .
+\]
+{\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Pi_B${\cn 为纯右侧校验的码。求和得}
+\begin{equation}\label{eq:residual}
+  \frac{\|C\|_{\rm HS}}{\sqrt{Kab}}\le
+       M(G)\frac{\|\Pi_B H\Pi_B\|_{\rm HS}}{\sqrt{KBb}} .
+\end{equation}
+{\cn 优化并由乘积码取反向界得}\hskip 0.11em plus 0.25em minus 0.1em\relax $M(G\otimes H)=M(G)M(H)${\cn 。我们将在对右码取最大值前使用}\eqref{eq:residual}{\cn 。}
+
+{\cn 若}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn 为}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 的} Clifford {\cn 共轭，则存在一致乘子}\hskip 0.11em plus 0.25em minus 0.1em\relax $0<\lambda<1${\cn 可乘在}\eqref{eq:residual}{\cn 右侧，只要左投影秩严格介于}\hskip 0.11em plus 0.25em minus 0.1em\relax $0${\cn 与}\hskip 0.11em plus 0.25em minus 0.1em\relax $2m${\cn 之间。若}\hskip 0.11em plus 0.25em minus 0.1em\relax $f>0${\cn 或}\hskip 0.11em plus 0.25em minus 0.1em\relax $K>1${\cn ，则每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $G_{ii}${\cn 均压缩至真子码，可用条件} 1{\cn 。余下情形为}\hskip 0.11em plus 0.25em minus 0.1em\relax $f=0${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $K=1${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $1<B<D_0${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $a>1${\cn 。将}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn 展平为矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $F${\cn ，行列分别按}\hskip 0.11em plus 0.25em minus 0.1em\relax $(x,x')${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $(r,s)${\cn 编号。对单位向量}\hskip 0.11em plus 0.25em minus 0.1em\relax $v${\cn 有}
+\[
+          \|F-Fvv^\dagger\|_{\rm HS}^2
+              =\|F\|_{\rm HS}^2-\|Fv\|_2^2 .
+\]
+{\cn 等号}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|Fv\|_2=\|F\|_{\rm HS}${\cn 将使秩为一，从而分解为张量积，违背条件} 2{\cn 。由球面紧性得严格界}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|F\|_{\rm op}\le\lambda\|G\|_{\rm HS}${\cn ，其中某个}\hskip 0.11em plus 0.25em minus 0.1em\relax $\lambda<1${\cn 存在，因为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|F\|_{\rm HS}=\|G\|_{\rm HS}${\cn 。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $H'_{(r,s),(y,y')}=H_{11}[ry,sy']${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $1${\cn 指唯一经典扇区。重排元素后}\hskip 0.11em plus 0.25em minus 0.1em\relax $C=B^{-1}FH'${\cn 且}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|H'\|_{\rm HS}=\|\Pi_B H\Pi_B\|_{\rm HS}${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $H'${\cn 的每列用算子界得}
+\[
+ \frac{\|C\|_{\rm HS}}{\sqrt{ab}}
+ \le \frac{\lambda\|G\|_{\rm HS}\|\Pi_B H\Pi_B\|_{\rm HS}}
+          {B\sqrt{ab}}
+ = \lambda M(G)\frac{\|\Pi_B H\Pi_B\|_{\rm HS}}{\sqrt{Bb}} .
+\]
+{\cn 此处}\hskip 0.11em plus 0.25em minus 0.1em\relax $D_0=Ba${\cn ，由条件} 1 {\cn 有}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|G\|_{\rm HS}=\sqrt{D_0}\,M(G)${\cn 。在有限种分割、码和} Clifford {\cn 共轭上，将这些因子和真子码比值取最大，必要时略微增大，得落在}\hskip 0.11em plus 0.25em minus 0.1em\relax $(0,1)${\cn 内的统一因子。它不依赖另一寄存器和算子。}
+
+\subsection{{\cn 任意删除顺序与平衡分割}} {\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $A_k=A^{\otimes k}${\cn 。按任意指定顺序删除}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 比特块。每次保留在被删块上投影为零的校验码，并将标号限制到余下各块。同时对码和算子撤销}\eqref{eq:residual}{\cn 中的右侧换基。因此余下算子仍是原有剩余块上的乘积。二元维数下降量等于相应投影秩。若有}\hskip 0.11em plus 0.25em minus 0.1em\relax $p${\cn 次下降的秩严格介于}\hskip 0.11em plus 0.25em minus 0.1em\relax $0${\cn 与}\hskip 0.11em plus 0.25em minus 0.1em\relax $2m${\cn 之间，则归一化压缩至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\lambda^p M(A)^k${\cn 。此结论适用于任意码、任意顺序。}
+
+{\cn 满秩下降位置的集合}\hskip 0.11em plus 0.25em minus 0.1em\relax $S${\cn 上，联合投影为满射。从顺序末尾反向归纳。若首步满秩，先匹配其指定标号，再加一个首处为零的幸存标号来校正后续指定标号。首步不满秩时只用幸存标号。因此}\hskip 0.11em plus 0.25em minus 0.1em\relax $2N${\cn 块上的纯稳定子，其校验维数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2mN${\cn ，满足}
+\[
+                   2m|S|\le 2mN\le2m(|S|+p).
+\]
+{\cn 把}\hskip 0.11em plus 0.25em minus 0.1em\relax $S${\cn 扩至}\hskip 0.11em plus 0.25em minus 0.1em\relax $N${\cn 块。向扩大后半边投影的维数至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2m|S|${\cn 。在}\eqref{eq:encoding}{\cn 中纯性迫使}\hskip 0.11em plus 0.25em minus 0.1em\relax $K=a=b=1${\cn 。若有}\hskip 0.11em plus 0.25em minus 0.1em\relax $d${\cn 个} Bell {\cn 对，则投影维数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $mN+d${\cn ，故}
+\begin{equation}\label{eq:frozen}
+                  mN-d\le 2mp .
+\end{equation}
+{\cn 取达到最大值的纯稳定子。在平衡坐标下令}\hskip 0.11em plus 0.25em minus 0.1em\relax $G=U^\dagger A_N U${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $H=V^\dagger A_N V${\cn 。其期望乘以}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^d${\cn 为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}(G_{00}H_{00}^{\mathsf T})${\cn ，其中下标固定冻结串。对每个二元串}\hskip 0.11em plus 0.25em minus 0.1em\relax $z${\cn ，长度为}\hskip 0.11em plus 0.25em minus 0.1em\relax $mN-d${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z_z${\cn 在冻结串上施加符号}\hskip 0.11em plus 0.25em minus 0.1em\relax $(-1)^{z\cdot u}${\cn ，该串记为}\hskip 0.11em plus 0.25em minus 0.1em\relax $u${\cn 。特征标正交性给出}
+\[
+ 2^{-(mN-d)}\sum_z \operatorname{Tr}(G Z_z H^{\mathsf T} Z_z)
+                  =\sum_u\operatorname{Tr}(G_{uu} H_{uu}^{\mathsf T}) .
+\]
+{\cn 由正性，右侧各项非负。因此左边某一项至少为冻结零串项。令} Clifford {\cn 算子为}\hskip 0.11em plus 0.25em minus 0.1em\relax $W=U Z_z V^{\mathsf T}${\cn ，同时得到两界}
+\begin{align}
+ d_+(A_{2N}) &\le \lambda^p M(A)^{2N},\label{eq:partial}\\
+ 2^d d_+(A_{2N}) &\le
+        \operatorname{Tr}(A_N W\bar A_N W^\dagger).\label{eq:belltrace}
+\end{align}
+{\cn 这种} Bell {\cn 约化显式保留所有冻结坐标的代价。}
+
+\section{{\cn 二元换元与乘积分布}}\label{sec:rigidity} {\cn 把每块等同于}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathbb F_2^b${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $b=2m${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 坐标排在}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 坐标之前。交换特征标标号的两半，可将辛特征标写成普通点积特征标。此变换保持张成性与不可分解性。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathsf J${\cn 交换两半，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Omega${\cn 为它在}\hskip 0.11em plus 0.25em minus 0.1em\relax $N${\cn 块上的直和。对可逆二元映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $T${\cn 令}
+\[
+ p_N(x)=\prod_{i=1}^N p(x_i),\qquad
+ \mathcal A(T)=\sum_x\sqrt{p_N(x)p_N(Tx)}.
+\]
+\begin{lemma}\label{lem:rigidity} {\cn 在命题}\ref{prop:loss}{\cn 的条件} 4 {\cn 下存在常数}\hskip 0.11em plus 0.25em minus 0.1em\relax $\delta>0${\cn ，使对所有}\hskip 0.11em plus 0.25em minus 0.1em\relax $N${\cn 以及满足指定条件的所有}\hskip 0.11em plus 0.25em minus 0.1em\relax $T${\cn （条件为}\hskip 0.11em plus 0.25em minus 0.1em\relax $T^{\mathsf T}\Omega T=\Omega${\cn ），存在置换}\hskip 0.11em plus 0.25em minus 0.1em\relax $\pi${\cn 与分块映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $(Bx)_i=B_i x_{\pi(i)}${\cn 满足}
+\[
+     B_i^{\mathsf T}\mathsf J B_i=\mathsf J,\qquad
+     \mathcal A(T)\le \exp\{-\delta\operatorname{rank}(T-B)\}.
+\]
+{\cn 本节的秩均在二元域上计算。}
+\end{lemma}
+\begin{proof} {\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $c=\min_{v\in\mathcal H}|\widehat p(v)|>q^2${\cn 。此集非空，因为最大值}\hskip 0.11em plus 0.25em minus 0.1em\relax $q${\cn 为正且}\hskip 0.11em plus 0.25em minus 0.1em\relax $q<1${\cn 。构造矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn ，其行是线性形式}\hskip 0.11em plus 0.25em minus 0.1em\relax $v\cdot (Tx)_i${\cn ，遍取输出指标}\hskip 0.11em plus 0.25em minus 0.1em\relax $i${\cn 和重特征标}\hskip 0.11em plus 0.25em minus 0.1em\relax $v${\cn 。对输入块子集}\hskip 0.11em plus 0.25em minus 0.1em\relax $I${\cn ，用}\hskip 0.11em plus 0.25em minus 0.1em\relax $P_I${\cn 记其对角坐标投影。}
+
+\paragraph{{\cn 两侧独立的行}} {\cn 设有}\hskip 0.11em plus 0.25em minus 0.1em\relax $\ell${\cn 行取自}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn ，在分割}\hskip 0.11em plus 0.25em minus 0.1em\relax $I,I^c${\cn 的每侧都线性无关。保留具有共同}\hskip 0.11em plus 0.25em minus 0.1em\relax $v${\cn 的最大类，至少剩}\hskip 0.11em plus 0.25em minus 0.1em\relax $\ell/|\mathcal H|${\cn 行。它们的输出指标互异。首侧选独立列，在每个出现的块中留一列，再限制到可逆方子式。在另一侧重复。再限制行后首侧所选列上的行独立性仍成立，故可重新抽取首侧方子式。这样得到}\hskip 0.11em plus 0.25em minus 0.1em\relax $s\ge\ell/(b^2|\mathcal H|)${\cn 行和两个可逆子式}\hskip 0.11em plus 0.25em minus 0.1em\relax $U,V${\cn ，每块一列，所用块集不交。}
+
+{\cn 为对应输出特征标}\hskip 0.11em plus 0.25em minus 0.1em\relax $\chi_i${\cn 选符号，使它们在概率质量函数}\hskip 0.11em plus 0.25em minus 0.1em\relax $x\mapsto p_N(Tx)${\cn 下的均值各为}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\widehat p(v)|${\cn 。事实上此时}\hskip 0.11em plus 0.25em minus 0.1em\relax $Tx${\cn 服从分布}\hskip 0.11em plus 0.25em minus 0.1em\relax $p_N${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $0<t<1${\cn 用}\hskip 0.11em plus 0.25em minus 0.1em\relax $R(x)=\prod_{i=1}^s(1+t\chi_i(x))${\cn 。加权} Cauchy--Schwarz {\cn 不等式给出}
+\[
+ \mathcal A(T)^2\le
+ \left(\sum_x p_N(x)R(x)\right)
+ \left(\sum_x p_N(Tx)R(x)^{-1}\right).
+\]
+{\cn 因所选输出块互异，第二因子至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $((1-tc)/(1-t^2))^s${\cn ，这来自}\hskip 0.11em plus 0.25em minus 0.1em\relax $(1+t\chi)^{-1}=(1-t\chi)/(1-t^2)${\cn 。为估计第一因子，按二元行选择向量}\hskip 0.11em plus 0.25em minus 0.1em\relax $a${\cn 展开。}\hskip 0.11em plus 0.25em minus 0.1em\relax $aU${\cn 或}\hskip 0.11em plus 0.25em minus 0.1em\relax $aV${\cn 中的每个非零位都对应不同的非平凡块特征标。以}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\cdot|${\cn 记} Hamming {\cn 重量，得}
+\[
+ \sum_x p_N(x)R(x)\le
+     \sum_a t^{|a|}q^{|aU|+|aV|}\le(1+tq^2)^s .
+\]
+{\cn 第二个不等式使用权重}\hskip 0.11em plus 0.25em minus 0.1em\relax $t^{|a|}${\cn 的} Cauchy--Schwarz {\cn 不等式。在所得两和中，映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $a\mapsto aU${\cn 或}\hskip 0.11em plus 0.25em minus 0.1em\relax $a\mapsto aV${\cn 置换列表。由重排不等式，上界为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum_a t^{|a|}q^{2|a|}${\cn 。选}\hskip 0.11em plus 0.25em minus 0.1em\relax $t=(c-q^2)/2${\cn 使乘积}\hskip 0.11em plus 0.25em minus 0.1em\relax $(1+tq^2)(1-tc)/(1-t^2)${\cn 严格小于一。因此}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal A(T)\le e^{-\delta_0\ell}${\cn ，其中正常数对分割和块数一致。}
+
+\paragraph{{\cn 从独立行到低秩分割}} {\cn 对同一有限底集上的两个行秩}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_1,r_2${\cn ，记底集为}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn ，共同独立集最大大小等于}
+\begin{equation}\label{eq:intersection}
+              \min_{S\subseteq E}\{r_1(S)+r_2(E\setminus S)\}.
+\end{equation}
+{\cn 用归纳法证明。分割任何共同独立集即得上界。设每个分割的和至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $k>0${\cn 。若在非空真分割}\hskip 0.11em plus 0.25em minus 0.1em\relax $S${\cn 上取等，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $B=E\setminus S${\cn 。在}\hskip 0.11em plus 0.25em minus 0.1em\relax $S${\cn 上使用}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_1${\cn 和将}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_2${\cn 按}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn 收缩所得的秩，其中按}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn 收缩把}\hskip 0.11em plus 0.25em minus 0.1em\relax $r(U)${\cn 送至}\hskip 0.11em plus 0.25em minus 0.1em\relax $r(B\cup U)-r(B)${\cn 。由}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn 上的分割不等式，该较小问题有下界}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_1(S)${\cn 。同理在}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn 上，将}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_1${\cn 按}\hskip 0.11em plus 0.25em minus 0.1em\relax $S${\cn 收缩并保留原}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_2${\cn ，界为}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_2(B)${\cn 。设}\hskip 0.11em plus 0.25em minus 0.1em\relax $X\subseteq S${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y\subseteq B${\cn 为达到这两个大小的独立集。由收缩有}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_1(X)=r_1(S)${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_1(S\cup Y)=r_1(S)+|Y|${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $X\cup Y${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $S${\cn 用次模性得}\hskip 0.11em plus 0.25em minus 0.1em\relax $r_1(X\cup Y)\ge r_1(X)+r_1(S\cup Y)-r_1(S)=|X|+|Y|${\cn 。交换}\hskip 0.11em plus 0.25em minus 0.1em\relax $S,B${\cn 和两个秩即得另一独立性。}
+
+{\cn 若非空真分割均不紧，选一个在两侧都不是环的元素，否则把底集划成两组环便有和为零的分割。在两个秩中都收缩此元素。由原严格不等式，各新分割和至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $k-1${\cn ，全集和空集则由相应端点界保证。归纳并放回所选元素。归纳起点为}\hskip 0.11em plus 0.25em minus 0.1em\relax $k=0${\cn 。}
+
+{\cn 将}\eqref{eq:intersection}{\cn 用于}\hskip 0.11em plus 0.25em minus 0.1em\relax $W P_I${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $W P_{I^c}${\cn 。对各}\hskip 0.11em plus 0.25em minus 0.1em\relax $I${\cn 选一个行分割，使两个限制秩之和最小。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $r${\cn 为这些最小值中的最大者。有}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal A(T)\le e^{-\delta_0r}${\cn 。}
+
+\paragraph{{\cn 恢复块掩码}} {\cn 写}\hskip 0.11em plus 0.25em minus 0.1em\relax $W=XT${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 是块对角矩阵，每个对角矩形块是重行矩阵。由张成性，存在块对角左逆}\hskip 0.11em plus 0.25em minus 0.1em\relax $L${\cn ，对应于}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 。固定分割}\hskip 0.11em plus 0.25em minus 0.1em\relax $I${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y=T P_I T^{-1}${\cn 。所选行分割给出对角行掩码}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{rank}(XY-DX)\le r${\cn 。事实上，在归于第一项的行上取}\hskip 0.11em plus 0.25em minus 0.1em\relax $D=0${\cn ，该项为}\hskip 0.11em plus 0.25em minus 0.1em\relax $P_I${\cn ，其余行取}\hskip 0.11em plus 0.25em minus 0.1em\relax $D=1${\cn ，再右乘}\hskip 0.11em plus 0.25em minus 0.1em\relax $T^{-1}${\cn 。故}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z=LDX${\cn 为块对角，且}
+\[
+          \operatorname{rank}(Y-Z)\le r,\qquad
+          \operatorname{rank}(XZ-DX)\le 2r .
+\]
+{\cn 除至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $2r${\cn 个块外，各重行都是}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z_i${\cn 的左特征向量，特征值为零或一。两个特征空间交为零，故由不可分解性与张成性必有}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z_i=0${\cn 或}\hskip 0.11em plus 0.25em minus 0.1em\relax $I_b${\cn 。把异常块改为掩码的秩代价至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2br${\cn 。于是存在子集上的映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $\phi${\cn 满足}
+\begin{equation}\label{eq:masks}
+      \operatorname{rank}(TP_I-P_{\phi(I)}T)\le (1+2b)r=:L_0
+              \quad\text{for every }I.
+\end{equation}
+\paragraph{{\cn 所有掩码共用一个置换}}\label{par:mask-proof} {\cn 给出显式常数，以便在第}\ref{sec:cmp-neighbourhood}{\cn 节对更小误差使用同一论证。将子集等同于示性向量}\hskip 0.11em plus 0.25em minus 0.1em\relax $x\in\mathbb F_2^N${\cn 。以}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_H${\cn 记} Hamming {\cn 距离，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $|x|=d_H(x,0)${\cn ，以}\hskip 0.11em plus 0.25em minus 0.1em\relax $xy${\cn 记逐坐标乘法，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $e=L_0/b${\cn 。共轭掩码}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y_x=TP_xT^{-1}${\cn 严格满足加法及乘法恒等式。两个坐标掩码之差的秩为}\hskip 0.11em plus 0.25em minus 0.1em\relax $b${\cn 倍} Hamming {\cn 距离。故}
+\begin{align*}
+ d_H(\phi(x+y),\phi(x)+\phi(y))&\le3e,\\
+ d_H(\phi(xy),\phi(x)\phi(y))&\le3e,\qquad
+ \big||\phi(x)|-|x|\big|\le e .
+\end{align*}
+{\cn 第一界只需把三个掩码换成共轭。第二界中，输入乘积的秩代价至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2L_0${\cn ，由}\hskip 0.11em plus 0.25em minus 0.1em\relax $AB-CD=(A-C)B+C(B-D)${\cn 可见，替换输出的代价为}\hskip 0.11em plus 0.25em minus 0.1em\relax $L_0${\cn 。重量界使用}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\operatorname{rank}Y_x-\operatorname{rank}
+P_{\phi(x)}|\le L_0${\cn 。}
+
+{\cn 对每个输出位}\hskip 0.11em plus 0.25em minus 0.1em\relax $f${\cn ，置}\hskip 0.11em plus 0.25em minus 0.1em\relax $g=(-1)^f${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $\nu${\cn 为使}\hskip 0.11em plus 0.25em minus 0.1em\relax $f${\cn 不满足加法性的数对比例。均匀独立选取}\hskip 0.11em plus 0.25em minus 0.1em\relax $x,y${\cn ，并记}\hskip 0.11em plus 0.25em minus 0.1em\relax $\widehat g(w)=\mathbb E_x g(x)(-1)^{w\cdot x}${\cn ，由特征标正交性得}
+\[
+  1-2\nu=\mathbb E_{x,y}g(x)g(y)g(x+y)
+   =\sum_w\widehat g(w)^3
+   \le\max_w\widehat g(w)\sum_w\widehat g(w)^2
+   =\max_w\widehat g(w).
+\]
+{\cn 取到最大值的线性位与}\hskip 0.11em plus 0.25em minus 0.1em\relax $f${\cn 在至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $\nu${\cn 比例的输入上不符。以这种位逐行构造线性映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $L${\cn 。记}\hskip 0.11em plus 0.25em minus 0.1em\relax $a(x)=d_H(\phi(x),Lx)${\cn ，逐行累加失败概率得}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathbb E_x a(x)\le3e${\cn 。固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $x${\cn ，由线性及第一误差界有}
+\[
+ a(x)\le3e+a(x+y)+a(y),\qquad a(x)\le9e
+\]
+{\cn 这里对}\hskip 0.11em plus 0.25em minus 0.1em\relax $y${\cn 取了平均。再由第二估计得}
+\[
+ d_H(L(xy),(Lx)(Ly))\le a(xy)+3e+a(x)+a(y)\le30e.
+\]
+{\cn 支撑至少为二的奇偶行}\hskip 0.11em plus 0.25em minus 0.1em\relax $\ell${\cn 具有非零双线性缺陷}\hskip 0.11em plus 0.25em minus 0.1em\relax $\ell(xy)+\ell(x)\ell(y)${\cn ，在其支撑内取两个不同坐标向量即知。对至少一半的}\hskip 0.11em plus 0.25em minus 0.1em\relax $x${\cn ，所得关于}\hskip 0.11em plus 0.25em minus 0.1em\relax $y${\cn 的线性泛函非零，因而在一半的}\hskip 0.11em plus 0.25em minus 0.1em\relax $y${\cn 上为一。故这种行至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $4\cdot30e=120e${\cn 条。用零替换它们得到}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn ，每行或复制输入坐标或为零。此时}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_H(Gx,\phi(x))\le129e${\cn 对所有}\hskip 0.11em plus 0.25em minus 0.1em\relax $x${\cn 成立。}
+
+{\cn 用}\hskip 0.11em plus 0.25em minus 0.1em\relax $z${\cn 指示}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn 从未复制的输入坐标。由}\hskip 0.11em plus 0.25em minus 0.1em\relax $Gz=0${\cn 和重量界得}\hskip 0.11em plus 0.25em minus 0.1em\relax $|z|\le e+|\phi(z)|\le130e${\cn 。每个用过的坐标仅保留一份。其余输出槽数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $|z|${\cn ，将缺失坐标填入即得一个置换}\hskip 0.11em plus 0.25em minus 0.1em\relax $\pi${\cn ，与}\hskip 0.11em plus 0.25em minus 0.1em\relax $x${\cn 无关，满足}
+\begin{equation}\label{eq:mask-259}
+ d_H(\phi(x),x\circ\pi)\le129e+130e=259e\quad\text{for all }x.
+\end{equation}
+{\cn 还可精化。直接在}\hskip 0.11em plus 0.25em minus 0.1em\relax $L${\cn 中保留相同代表元。仅需改}\hskip 0.11em plus 0.25em minus 0.1em\relax $|z|${\cn 个槽，已含所有非单点奇偶行。得到}
+\begin{equation}\label{eq:mask-139}
+ d_H(\phi(x),x\circ\pi)\le9e+130e=139e\quad\text{for all }x.
+\end{equation}
+\paragraph{{\cn 恢复映射}} {\cn 在块指标上令}\hskip 0.11em plus 0.25em minus 0.1em\relax $P_\pi x=x\circ\pi${\cn 并置}\hskip 0.11em plus 0.25em minus 0.1em\relax $T_0=TP_\pi^{-1}${\cn 。结合}\eqref{eq:masks}{\cn 和}\eqref{eq:mask-259}{\cn ，}
+\[
+ \operatorname{rank}(TP_I-P_{\pi^{-1}(I)}T)
+       \le L_0+259be=260L_0 .
+\]
+{\cn 右乘}\hskip 0.11em plus 0.25em minus 0.1em\relax $P_\pi^{-1}${\cn 并改变}\hskip 0.11em plus 0.25em minus 0.1em\relax $I${\cn ，对}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{rank}(T_0P_J-P_JT_0)${\cn 得到同样的界，适用于每个掩码}\hskip 0.11em plus 0.25em minus 0.1em\relax $J${\cn 。列属于}\hskip 0.11em plus 0.25em minus 0.1em\relax $J${\cn 、行在}\hskip 0.11em plus 0.25em minus 0.1em\relax $J${\cn 外的矩形是该交换子的子矩阵。因此行列分属不交块集的矩形秩均至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $260L_0${\cn 。}
+
+{\cn 选最大可逆标量子式}\hskip 0.11em plus 0.25em minus 0.1em\relax $P=(T_0)_{R,C}${\cn ，要求与}\hskip 0.11em plus 0.25em minus 0.1em\relax $R${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $C${\cn 相交的块互不重叠。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $s${\cn 为其大小，}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn 为至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $2s${\cn 个与}\hskip 0.11em plus 0.25em minus 0.1em\relax $R${\cn 或}\hskip 0.11em plus 0.25em minus 0.1em\relax $C${\cn 相交的块组成的集合。置}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q=(T_0)_{:,C}P^{-1}(T_0)_{R,:}${\cn ，秩至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $s${\cn 。在}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn 外从不同块各取一行一列，添至}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 后由极大性得奇异子式。由消元，其行列式为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\det P${\cn 乘以}\hskip 0.11em plus 0.25em minus 0.1em\relax $T_0-Q${\cn 的对应元素，故该元素为零。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $s=0${\cn ，全部合格的单项为零，取}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q=0${\cn 即有同一结论。}
+
+{\cn 保留}\hskip 0.11em plus 0.25em minus 0.1em\relax $T_0-Q${\cn 在}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn 外的对角块，在}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn 内置零块，得块对角矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $B_0${\cn 。减去}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q${\cn 后余下误差的支撑位于接触}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn 的行列之并。先分离这些行，再分离余下的列，得}
+\begin{equation}\label{eq:schur-cost}
+ t_0=\operatorname{rank}(T_0-B_0)\le s+2b|E|\le(1+4b)s .
+\end{equation}
+{\cn 由}\hskip 0.11em plus 0.25em minus 0.1em\relax $T_0${\cn 可逆，}\hskip 0.11em plus 0.25em minus 0.1em\relax $T_0-B_0${\cn 在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\ker B_0${\cn 上单射，故奇异块至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $t_0${\cn 个。将它们换为恒等块得可逆块对角矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $B_1${\cn ，误差为}\hskip 0.11em plus 0.25em minus 0.1em\relax $t_1\le(1+b)t_0${\cn 。整块置换保持}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Omega${\cn ，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $T_0^{\mathsf T}\Omega T_0=\Omega${\cn 。展开差得}
+\[
+ \Omega-B_1^{\mathsf T}\Omega B_1
+ =(T_0-B_1)^{\mathsf T}\Omega T_0+
+ B_1^{\mathsf T}\Omega(T_0-B_1).
+\]
+{\cn 这个块对角缺陷的秩至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $2t_1${\cn 。将每个缺陷非零的块替换为恒等块，代价至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $2bt_1${\cn 。右侧恢复}\hskip 0.11em plus 0.25em minus 0.1em\relax $P_\pi${\cn 后，辛块映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn 满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{rank}(T-B)\le
+(1+2b)(1+b)(1+4b)\,260(1+2b)r${\cn 。将}\hskip 0.11em plus 0.25em minus 0.1em\relax $\delta_0${\cn 除以此固定因子即得所述指数。}
+\end{proof}
+
+\section{{\cn 恢复} Clifford {\cn 相位}}\label{sec:phases} {\cn 沿用}\hskip 0.11em plus 0.25em minus 0.1em\relax $A_N=A^{\otimes N}${\cn ，令}
+\[
+           R_N(U)=\operatorname{Tr}(A_N U\bar A_N U^\dagger),
+           \qquad H_2=\operatorname{Tr}(A^2).
+\]
+{\cn 首量为}\hskip 0.11em plus 0.25em minus 0.1em\relax $A_N^{1/2}U(\bar A_N)^{1/2}${\cn 的} Hilbert--Schmidt {\cn 范数平方。以}\hskip 0.11em plus 0.25em minus 0.1em\relax $T${\cn 记}\hskip 0.11em plus 0.25em minus 0.1em\relax $U${\cn 的辛矩阵。}\hskip 0.11em plus 0.25em minus 0.1em\relax $\bar A_N${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $A_N${\cn 的} Pauli {\cn 系数绝对值相同，因为逐项共轭至多改变各} Hermitian Pauli {\cn 的符号。由迹的张量分解，}\hskip 0.11em plus 0.25em minus 0.1em\relax $N${\cn 块上的归一化系数平方恰构成}\hskip 0.11em plus 0.25em minus 0.1em\relax $p_N${\cn 。将}\hskip 0.11em plus 0.25em minus 0.1em\relax $\bar A_N${\cn 按} Pauli {\cn 展开，作用}\hskip 0.11em plus 0.25em minus 0.1em\relax $U${\cn 并逐项取绝对值，得}
+\begin{equation}\label{eq:hellinger}
+ R_N(U)\le H_2^N \sum_x\sqrt{p_N(x)p_N(Tx)}.
+\end{equation}
+{\cn 这一步之后必须恢复相位。由引理}\ref{lem:rigidity}{\cn 选}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $r=\operatorname{rank}(T-B)${\cn 。把辛块提升为局部} Clifford{\cn ，再与块置换复合得}\hskip 0.11em plus 0.25em minus 0.1em\relax $U_0${\cn 。在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\ker(T-B)${\cn 上，剩余} Clifford {\cn 算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $V=U_0^\dagger U${\cn 保持每个} Pauli {\cn 至多相差符号。写}\hskip 0.11em plus 0.25em minus 0.1em\relax $V=\sum_z c_z W_z${\cn 。对固定标号}\hskip 0.11em plus 0.25em minus 0.1em\relax $x${\cn ，所有满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $c_z\ne0${\cn 的标号均给出同一符号}\hskip 0.11em plus 0.25em minus 0.1em\relax $(-1)^{[x,z]}${\cn ，只需用}\hskip 0.11em plus 0.25em minus 0.1em\relax $W_x${\cn 共轭并比较系数。固定一个这样的}\hskip 0.11em plus 0.25em minus 0.1em\relax $z_0${\cn ，则支撑包含于}\hskip 0.11em plus 0.25em minus 0.1em\relax $z_0+\ker(T-B)^\perp${\cn ，其基数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^r${\cn 。由酉性得}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum_z|c_z|^2=1${\cn ，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum_z|c_z|\le2^{r/2}${\cn 。}
+
+$\bar A${\cn 的} Clifford {\cn 轨道有限，因为} Pauli {\cn 的像只有有限种选法。对每个单块} Clifford {\cn 算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $C${\cn ，由条件} 3 {\cn 有}
+\[
+  2H_2-2R_1(C)=\|A-C\bar A C^\dagger\|_{\rm HS}^2>0
+\]
+{\cn 故有固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $c>0${\cn 使}\hskip 0.11em plus 0.25em minus 0.1em\relax $R_1(C)\le e^{-c}H_2${\cn 对所有}\hskip 0.11em plus 0.25em minus 0.1em\relax $C${\cn 成立。每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $U_0W_z${\cn 在相位意义下是局部} Clifford {\cn 之积与同一置换的复合。该置换固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $\bar A_N${\cn ，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $R_N(U_0W_z)\le e^{-cN}H_2^N${\cn 。平方前应用三角不等式，得}
+\[
+ R_N(U)\le 2^r e^{-cN}H_2^N.
+\]
+{\cn 结合}\eqref{eq:hellinger}{\cn 与引理}\ref{lem:rigidity}{\cn ，可得}\hskip 0.11em plus 0.25em minus 0.1em\relax $R_N(U)\le e^{-\eta N}H_2^N${\cn ，其中存在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\eta>0${\cn 。具体而言，若某量同时以}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{-\delta r}Y${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{Lr-cN}Y${\cn 为界，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y,L\ge0${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $\delta,c>0${\cn ，则其上界为}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{-\delta cN/(\delta+L)}Y${\cn 。先对}\hskip 0.11em plus 0.25em minus 0.1em\relax $L=\log 2${\cn 使用这一点。于是由}\eqref{eq:frozen}{\cn 与}\eqref{eq:belltrace}{\cn ，结合}\hskip 0.11em plus 0.25em minus 0.1em\relax $H_2=2^m M(A)^2${\cn 得到}
+\[
+      d_+(A_{2N})\le
+       \exp\{(2m\log 2)p-\eta N\}\,M(A)^{2N}.
+\]
+{\cn 再对}\eqref{eq:partial}{\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $\delta=-\log\lambda${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $L=2m\log2${\cn 用同一初等界。存在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\xi>0${\cn 使}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+(A_{2N})\le e^{-\xi N}M(A)^{2N}${\cn 对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $N${\cn 成立。稳定子之积仍是稳定子，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+(A_N)^2\le d_+(A_{2N})${\cn 。这就证明了命题}\ref{prop:loss}{\cn ，取}\hskip 0.11em plus 0.25em minus 0.1em\relax $\epsilon=\xi/2${\cn ，包括全部奇次幂和单份情形。}
+
+\section{{\cn 投影对}}\label{sec:pairs}
+\begin{theorem}\label{thm:pair} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 为秩}\hskip 0.11em plus 0.25em minus 0.1em\relax $r${\cn 的正交投影，所在空间维数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $D_0=2^m${\cn ，}\hskip 0.11em plus 0.25em minus 0.1em\relax $r>0${\cn ，并令}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho=P/r${\cn 。则}
+\[
+               d(\rho\otimes\bar\rho)\le\log(D_0/r).
+\]
+{\cn 当恒等码使}\hskip 0.11em plus 0.25em minus 0.1em\relax $M(P)${\cn 最大时等号成立。在命题}\ref{prop:loss}{\cn 的四个条件下有}\hskip 0.11em plus 0.25em minus 0.1em\relax $d(\rho)\ge\tfrac12\log(D_0/r)+\epsilon${\cn ，其中存在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\epsilon>0${\cn 。}
+\end{theorem}
+\begin{proof} {\cn 设自由参考}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega${\cn 的支撑包含}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 的支撑。在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega${\cn 的谱测度上用标量} Jensen {\cn 不等式得}\hskip 0.11em plus 0.25em minus 0.1em\relax $-\operatorname{Tr}\rho\log\omega\ge-\log\operatorname{Tr}(\rho\omega)${\cn 。因}\hskip 0.11em plus 0.25em minus 0.1em\relax $S(\rho)=\log r${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}(P\omega)\le d_+(P)${\cn ，得投影界}\hskip 0.11em plus 0.25em minus 0.1em\relax $R(\rho)\ge-\log d_+(P)${\cn 。支撑失效时广义不等式仍成立。用于张量幂并结合命题}\ref{prop:loss}{\cn 即得单态下界。由秩一码还有}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+\le M${\cn 。当}\hskip 0.11em plus 0.25em minus 0.1em\relax $M(P)^2=r/D_0${\cn 时，由}\hskip 0.11em plus 0.25em minus 0.1em\relax $M${\cn 的乘性与共轭不变性得配对下界}\hskip 0.11em plus 0.25em minus 0.1em\relax $\log(D_0/r)${\cn 。}
+
+{\cn 为证上界，取}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 的纯化，恰用}\hskip 0.11em plus 0.25em minus 0.1em\relax $r${\cn 个辅助列，即保留}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 像空间的一组标准正交基并除以}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sqrt r${\cn 。以}\hskip 0.11em plus 0.25em minus 0.1em\relax $D=D_0r${\cn 记有效联合维数。对各含}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 份拷贝的两组，取对应联合串相等这一约束的矩阵。将一侧的}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 个位置按}\hskip 0.11em plus 0.25em minus 0.1em\relax $\pi${\cn 置换，再在配对的物理和辅助寄存器上向量化。以}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z_\pi${\cn 记此未归一化向量。因比特块置换为} Clifford{\cn ，其物理部分是} Bell {\cn 稳定子乘以}\hskip 0.11em plus 0.25em minus 0.1em\relax $D_0^{k/2}${\cn ，辅助部分范数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $r^{k/2}${\cn ，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $a(Z_\pi)\le D^{k/2}${\cn 。由于物理和辅助块同时置换下的不变性，每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z_\pi${\cn 与}\hskip 0.11em plus 0.25em minus 0.1em\relax $X_k\otimes\bar X_k${\cn 的内积为一。}
+
+{\cn 取这些向量的相干算术平均}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn ，元素是联合串上置换矩阵的均值。不同占据类型（不同字母多重集）间的元素为零。若两串每个字母的计数相同，逐个匹配各字母出现的位置即可通过置换相连。故同型串之间的元素相等，各行和为一。该平均正是到对称张量空间的正交投影。基数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $u${\cn 的类型贡献}\hskip 0.11em plus 0.25em minus 0.1em\relax $u^2${\cn 个值为}\hskip 0.11em plus 0.25em minus 0.1em\relax $1/u${\cn 的元素，对范数平方贡献一。隔板法给出}
+\[
+            \|Z\|_{\rm HS}^2=L_k=\binom{D+k-1}{k}.
+\]
+{\cn 故}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z/\sqrt{L_k}${\cn 的代价平方至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $D^k/L_k${\cn ，重叠平方为}\hskip 0.11em plus 0.25em minus 0.1em\relax $1/L_k${\cn 。固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn ，由}\hskip 0.11em plus 0.25em minus 0.1em\relax $1\le L_k\le (kD)^{D-1}${\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\ge1${\cn 的界得}\hskip 0.11em plus 0.25em minus 0.1em\relax $k^{-1}\log L_k\to0${\cn 。重组拷贝保持行代价与重叠。因此在预算}\hskip 0.11em plus 0.25em minus 0.1em\relax $\log D${\cn 处指数为零。对配对纯化用定理}\ref{thm:threshold}{\cn 得}\hskip 0.11em plus 0.25em minus 0.1em\relax $d(\rho\otimes\bar\rho)\le\log(D_0r)-2\log r${\cn ，即所求。}
+\end{proof}
+
+\section{{\cn 七字投影}}\label{sec:seven} {\cn 按从左到右的比特顺序，令}
+\[
+ (\Gamma_1,\ldots,\Gamma_7)=(XII,YII,ZXI,ZYI,ZZX,ZZY,ZZZ),
+ \qquad a_i=\sqrt{(100+i)/728}.
+\]
+{\cn 记}\hskip 0.11em plus 0.25em minus 0.1em\relax $\gamma_i${\cn 为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Gamma_i${\cn 的二元标号，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $G_S=\sum_{i\in S}a_i\Gamma_i${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $P=(I+G_{[7]})/2${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho=P/4${\cn 。所有符号相对于}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y=iXZ${\cn 。比较第一处不同的非平凡字母即知辛积满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $[\gamma_i,\gamma_j]=1${\cn （当}\hskip 0.11em plus 0.25em minus 0.1em\relax $i\ne j${\cn 时）。七个标号之和为零。与全部标号正交的向量必为零，因为前两式消去首比特的两个坐标，随后两式消去第二比特的坐标，再两式消去第三比特的坐标。故这些标号张成六维空间。反对易性消去}\hskip 0.11em plus 0.25em minus 0.1em\relax $G_S^2=(\sum_{i\in S}a_i^2)I${\cn 中的交叉项。由}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum_i a_i^2=1${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}\Gamma_i=0${\cn 知}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 是秩四的} Hermitian {\cn 投影。}
+
+\paragraph{{\cn 严格码压缩}} {\cn 设码投影}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Pi${\cn 的非零标号空间为}\hskip 0.11em plus 0.25em minus 0.1em\relax $L${\cn ，秩为}\hskip 0.11em plus 0.25em minus 0.1em\relax $r${\cn 。若有校验与}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Gamma_i${\cn 反对易，则}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Pi\Gamma_i\Pi=0${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $S=\{i:\gamma_i\in L^\perp\}${\cn ，余下的字与}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Pi${\cn 对易，故}
+\[
+                 \Pi P\Pi=\tfrac12 (I+G_S)\Pi .
+\]
+{\cn 若}\hskip 0.11em plus 0.25em minus 0.1em\relax $\gamma_i\in L${\cn 对某个}\hskip 0.11em plus 0.25em minus 0.1em\relax $i${\cn 成立，则唯一幸存标号是}\hskip 0.11em plus 0.25em minus 0.1em\relax $\gamma_i${\cn ，且}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Gamma_i${\cn 在码上作用为符号。因此}
+\[
+ \frac{\|\Pi P\Pi\|_{\rm HS}^2}{r}\le (1+a_7)^2/4<1/2,
+\]
+{\cn 其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_7^2=107/728<4/25${\cn 。否则由带符号校验展开和} Pauli {\cn 正交性，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}(\Gamma_i\Pi)=0${\cn 对所有}\hskip 0.11em plus 0.25em minus 0.1em\relax $i${\cn 成立。七个标号张成全空间且}\hskip 0.11em plus 0.25em minus 0.1em\relax $L\ne0${\cn ，故至少一个标号被消去。因此}
+\[
+ \frac{\|\Pi P\Pi\|_{\rm HS}^2}{r}
+      =\frac{1+\sum_{i\in S}a_i^2}{4}<\frac12 .
+\]
+{\cn 恒等码给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $4/8=1/2${\cn 。上述论证无需估计逻辑空间内反对易族的最大大小。}
+
+\paragraph{{\cn 张量因子}} {\cn 与}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 对易的每个} Pauli {\cn 在共轭下保持支撑中的各} Pauli {\cn 字，因为它至多改变符号。其标号与所有}\hskip 0.11em plus 0.25em minus 0.1em\relax $\gamma_i${\cn 正交，故为标量。另有任意不同的非零支撑标号反对易。两性质均在} Clifford {\cn 共轭下保持。若沿非空分割有}\hskip 0.11em plus 0.25em minus 0.1em\relax $UPU^\dagger=B\otimes C${\cn ，两因子的迹之积为四，故均非零。两因子都不能是标量，否则中心化子将含非标量的局部} Pauli{\cn 。因此每个因子的} Pauli {\cn 展开均含非恒等项。各取一项并与另一侧的恒等项配对，所得两个对易项在乘积中均有非零系数，矛盾。}
+
+\paragraph{{\cn 复共轭}} {\cn 权重为正且严格递增。将}\hskip 0.11em plus 0.25em minus 0.1em\relax $\bar P${\cn 送到}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 的} Clifford {\cn 必须将}\hskip 0.11em plus 0.25em minus 0.1em\relax $\bar\Gamma_i${\cn 送到}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Gamma_i${\cn ，因为系数绝对值确定指标，而系数本身决定符号。按指定顺序，}
+\[
+ \Gamma_1\Gamma_2\Gamma_3\Gamma_4\Gamma_5\Gamma_6\Gamma_7=-iI.
+\]
+{\cn 事实上，前六个字每相邻一对在相应位置贡献}\hskip 0.11em plus 0.25em minus 0.1em\relax $iZ${\cn ，末字抵消三个}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 因子。逐项复共轭使有序乘积的标量反号，而酉共轭固定两个标量，故不可能有这种对应。}
+
+\paragraph{{\cn 特征标}} $P${\cn 的} Pauli {\cn 系数平方分布在零点质量为}\hskip 0.11em plus 0.25em minus 0.1em\relax $1/2${\cn ，另有质量}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_i^2/2${\cn 位于}\hskip 0.11em plus 0.25em minus 0.1em\relax $\gamma_i${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $v${\cn 记}\hskip 0.11em plus 0.25em minus 0.1em\relax $F(v)=\{i:[\gamma_i,v]=1\}${\cn 。由}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum_i\gamma_i=0${\cn 知其基数为偶数，当}\hskip 0.11em plus 0.25em minus 0.1em\relax $v\ne0${\cn 时非空。其} Fourier {\cn 系数为}
+\[
+                     \widehat p(v)=1-\sum_{i\in F(v)}a_i^2\ge0 .
+\]
+{\cn 边}\hskip 0.11em plus 0.25em minus 0.1em\relax $e_{ij}=\gamma_i+\gamma_j${\cn 在}\hskip 0.11em plus 0.25em minus 0.1em\relax $i\ne j${\cn 时有}\hskip 0.11em plus 0.25em minus 0.1em\relax $F(e_{ij})=\{i,j\}${\cn 。最小的两个权重给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $q=\widehat p(e_{12})=1-203/728${\cn ，所有边均满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $\widehat p(e_{ij})\ge 1-213/728>q^2${\cn 。边张成全空间，因为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum_j e_{ij}=\gamma_i${\cn 且}\hskip 0.11em plus 0.25em minus 0.1em\relax $e_{ii}=0${\cn 。若用两个交为零的子空间覆盖重特征标，则由}\hskip 0.11em plus 0.25em minus 0.1em\relax $e_{ij}+e_{jk}=e_{ik}${\cn ，每个三角形的三条边必在同一子空间。从一条固定边出发可知与任一端点相邻的边都在同侧，进而所有边都在该侧。此子空间为全空间，另一个为零，故不可分解。}
+
+{\cn 命题}\ref{prop:loss}{\cn 的四个条件已全部验证。特别地，秩一码都是真子码。它在}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 上的得分就是}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 的期望，由稳定子射线有限性得}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_+(P)<M(P)${\cn 。乘以}\hskip 0.11em plus 0.25em minus 0.1em\relax $1/4${\cn 保持严格不等式。对本节的}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho_*=\rho${\cn ，应用定理}\ref{thm:pair}{\cn ，取}\hskip 0.11em plus 0.25em minus 0.1em\relax $D_0=8${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $r=4${\cn ，即得}
+\[
+         d(\rho_*\otimes\bar\rho_*)=\log2<2d(\rho_*).
+\]
+{\cn 下节将这一严格不等式推广至整个邻域。}
+
+\section{{\cn 三比特上的一致开族}}\label{sec:cmp-neighbourhood} {\cn 回顾}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(T)=d_+(T)${\cn 为最大稳定子期望。先把一般混合态的配对上界与定理}\ref{thm:pair}{\cn 中投影所用的精确对称维数分开处理。}
+\begin{lemma}\label{lem:mixedpair} {\cn 对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 比特态}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn ，记}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_0=2^m${\cn ，则}
+\[
+ d(\rho\otimes\bar\rho)\le\log d_0-S(\rho),\qquad
+ R(\rho)\ge -\tfrac12 S(\rho)-\log h(\sqrt\rho).
+\]
+{\cn 特别地，若}\hskip 0.11em plus 0.25em minus 0.1em\relax $M(\sqrt\rho)=1/\sqrt{d_0}${\cn ，第一式取等。}
+\end{lemma}
+\begin{proof} {\cn 对角化}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho=U\operatorname{diag}(\lambda)U^\dagger${\cn ，取}\hskip 0.11em plus 0.25em minus 0.1em\relax $X=U\operatorname{diag}(\sqrt\lambda)${\cn ，使用}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_0${\cn 个辅助列，允许零列。固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $u>S(\rho)${\cn 。在}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 份拷贝的辅助寄存器上令}\hskip 0.11em plus 0.25em minus 0.1em\relax $F${\cn 恰保留概率至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{-ku}${\cn 的} Schmidt {\cn 串。秩至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{ku}${\cn ，对正概率应用大数定律知保留概率}\hskip 0.11em plus 0.25em minus 0.1em\relax $p_k${\cn 趋于一。该投影与一切辅助拷贝置换对易。因此物理和辅助对上的同时置换平均乘以}\hskip 0.11em plus 0.25em minus 0.1em\relax $I\otimes F${\cn 仍是投影}\hskip 0.11em plus 0.25em minus 0.1em\relax $G${\cn ，其秩满足}
+\[
+                 L_k\le\binom{d_0^2+k-1}{k}.
+\]
+{\cn 这个交空间的秩可能小于完整对称投影的秩。在向量}\hskip 0.11em plus 0.25em minus 0.1em\relax $X^{\otimes k}${\cn 上的期望为}\hskip 0.11em plus 0.25em minus 0.1em\relax $p_k${\cn 。对充分大的}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 有}\hskip 0.11em plus 0.25em minus 0.1em\relax $p_k\ge1/2${\cn ，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $L_k\ge1${\cn 。将}\hskip 0.11em plus 0.25em minus 0.1em\relax $G/\sqrt{L_k}${\cn 向量化并按定理}\ref{thm:pair}{\cn 重组。该单位测试与配对纯化的重叠为}\hskip 0.11em plus 0.25em minus 0.1em\relax $p_k/\sqrt{L_k}${\cn 。相干置换和中各物理因子是} Bell {\cn 稳定子乘以}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_0^{k/2}${\cn 。每个辅助置换矩阵限制到保留列后，}Hilbert--Schmidt {\cn 范数至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{ku/2}${\cn 。故行代价平方至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $d_0^ke^{ku}/L_k${\cn 。在预算}\hskip 0.11em plus 0.25em minus 0.1em\relax $\log d_0+u${\cn 下，损失以}\hskip 0.11em plus 0.25em minus 0.1em\relax $\log(4\binom{d_0^2+k-1}{k})${\cn 为界。固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho,u${\cn 时，每份损失趋于零。由阈值定理及配对边缘熵}\hskip 0.11em plus 0.25em minus 0.1em\relax $2S(\rho)${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $u\downarrow S(\rho)${\cn 即得首式。}
+
+{\cn 为证第二式，将测试}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sqrt\rho+\eta I${\cn 用于变分上界}\hskip 0.11em plus 0.25em minus 0.1em\relax $m_{\mathcal F}\le R${\cn 。对数期望至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $-S(\rho)/2${\cn ，因}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sqrt\rho${\cn 的核权重为零。其}\hskip 0.11em plus 0.25em minus 0.1em\relax $h${\cn 值为}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(\sqrt\rho)+\eta${\cn 。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $\eta\downarrow0${\cn 。将此论证用于配对的每个张量幂，结合}\hskip 0.11em plus 0.25em minus 0.1em\relax $h\le M${\cn 以及}\hskip 0.11em plus 0.25em minus 0.1em\relax $M${\cn 的乘性和共轭不变性，得}\hskip 0.11em plus 0.25em minus 0.1em\relax $d(\rho\otimes\bar\rho)\ge
+-S(\rho)-2\log M(\sqrt\rho)${\cn 。等号条件得证。}
+\end{proof}
+
+\begin{theorem}\label{thm:cmp-open} {\cn 对第}\ref{sec:seven}{\cn 节的七个字，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_i>0${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sum_i a_i^2=1${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $|728a_i^2-(100+i)|<1/32${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $1\le i\le7${\cn 。置}
+\[
+ P_a=\tfrac12(I+\textstyle\sum_i a_i\Gamma_i),\quad A_a=P_a/2,\quad
+ \epsilon_0=4\cdot10^{-20},\quad c_\rho=(\log 8-S(\rho))/2.
+\]
+{\cn 若}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|\sqrt\rho-A_a\|_{\rm HS}<10^{-4}${\cn 对某个这样的}\hskip 0.11em plus 0.25em minus 0.1em\relax $a${\cn 成立，则}
+\[
+ h((\sqrt\rho)^{\otimes k})\le8^{-k/2}e^{-\epsilon_0 k}\quad(k\ge1),
+ \qquad d(\rho)\ge c_\rho+\epsilon_0,\quad
+ d(\rho\otimes\bar\rho)=2c_\rho .
+\]
+{\cn 这族态在密度矩阵中相对开且含满秩态。在每个中心}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho=P_a/4${\cn ，配对值为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\log2${\cn 。}
+\end{theorem}
+{\cn 半径和}\hskip 0.11em plus 0.25em minus 0.1em\relax $\epsilon_0${\cn 均为显式充分界，未主张最优性。}
+\begin{proof} {\cn 记}\hskip 0.11em plus 0.25em minus 0.1em\relax $A=\sqrt\rho${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $\delta=10^{-4}${\cn 。由反对易性知}\hskip 0.11em plus 0.25em minus 0.1em\relax $P_a${\cn 是秩四投影，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $A_a${\cn 的} Hilbert--Schmidt {\cn 范数均为一。此处}\hskip 0.11em plus 0.25em minus 0.1em\relax $0.37<a_i<0.39${\cn 。}
+
+\paragraph{{\cn 局部损失}} {\cn 第}\ref{sec:seven}{\cn 节中真子码的两种情形均给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $A_a${\cn 相对恒等码的归一化压缩上界}
+\[
+ \max\{(1+0.39)/\sqrt2,\sqrt{1-0.37^2/2}\}\le0.9897.
+\]
+{\cn 压缩不增加} Hilbert--Schmidt {\cn 距离，故比值至多增加}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sqrt8\,\delta${\cn 。因此}\hskip 0.11em plus 0.25em minus 0.1em\relax $M(A)=1/\sqrt8${\cn ，且所有真子码的相对得分均低于}\hskip 0.11em plus 0.25em minus 0.1em\relax $\lambda=0.99${\cn 。}
+
+{\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $X=V A_a V^\dagger${\cn 的非平凡分割，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $V${\cn 为} Clifford{\cn ，支撑中必有一个} Pauli {\cn 在两侧均非恒等。否则两两反对易迫使所有非恒等项位于同侧，与张成性矛盾。在} Hilbert--Schmidt {\cn 标准正交} Pauli {\cn 坐标中，以此字的两个因子与两个恒等因子为指标，取}\hskip 0.11em plus 0.25em minus 0.1em\relax $2\times 2${\cn 子矩阵逐项求模，记结果为}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn 。两个单侧} Pauli {\cn 对易，故至少一个非对角元为零。对角元的模为}\hskip 0.11em plus 0.25em minus 0.1em\relax $1/\sqrt 2${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_i/\sqrt2${\cn ，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\det B|\ge 0.37/2${\cn 。对简单张量}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y${\cn ，相应矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $C${\cn 逐项取模后秩仍至多为一。选单位向量}\hskip 0.11em plus 0.25em minus 0.1em\relax $z${\cn 使}\hskip 0.11em plus 0.25em minus 0.1em\relax $Cz=0${\cn 。由} Cauchy--Schwarz{\cn 、}Bessel {\cn 不等式及反三角不等式，}
+\[
+ |\det B|=\|\operatorname{adj}(B)(B-C)z\|_2
+ \le \|B\|_{\mathrm F}\,\|B-C\|_{\mathrm F}
+ \le \|X\|_{\rm HS}\,\|X-Y\|_{\rm HS}.
+\]
+{\cn 对展平矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $F${\cn （源自}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn ）及单位向量}\hskip 0.11em plus 0.25em minus 0.1em\relax $v${\cn ，}\hskip 0.11em plus 0.25em minus 0.1em\relax $Fvv^\dagger${\cn 重排后为简单张量。故}\hskip 0.11em plus 0.25em minus 0.1em\relax $1-\|Fv\|_2^2=\|F-Fvv^\dagger\|_{\mathrm F}^2
+\ge 0.37^2/4${\cn 。扰动使算子范数的变化至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|A-A_a\|_{\rm HS}${\cn 。由此得}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sqrt{1-0.37^2/4}+10^{-4}<0.99${\cn ，排除每个这类分割的乘积结构。}
+
+\paragraph{{\cn 共轭与重特征标}} {\cn 对}\hskip 0.11em plus 0.25em minus 0.1em\relax $i\ne j${\cn ，窗口条件给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $728|a_i^2-a_j^2|>15/16${\cn 。因}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_i+a_j<0.78${\cn ，各数}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_i${\cn 的间距至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $g_*=(15/16)/(728\cdot0.78)${\cn 。}\hskip 0.11em plus 0.25em minus 0.1em\relax $A_a${\cn 在标准正交} Pauli {\cn 基中的非常数系数为}\hskip 0.11em plus 0.25em minus 0.1em\relax $a_i/\sqrt2${\cn ，故间距至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $g_*/\sqrt2${\cn 。支撑的非恒等置换至少移动两项，距离平方至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2(g_*/\sqrt2)^2=g_*^2${\cn 。改变支撑至少损失两个模大于}\hskip 0.11em plus 0.25em minus 0.1em\relax $0.37/\sqrt2${\cn 的元素，固定标号而改变符号的距离也超过}\hskip 0.11em plus 0.25em minus 0.1em\relax $g_*${\cn 。由第}\ref{sec:seven}{\cn 节的有序乘积知精确匹配不可能。先从距离扣除两端扰动再平方得}
+\[
+ \gamma:=\max_C\operatorname{Tr}(AC\bar A C^\dagger)
+       \le1-(g_*-2\delta)^2/2<1-10^{-6}.
+\]
+{\cn 二元标号}\hskip 0.11em plus 0.25em minus 0.1em\relax $v${\cn 处的偏差为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}(AW_vAW_v)${\cn ，非负，且由} Cauchy--Schwarz {\cn 不等式知与中心偏差相差至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $2\delta${\cn 。中心偏差为}\hskip 0.11em plus 0.25em minus 0.1em\relax $1-\sum_{i\in S}a_i^2${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $S${\cn 遍历偶数基数子集。故最大非平凡偏差}\hskip 0.11em plus 0.25em minus 0.1em\relax $q${\cn 满足}
+\[
+ 1-(203+1/16)/728-2\delta\le q\le1-(203-1/16)/728+2\delta .
+\]
+{\cn 各对的偏差至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $1-(213+1/16)/728-2\delta${\cn ，其余非平凡偏差至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $1-(410-1/8)/728+2\delta${\cn 。这} 21 {\cn 对恰是重特征标，余量为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Delta>9/50${\cn ，相对阈值}\hskip 0.11em plus 0.25em minus 0.1em\relax $q^2${\cn 计算。由三角形关系得张成性与不可分解性。以上允许扰动具有任意} Pauli {\cn 支撑。}
+
+\paragraph{Hellinger {\cn 论证的显式速率}} {\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $b=6${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $h_*=21${\cn ，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $q${\cn 为非平凡} Fourier {\cn 偏差的最大模，置}\hskip 0.11em plus 0.25em minus 0.1em\relax $c=\min_{v\in{\cal H}}|\widehat p(v)|${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Delta=c-q^2>9/50${\cn 。对来自同一重特征标的}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 条抽样行，用倒数权重的} Cauchy--Schwarz {\cn 测试。把特征标符号吸收进倾斜参数。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $t=\Delta/2${\cn ，亲和度平方至多为}
+\[
+ \left[(1+tq^2)\frac{1-tc}{1-t^2}\right]^k
+ \le (1-t^2)^k \le e^{-k\Delta^2/4}.
+\]
+{\cn 事实上}\hskip 0.11em plus 0.25em minus 0.1em\relax $(1+tq^2)(1-tc)=1-2t^2-t^2q^2c\le(1-t^2)^2${\cn 。对任意输入分割，将线性拟阵交定理用于拉回重行的两个限制。最大共同独立集大小等于某行分割下两侧错置秩之和。保留最大特征标类，再在两侧各从不同块抽取独立列。这些步骤在基数上至多损失因子}\hskip 0.11em plus 0.25em minus 0.1em\relax $h_* b^2${\cn 。故以}\hskip 0.11em plus 0.25em minus 0.1em\relax $L${\cn 记亲和度的负对数，则各分割的错置秩之和至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $8b^2h_*L/\Delta^2\le K_0 L${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $K_0=8b^2(h_*+4)/\Delta^2${\cn 。亲和度为零时指数上界自动成立。}
+
+{\cn 为得数值界，精化一般证明中的两个秩估计。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $X${\cn 为块对角重行字典，}\hskip 0.11em plus 0.25em minus 0.1em\relax $R${\cn 为逐块左逆，}\hskip 0.11em plus 0.25em minus 0.1em\relax $RX=I${\cn 。如引理}\ref{lem:rigidity}{\cn ，用}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y${\cn 记搬运后的掩码，}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 记字典行上所选对角掩码。误差}\hskip 0.11em plus 0.25em minus 0.1em\relax $F=XY-DX${\cn 秩至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $K_0 L${\cn 。置}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z=RDX${\cn 。则}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y-Z=RF${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $XZ-DX=(I-XR)F${\cn ，二者秩均至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $K_0 L${\cn 。在后者为零的块上，由字典不可分解性知对应块为标量。将其他块换为标量的代价至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $bK_0 L${\cn 。故每个搬运后的掩码与某位置掩码的秩距离至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $r=(1+b)K_0L${\cn 。}
+
+{\cn 以} Hamming {\cn 单位计令}\hskip 0.11em plus 0.25em minus 0.1em\relax $e=r/b${\cn 。在精化式}\eqref{eq:mask-139}{\cn 中用}\hskip 0.11em plus 0.25em minus 0.1em\relax $r${\cn 代替}\hskip 0.11em plus 0.25em minus 0.1em\relax $L_0${\cn 。具体地，三个平移后的加法误差给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $9e${\cn ，乘法误差至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $3e+3\cdot9e=30e${\cn ，至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $4\cdot30e=120e${\cn 行是非单点奇偶行。在缺失输入位的掩码上，线性像的重量至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $120e${\cn 。故原像输出重量至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $129e${\cn ，从而至多缺失}\hskip 0.11em plus 0.25em minus 0.1em\relax $130e${\cn 位。在线性映射中直接为每个已用坐标保留一份得}\hskip 0.11em plus 0.25em minus 0.1em\relax $9e+130e=139e${\cn 。秩代价为}\hskip 0.11em plus 0.25em minus 0.1em\relax $139be=139r${\cn 。再计入原误差}\hskip 0.11em plus 0.25em minus 0.1em\relax $r${\cn 得}\hskip 0.11em plus 0.25em minus 0.1em\relax $140r${\cn ，以}\hskip 0.11em plus 0.25em minus 0.1em\relax $150r${\cn 为界。除去置换后，}\eqref{eq:schur-cost}{\cn 给出块对角逼近}\hskip 0.11em plus 0.25em minus 0.1em\relax $B_0${\cn ，满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $t_0=\operatorname{rank}(T_0-B_0)\le (1+4b)150r${\cn 。}
+
+{\cn 可以先修复各块再使其可逆。整体缺陷}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Omega-B_0^{\mathsf T}\Omega B_0${\cn 为块对角，秩至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $2t_0${\cn ，这里用了引理}\ref{lem:rigidity}{\cn 中的两项展开。对块}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 令}\hskip 0.11em plus 0.25em minus 0.1em\relax $U=\ker(\mathsf J-D^{\mathsf T}\mathsf J D)${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $x\in U${\cn 及每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $y${\cn 均有}\hskip 0.11em plus 0.25em minus 0.1em\relax $[Dx,Dy]=[x,y]${\cn 。因此由非退化性知}\hskip 0.11em plus 0.25em minus 0.1em\relax $D|_U${\cn 为保形单射，即使在}\hskip 0.11em plus 0.25em minus 0.1em\relax $U${\cn 上的限制形式退化也如此。由第}\ref{sec:normal}{\cn 节的延拓论证，存在辛块与}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 在}\hskip 0.11em plus 0.25em minus 0.1em\relax $U${\cn 上一致。它与}\hskip 0.11em plus 0.25em minus 0.1em\relax $D${\cn 之差秩至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{codim}U${\cn 。逐块求和至多再加}\hskip 0.11em plus 0.25em minus 0.1em\relax $2t_0${\cn ，故修复误差至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $3t_0${\cn 。恢复置换不改变秩。所得界为}\hskip 0.11em plus 0.25em minus 0.1em\relax $K_1 L${\cn ，其中}
+\[
+ K_1=3\cdot150(1+4b)(1+b)K_0
+       <17\,500\,000\,000 .
+\]
+{\cn 代入}\hskip 0.11em plus 0.25em minus 0.1em\relax $b=6${\cn 、}\hskip 0.11em plus 0.25em minus 0.1em\relax $h_*=21${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Delta=9/50${\cn ，数值比较中取等。严格性来自}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Delta>9/50${\cn 。最大值}\hskip 0.11em plus 0.25em minus 0.1em\relax $\gamma${\cn 为正。否则}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sqrt A\,C\sqrt{\bar A}=0${\cn 对一切} Clifford {\cn 算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $C${\cn 成立，因为其} Hilbert--Schmidt {\cn 范数平方是相应的迹。}Pauli {\cn 张成全部矩阵，测试矩阵单位会迫使某个因子为零。}
+
+{\cn 对每侧}\hskip 0.11em plus 0.25em minus 0.1em\relax $N${\cn 块的完整} Bell {\cn 分割，以}\hskip 0.11em plus 0.25em minus 0.1em\relax $s${\cn 记秩误差。用}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}(A^2)^N=1${\cn 归一化重叠。亲和度界和固定标号界为}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{-s/K_1}${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^s\gamma^N${\cn 。二者最小值至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{-uN}${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $u=-\log\gamma/(1+K_1\log 2)${\cn 。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $2N${\cn 块，}\hskip 0.11em plus 0.25em minus 0.1em\relax $p${\cn 次部分下降给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $\lambda^p${\cn ，平衡} Bell {\cn 分割给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $2^{6p}e^{-uN}${\cn ，均相对于}\hskip 0.11em plus 0.25em minus 0.1em\relax $M(A)^{2N}${\cn 。两个指数在}\hskip 0.11em plus 0.25em minus 0.1em\relax $p=uN/(6\log 2-\log\lambda)${\cn 相等，向任一侧移动较小的界都只能减小。取}\hskip 0.11em plus 0.25em minus 0.1em\relax $N=k${\cn 应用偶次估计并使用}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(A^{\otimes k})^2\le h(A^{\otimes 2k})${\cn 。对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $k\ge1${\cn 得到}
+\[
+ \frac{-\log(h(A^{\otimes k})/M(A)^k)}{k}
+ \ge \frac{-\log\gamma}{2(1+K_1\log 2)(1+6\log 2/(-\log\lambda))}.
+\]
+{\cn 这里由计算基测试得}\hskip 0.11em plus 0.25em minus 0.1em\relax $h(A^{\otimes k})>0${\cn 。由}\hskip 0.11em plus 0.25em minus 0.1em\relax $-\log\lambda>1/100${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $\log 2<1${\cn ，右端超过与态无关的常数}
+\[
+ \frac{10^{-6}}{2(1+17\,500\,000\,000\log 2)\,601}
+ >\frac{10^{-6}}{2(1+17\,500\,000\,000)\,601}>\epsilon_0.
+\]
+\paragraph{{\cn 熵与秩}} {\cn 将引理}\ref{lem:mixedpair}{\cn 的平方根测试用于每个张量幂得}\hskip 0.11em plus 0.25em minus 0.1em\relax $R(\rho^{\otimes k})\ge-k S(\rho)/2-\log h(A^{\otimes k})${\cn 。幂界证明}\hskip 0.11em plus 0.25em minus 0.1em\relax $d(\rho)\ge c_\rho+\epsilon_0${\cn ，而}\hskip 0.11em plus 0.25em minus 0.1em\relax $M(A)=1/\sqrt8${\cn 由同一引理给出配对等式。中心处}\hskip 0.11em plus 0.25em minus 0.1em\relax $S(\rho)=\log4${\cn 。这给出至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2\epsilon_0${\cn 的一致缺口，包含秩改变之处。正平方根连续，故此族相对开。特别地，由} Powers--St{\o}rmer {\cn 不等式，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|\rho-P_a/4\|_1<10^{-8}${\cn 即充分。对}\hskip 0.11em plus 0.25em minus 0.1em\relax $0<t<10^{-8}${\cn ，态}\hskip 0.11em plus 0.25em minus 0.1em\relax $(1-t)P_a/4+tI/8${\cn 秩为八，其平方根到}\hskip 0.11em plus 0.25em minus 0.1em\relax $A_a${\cn 的距离平方为}\hskip 0.11em plus 0.25em minus 0.1em\relax $2-2\sqrt{1-t/2}\le t${\cn 。}
+\end{proof}
+{\cn 定理}\ref{thm:cmp-local}{\cn 、}\ref{thm:cmp-open}{\cn 及推论}\ref{cor:cmp-pair}{\cn 共同证明定理}\ref{thm:main}{\cn 。三比特上的失效已出现在两个满秩态的乘积上。}
+
+\section{{\cn 指数强逆定理}}\label{sec:conversion} {\cn 对次归一化正算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $\zeta${\cn 与归一化目标}\hskip 0.11em plus 0.25em minus 0.1em\relax $\tau${\cn ，定义整个目标寄存器上的联合得分}
+\[
+             \mathcal J(\zeta,\tau)=\|\sqrt{\zeta}\sqrt{\tau}\|_1^2 .
+\]
+{\cn 若}\hskip 0.11em plus 0.25em minus 0.1em\relax $\zeta=p\nu${\cn 且}\hskip 0.11em plus 0.25em minus 0.1em\relax $\nu${\cn 已归一化，则得分是}\hskip 0.11em plus 0.25em minus 0.1em\relax $p${\cn 乘以保真度平方。在}\hskip 0.11em plus 0.25em minus 0.1em\relax $p=0${\cn 处得分为零。以}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal J${\cn 记得分，保留}\hskip 0.11em plus 0.25em minus 0.1em\relax $J_\theta${\cn 表示插值范数。}
+
+{\cn 成功映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda${\cn 完全正且迹不增。普通保持性指}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda${\cn 将自由态生成的锥映入相应输出锥。完全保持性要求}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda\otimes\operatorname{id}${\cn 在每个有限辅助比特寄存器上都满足上述条件。该条件施加于成功映射本身。信道层面公理类与操作类的差别见文献}\cite{channels}{\cn 。}
+
+\begin{theorem}\label{thm:conversion} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho,\tau${\cn 为固定有限态，}\hskip 0.11em plus 0.25em minus 0.1em\relax $d(\tau)>0${\cn 且}\hskip 0.11em plus 0.25em minus 0.1em\relax $a>0${\cn 。普通保持性下假设}\hskip 0.11em plus 0.25em minus 0.1em\relax $a\,d(\tau)>d(\rho)${\cn 。完全保持性下只需}
+\[
+                        (1+a)d(\tau)>d(\rho\otimes\tau).
+\]
+{\cn 两种情形均存在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\kappa>0${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $n_0${\cn ，使得对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $n\ge n_0${\cn 、每个整数}\hskip 0.11em plus 0.25em minus 0.1em\relax $m\ge an${\cn 及指定类的每个成功映射均有}
+\[
+     \mathcal J\bigl(\Lambda(\rho^{\otimes n}),\tau^{\otimes m}\bigr)
+                \le e^{-\kappa n}.
+\]
+\end{theorem}
+\paragraph{{\cn 由自由参考支配的逼近}} {\cn 对每个}\hskip 0.11em plus 0.25em minus 0.1em\relax $\delta>0${\cn 存在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\gamma>0${\cn ，且对充分大的}\hskip 0.11em plus 0.25em minus 0.1em\relax $n${\cn ，存在自由态}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega_n${\cn 和次归一化正算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $X_n${\cn 满足}
+\begin{equation}\label{eq:domination}
+ \|X_n-\rho^{\otimes n}\|_1\le e^{-\gamma n},\qquad
+ X_n\preceq e^{n(d(\rho)+\delta)}\omega_n .
+\end{equation}
+{\cn 事实上，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $A=\rho^{\otimes n}${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $\eta=\delta/2${\cn 。取谱投影}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn ，对应}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 中至多为}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{-n(S(\rho)-\eta)}${\cn 的特征值。由随机变量}\hskip 0.11em plus 0.25em minus 0.1em\relax $-\log\lambda${\cn 在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 谱分布下的独立拷贝的下尾界，舍弃概率指数小。零特征值概率为零。另将定理}\ref{thm:threshold}{\cn 中的正向截断用于}\hskip 0.11em plus 0.25em minus 0.1em\relax $S(\rho)+d(\rho)+\eta${\cn ，得}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q\preceq e^{n(S(\rho)+d(\rho)+\eta)}\omega_n${\cn 且在}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 下失败概率指数小。取}\hskip 0.11em plus 0.25em minus 0.1em\relax $X_n=QPAPQ${\cn 。由界}\hskip 0.11em plus 0.25em minus 0.1em\relax $PAP\preceq e^{-n(S(\rho)-\eta)}I${\cn 即得支配关系。}
+
+{\cn 对投影}\hskip 0.11em plus 0.25em minus 0.1em\relax $E${\cn ，估计}\hskip 0.11em plus 0.25em minus 0.1em\relax $\|EAE-A\|_1\le2\sqrt{1-\operatorname{Tr}(EA)}${\cn 可将差拆为含}\hskip 0.11em plus 0.25em minus 0.1em\relax $\sqrt A${\cn 因子的两项并用迹范数的} Cauchy--Schwarz {\cn 不等式得到。分别对}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q${\cn 在}\hskip 0.11em plus 0.25em minus 0.1em\relax $A${\cn 上使用该估计，首个差利用}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z\mapsto QZQ${\cn 的迹范数收缩性。无须}\hskip 0.11em plus 0.25em minus 0.1em\relax $P${\cn 与}\hskip 0.11em plus 0.25em minus 0.1em\relax $Q${\cn 对易。}
+
+\paragraph{{\cn 对目标侧参考一致的界}} {\cn 对任意}\hskip 0.11em plus 0.25em minus 0.1em\relax $L<d(\tau)${\cn ，我们断言随}\hskip 0.11em plus 0.25em minus 0.1em\relax $m${\cn 增大，}\hskip 0.11em plus 0.25em minus 0.1em\relax $\mathcal J(\zeta,\tau^{\otimes m})${\cn 在以下范围内一致指数衰减}
+\[
+      0\preceq\zeta\preceq e^{mL}\sigma,\qquad
+      \operatorname{Tr}\zeta\le1,\qquad \sigma\in\mathcal F .
+\]
+{\cn 当}\hskip 0.11em plus 0.25em minus 0.1em\relax $L<0${\cn 时仅用迹界即可。否则固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $u>S(\tau)${\cn 使}\hskip 0.11em plus 0.25em minus 0.1em\relax $u+L<S(\tau)+d(\tau)${\cn 。记}\hskip 0.11em plus 0.25em minus 0.1em\relax $X=\sqrt\tau${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $X_m=(\sqrt\tau)^{\otimes m}${\cn 。由极分解，存在纯化矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $Z${\cn 满足}\hskip 0.11em plus 0.25em minus 0.1em\relax $ZZ^\dagger=\zeta${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $|\langle X_m,Z\rangle|^2=\mathcal J(\zeta,\tau^{\otimes m})${\cn 。在列寄存器上取谱投影}\hskip 0.11em plus 0.25em minus 0.1em\relax $T${\cn ，对应}\hskip 0.11em plus 0.25em minus 0.1em\relax $X_m^\dagger X_m${\cn 中至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{-mu}${\cn 的特征值。则}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{rank}T\le e^{mu}${\cn ，且由谱上尾界知}\hskip 0.11em plus 0.25em minus 0.1em\relax $H(X_m(I-T))${\cn 指数小。令}\hskip 0.11em plus 0.25em minus 0.1em\relax $W=ZT${\cn 。有}\hskip 0.11em plus 0.25em minus 0.1em\relax $H(W)\le1${\cn 及}
+\[
+ |\langle X_m,Z\rangle|\le|\langle W,X_m\rangle|+H(X_m(I-T)).
+\]
+{\cn 对任意测试矩阵}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn ，}
+\begin{align*}
+ |\langle W,B\rangle|^2
+ &\le \|T\|_{\rm HS}^2\,\|Z^\dagger B\|_{\rm HS}^2\\
+ &\le e^{m(u+L)}\operatorname{Tr}(B^\dagger\sigma B)
+ \le e^{m(u+L)}D(B)^2 .
+\end{align*}
+{\cn 因此行代价至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $a(W)^2\le e^{m(u+L)}${\cn 。因子}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{mu}${\cn 来自列秩，计入了混合目标的普通熵。}
+
+{\cn 为应用单位测试指数，取}\hskip 0.11em plus 0.25em minus 0.1em\relax $R${\cn 严格介于}\hskip 0.11em plus 0.25em minus 0.1em\relax $u+L${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $c_X=S(\tau)+d(\tau)${\cn 之间。选}\hskip 0.11em plus 0.25em minus 0.1em\relax $0<q<\min\{R-u-L,E_X(R)\}${\cn 。若与}\hskip 0.11em plus 0.25em minus 0.1em\relax $W${\cn 的重叠平方超过}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{-qm}${\cn ，则也有}\hskip 0.11em plus 0.25em minus 0.1em\relax $H(W)^2>e^{-qm}${\cn 。归一化即得预算至多}\hskip 0.11em plus 0.25em minus 0.1em\relax $mR${\cn 且每份损失低于}\hskip 0.11em plus 0.25em minus 0.1em\relax $q${\cn 的单位测试，与}\hskip 0.11em plus 0.25em minus 0.1em\relax $E_X(R)${\cn 的下确界公式矛盾。断言得证。同一迹论证还覆盖}\hskip 0.11em plus 0.25em minus 0.1em\relax $d(\tau)=0${\cn ，只要}\hskip 0.11em plus 0.25em minus 0.1em\relax $L<d(\tau)${\cn 。}
+
+\paragraph{{\cn 定理}\ref{thm:conversion}{\cn 的证明}} {\cn 普通情形取}\hskip 0.11em plus 0.25em minus 0.1em\relax $\delta>0${\cn 使}\hskip 0.11em plus 0.25em minus 0.1em\relax $L=(d(\rho)+\delta)/a<d(\tau)${\cn 。对}\eqref{eq:domination}{\cn 应用映射。自由输出}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda(\omega_n)${\cn 为自由态乘以}\hskip 0.11em plus 0.25em minus 0.1em\relax $[0,1]${\cn 中的标量，故}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda(X_n)${\cn 受}\hskip 0.11em plus 0.25em minus 0.1em\relax $e^{mL}${\cn 倍的归一化自由态支配，标量为零亦然。前述界给出关于}\hskip 0.11em plus 0.25em minus 0.1em\relax $m\ge an${\cn 的一致指数衰减。对次归一化正算子}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y,Y'${\cn 及归一化的}\hskip 0.11em plus 0.25em minus 0.1em\relax $\omega${\cn 有}
+\[
+ \left|\sqrt{\mathcal J(Y,\omega)}-\sqrt{\mathcal J(Y',\omega)}\right|
+     \le\|\sqrt Y-\sqrt{Y'}\|_{\rm HS}\le \sqrt{\|Y-Y'\|_1}.
+\]
+{\cn 最后一步为} Powers--St{\o}rmer {\cn 估计。可直接将}\hskip 0.11em plus 0.25em minus 0.1em\relax $Y-Y'${\cn 与}\hskip 0.11em plus 0.25em minus 0.1em\relax $B=\sqrt Y-\sqrt{Y'}${\cn 的符号算子配对。迹配对为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}|B|(\sqrt Y+\sqrt{Y'})${\cn ，至少为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\operatorname{Tr}B^2${\cn ，只需分开}\hskip 0.11em plus 0.25em minus 0.1em\relax $B${\cn 的正负谱空间。将} Hermitian {\cn 输入拆成正负两部分即得收缩性。因此}\eqref{eq:domination}{\cn 中指数小的输入误差保持一致结论。}
+
+{\cn 完全情形下，附加}\hskip 0.11em plus 0.25em minus 0.1em\relax $n${\cn 份不受操作的}\hskip 0.11em plus 0.25em minus 0.1em\relax $\tau${\cn ，并施加}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda\otimes\operatorname{id}${\cn 。重组后即得作用于}\hskip 0.11em plus 0.25em minus 0.1em\relax $(\rho\otimes\tau)^{\otimes n}${\cn 的普通保持成功映射，目标为}\hskip 0.11em plus 0.25em minus 0.1em\relax $\tau^{\otimes(m+n)}${\cn 。额外寄存器对乘积保真度的贡献恰为一。以速率}\hskip 0.11em plus 0.25em minus 0.1em\relax $1+a${\cn 使用普通情形即得第二结论。这里检验的是同一协议，协议无法访问额外寄存器。}\hfill$\square$
+
+\paragraph{{\cn 一般共轭对界}} {\cn 设}\hskip 0.11em plus 0.25em minus 0.1em\relax $d(\rho\otimes\bar\rho)=2c${\cn 和}\hskip 0.11em plus 0.25em minus 0.1em\relax $d(\rho)=c+b${\cn ，其中}\hskip 0.11em plus 0.25em minus 0.1em\relax $b>0${\cn 。一般有}\hskip 0.11em plus 0.25em minus 0.1em\relax $d(\rho)\le d(\rho\otimes\tau)${\cn ，适用于任意态}\hskip 0.11em plus 0.25em minus 0.1em\relax $\tau${\cn 。否则对从}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho\otimes\tau${\cn 到}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 的转换以速率一使用普通逆定理。重组各份并丢弃第二寄存器便得到保持自由锥的信道，在每个长度联合得分均为一，矛盾。于是}\hskip 0.11em plus 0.25em minus 0.1em\relax $b\le c${\cn 且}\hskip 0.11em plus 0.25em minus 0.1em\relax $(c-b)/(c+b)\in[0,1)${\cn 。共轭保持自由字典和散度，故两个单系统的值相同，配对的两种顺序也同值。对严格大于}\hskip 0.11em plus 0.25em minus 0.1em\relax $(c-b)/(c+b)${\cn 的每个速率，完全保持情形的逆定理双向适用。}
+
+\begin{corollary}\label{cor:explicit} {\cn 对态}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn （见第}\ref{sec:seven}{\cn 节），在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\rho${\cn 与}\hskip 0.11em plus 0.25em minus 0.1em\relax $\bar\rho${\cn 之间任一方向的完全保持成功映射，在高于下式的每个固定正速率处，联合得分指数小}
+\[
+             \frac{\log2-d(\rho)}{d(\rho)}\ \in\ [0,1).
+\]
+\end{corollary}
+\begin{proof} {\cn 在一般界中取}\hskip 0.11em plus 0.25em minus 0.1em\relax $c=(\log 2)/2${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $b=d(\rho)-c${\cn 。第}\ref{sec:seven}{\cn 节给出精确配对值和}\hskip 0.11em plus 0.25em minus 0.1em\relax $b>0${\cn 。}
+\end{proof}
+{\cn 这是可达速率的上界。阈值处的情形及其下的最优速率仍未确定。联合得分指数衰减未必意味着成功概率和条件保真度分别有指数界。}
+
+\begin{corollary}\label{cor:rates-open} {\cn 对定理}\ref{thm:cmp-open}{\cn 中每个固定态，令}\hskip 0.11em plus 0.25em minus 0.1em\relax $b_\rho=d(\rho)-c_\rho${\cn 。则}
+\[
+ \epsilon_0\le b_\rho\le c_\rho,\qquad
+ 0\le\frac{c_\rho-b_\rho}{c_\rho+b_\rho}
+ \le\frac{c_\rho-\epsilon_0}{c_\rho+\epsilon_0}
+ \le\frac{(\log8)/2-\epsilon_0}{(\log8)/2+\epsilon_0}<1 .
+\]
+{\cn 任取严格大于第一个分式的固定}\hskip 0.11em plus 0.25em minus 0.1em\relax $a${\cn ，存在}\hskip 0.11em plus 0.25em minus 0.1em\relax $\kappa>0${\cn 及}\hskip 0.11em plus 0.25em minus 0.1em\relax $n_0${\cn ，使得当}\hskip 0.11em plus 0.25em minus 0.1em\relax $n\ge n_0${\cn 且}\hskip 0.11em plus 0.25em minus 0.1em\relax $m\ge an${\cn 时，每个完全保持自由锥的成功映射}\hskip 0.11em plus 0.25em minus 0.1em\relax $\Lambda${\cn 满足}
+\[
+ \begin{aligned}
+ \mathcal J(\Lambda(\rho^{\otimes n}),\bar\rho^{\otimes m})&\le e^{-\kappa n},\\
+ \mathcal J(\Lambda(\bar\rho^{\otimes n}),\rho^{\otimes m})&\le e^{-\kappa n}.
+ \end{aligned}
+\]
+\end{corollary}
+\begin{proof} {\cn 定理}\ref{thm:cmp-open}{\cn 给出}\hskip 0.11em plus 0.25em minus 0.1em\relax $b_\rho${\cn 的下界。一般共轭对论证给出上界及两个逆定理。两方向取较小指数和较大起始长度。分式排序成立，因为}\hskip 0.11em plus 0.25em minus 0.1em\relax $(c-b)/(c+b)${\cn 随}\hskip 0.11em plus 0.25em minus 0.1em\relax $c${\cn 增加而增加，随}\hskip 0.11em plus 0.25em minus 0.1em\relax $b${\cn 增加而减小（当}\hskip 0.11em plus 0.25em minus 0.1em\relax $c,b>0${\cn 时），且}\hskip 0.11em plus 0.25em minus 0.1em\relax $S(\rho)\ge0${\cn 。}
+\end{proof}
+{\cn 最后的分式给出全族通用的充分速率界。指数和起始长度可以依赖所选态和速率。阈值等号情形仍未解决。对这些共轭对，仅有普通锥保持性时得到条件}\hskip 0.11em plus 0.25em minus 0.1em\relax $a>1${\cn ，见定理}\ref{thm:conversion}{\cn 。}
+
+\clearpage\appendix
+\section{{\cn 形式证明指南}}\label{sec:formal} {\cn 证明使用命名空间} \texttt{QuantumPhase3.Entropy} {\cn 和} \texttt{QuantumPhase3.CMP}{\cn 。每个寄存器按比特串编号。}\texttt{Common.hsNorm} {\cn 表示矩形矩阵各元素的欧氏范数。旧配对} \texttt{QuantumLayer.hs} {\cn 将迹除以物理维数，}\texttt{Entropy.pair} {\cn 则取未归一化迹。含}\hskip 0.11em plus 0.25em minus 0.1em\relax $k${\cn 份拷贝的纯化起初使用辅助指标元组，必要时由重排引理把元组与相应列寄存器等同。}
+
+{\cn 前两表列出所选声明。第一组由} \texttt{QuantumPhase3.Entropy.AboveThreshold} {\cn 导入。第二组涵盖相关输入、支撑重数和一致开族。第二表数学内容的汇总导入为} \texttt{QuantumPhase3.CMP}{\cn 。验收根} \texttt{QL3Audit.CMP} {\cn 还导入早先的共用结果。}
+
+\smallskip\begingroup\small\renewcommand{\arraystretch}{1.11}\noindent \begin{tabular}{@{}p{.42\linewidth}p{.54\linewidth}@{}}
+\hline
+Result & Declaration under \texttt{Entropy}\\
+\hline
+Positive products & \texttt{small\_factor\_product}\\
+Physical cost and support & \texttt{atom\_attained}, \texttt{extended\_minimum}\\
+Strip duality & \texttt{Strip.duality\_sup}, \texttt{Strip.restore\_primal}\\
+Finite loss and products & \texttt{Strip.finite\_comparison}, \texttt{Strip.J\_product}\\
+Optimal tests and penalties & \texttt{optimal\_score}, \texttt{finite\_charge\_duality}\\
+Copy limits & \texttt{score\_limit}, \texttt{hRate\_limit\_closed}\\
+Allocation and threshold & \texttt{budget\_allocation}, \texttt{threshold\_spec}\\
+Strictly above or below & \texttt{above\_threshold}, \texttt{below\_threshold}\\
+Single-block formula & \texttt{small\_formula\_closed}\\
+Product additivity (budget route) & \texttt{strong\_additivity}, \texttt{iterated\_additivity}\\
+Uniform deletion and Bell cut & \texttt{Defect.every\_order}, \texttt{Defect.bell\_cut}\\
+Character and signed bounds & \texttt{Defect.Criteria.rigidity}, \texttt{Defect.uniform\_raw}\\
+All-power loss & \texttt{Defect.proposition\_three\_original}\\
+Projector pairs & \texttt{projector\_pair\_value}, \texttt{individual\_gap}\\
+Product boundary, fixed example & \texttt{Seven.strict\_pair}, \texttt{sharp\_boundary}\\
+Strong converses & \texttt{ordinary\_converse}, \texttt{complete\_converse}\\
+Two conversion directions & \texttt{Seven.all\_above\_bound}\\
+\hline
+\end{tabular}
+\endgroup\par\medskip
+{\cn 共享命名空间} \texttt{QuantumPhase3.Common} {\cn 提供带符号码正规形、谱和信道演算以及秩估计。特别地，}\texttt{Code.bipartite} {\cn 给出}\eqref{eq:encoding}{\cn 的布局，}\texttt{compression\_bound} {\cn 给出}\eqref{eq:residual}{\cn 的剩余界。引理}\ref{lem:rigidity}{\cn 中的二元估计是} \texttt{BlockLaw.symplectic\_affinity}{\cn 。命题}\ref{prop:loss}{\cn 的假设封装为} \texttt{Defect.Criteria}{\cn 。定理} \texttt{Defect.seven\_criteria} {\cn 为所指定的七个字证明这些假设。}
+
+{\cn 证明中的两个极限用途各异。预算计算先固定插值参数并取多拷贝极限，再优化参数。边缘态计算先在固定维度取端点斜率，再转至层级。对称投影的结果也有两种形式。归一化投影的有效纯化给出精确对称维数。一般混合态另用一个} Schmidt {\cn 投影，只需交空间的秩上界。}
+
+\clearpage\noindent\textbf{{\cn 相关输入与开族}}{\cn 　这里使用命名空间} \texttt{QuantumPhase3.CMP}{\cn 。形式化中的任意列类型代表任意固定有限的纯化宽度。}
+\par\smallskip\begingroup\small\renewcommand{\arraystretch}{1.11}\noindent \begin{tabular}{@{}p{.42\linewidth}p{.54\linewidth}@{}}
+\hline
+Result & Declaration under \texttt{CMP}\\
+\hline
+Positive polar duality & \texttt{g\_minimum}, \texttt{g\_attained}\\
+Amplification & \texttt{b\_greatest}, \texttt{b\_amplified\_greatest}\\
+Product preparation & \texttt{Rays.Bell.dictionary\_gap}\\
+One-block test & \texttt{LocalTest.codewise}, \texttt{LocalTest.refJ\_eq}\\
+Ordered-ring formula & \texttt{FiniteTest.local\_criterion}\\
+Joint convexity & \texttt{joint\_positive\_sum}\\
+Measurement and forgetting & \texttt{Readout.test\_and\_forget}\\
+Conditioning & \texttt{conditioning}\\
+Permutation loss & \texttt{fixed\_F}, \texttt{fixed\_K}\\
+First-register hierarchy & \texttt{joint\_hierarchy}, \texttt{hierarchy\_copies}\\
+Right polar representation & \texttt{Polar.right\_path}, \texttt{Polar.tilted\_trace\_right}\\
+Trace derivative & \texttt{tiltedTrace\_derivative}\\
+Endpoint and block slopes & \texttt{slope\_bounds}, \texttt{hierarchy\_slopes}\\
+Weak hypothesis & \texttt{Germ.relCost}, \texttt{Germ.finite}\\
+Finite and correlated bounds & \texttt{LocalTest.finite}, \texttt{LocalTest.correlated}\\
+Small blocks & \texttt{small\_correlated}, \texttt{disjoint\_superadditivity}\\
+Symmetry reduction & \texttt{Projective.finite\_lift}, \texttt{Symmetry.sectors\_exist}\\
+Multiplicity restriction & \texttt{Symmetry.Sectors.rank\_criterion}\\
+Overlap and plane projection & \texttt{Rays.weak\_three}, \texttt{Rays.pair\_projection}\\
+Two stabilizer lines & \texttt{Rays.pair\_finite}, \texttt{Rays.pair\_correlated}\\
+Mixed pair bounds & \texttt{Rays.mixed\_pair\_upper}, \texttt{root\_magic\_bound}\\
+Flattening bound & \texttt{Gap.Sharper.sharpRoot}\\
+Rate before rounding & \texttt{Gap.attained\_chain}, \texttt{Gap.improved\_uniform}\\
+Mask and rank bounds & \texttt{Gap.correctMask}, \texttt{Gap.nearRank}\\
+Numerical comparison & \texttt{Gap.K\textsubscript{1}\_bounds}\\
+Quantitative loss & \texttt{Gap.all\_powers}, \texttt{Gap.codeM\_sqrt}\\
+Open family & \texttt{Gap.paired\_value}, \texttt{Gap.gap\_bound}\\
+Rank and trace distance & \texttt{Gap.explicit\_interior}, \texttt{Gap.trace\_family}\\
+Boundaries for all input sizes & \texttt{Gap.boundary}, \texttt{Gap.product\_boundary}\\
+Conjugate conversions & \texttt{Gap.both\_directions}, \texttt{Gap.uniform\_both}\\
+\hline
+\end{tabular}
+\endgroup\par\medskip
+{\cn 导入} \texttt{QuantumPhase3.CMP.Pairs.Directions} {\cn 覆盖开族结论和转换。依赖链采用}\hskip 0.11em plus 0.25em minus 0.1em\relax $0.145${\cn 距离估计及} \texttt{Gap.Uniform} {\cn 中舍入后的指数。正文使用的两条平行精化路径分别为} \texttt{Gap.Sharper.Estimate} {\cn 的更强子式估计和} \texttt{Certified.Final} {\cn 的对数计算。两条路线都推出同一局部界}\hskip 0.11em plus 0.25em minus 0.1em\relax $0.99${\cn 和损失}\hskip 0.11em plus 0.25em minus 0.1em\relax $\epsilon_0${\cn 。完整导入也涵盖有限公式、任意不交坐标和对称性判据的应用。}
+
+{\cn 对每个形状，}\texttt{FiniteTest.local\_criterion} {\cn 给出以矩阵元实部和虚部为变量的有序环公式。量词消去不在形式化范围内。在} \texttt{Symmetry.Sectors} {\cn 中，类内矩阵单位是具有共同初始投影的部分等距之积。构造} \texttt{inflate} {\cn 实现块}\hskip 0.11em plus 0.25em minus 0.1em\relax $I_{W_i}\otimes G_i${\cn ，见命题}\ref{prop:multiplicities}{\cn 。}\texttt{Polar.intertwine} {\cn 中的标量谱函数任意，而} \texttt{Polar.trace\_switch} {\cn 中的循环迹恒等式含特征值因子，故对任意维数的核赋零。在} \texttt{Gap.uniform\_both} {\cn 中先固定速率，再固定态，最后选取指数及起始长度。}
+
+\clearpage\noindent\textbf{{\cn 核验命题}}{\cn 　源文件使用} Lean {\cn 工程根下的} \texttt{QuantumPhase3} {\cn 与} \texttt{QL3Audit} {\cn 目录树。验收命题是普通} Lean {\cn 定理。例如原} \texttt{QL3Audit.Third.E02\_min} {\cn 给出达到极值的展开。下列增补命题给出两侧不等式，并可独立访问其他结论。下表名称相对于} \texttt{QL3Audit.CMP}{\cn 。}
+
+\par\medskip\begingroup\small\renewcommand{\arraystretch}{1.13}\noindent \begin{tabular}{@{}p{.41\linewidth}p{.55\linewidth}@{}}
+\hline
+Result & Audit statement\\
+\hline
+Alignment and its failure & \texttt{Alignment.E01\_aligned}, \texttt{Alignment.E06\_unaligned}\\
+Signed residual code & \texttt{Revision.G04\_signed}\\
+Minimum over free states & \texttt{Revision.G07\_minimum\_full}\\
+Minimum over all dictionaries & \texttt{Revision.E02\_min\_full}\\
+Duality and norm bounds & \texttt{Revision.E02\_duality}, \texttt{Revision.E02\_norm}\\
+Actions and tensor products & \texttt{Revision.E02\_actions}, \texttt{Revision.E02\_products}\\
+Dominating projection & \texttt{Revision.E03\_dominating}\\
+All-size strip comparison & \texttt{Revision.E04\_comparison}\\
+Pauli edge bias & \texttt{Revision.E06\_physical\_edge}\\
+Binary rigidity & \texttt{Mask.E08\_binary}, \texttt{Mask.N04\_masks}\\
+Full Clifford invariance & \texttt{Revision.A01\_clifford}\\
+Trace normalization & \texttt{Alignment.A04\_trace\_domain}\\
+Final support projection & \texttt{Revision.A07\_final\_space}\\
+Weak endpoint criterion & \texttt{Revision.A08\_correlated}, \texttt{Revision.A08\_product}\\
+Small-factor product & \texttt{Revision.A10\_small\_product}\\
+Mixed-pair equality, any size & \texttt{Revision.N06\_mixed\_pair}\\
+\hline
+\end{tabular}
+\endgroup\medskip
+
+\eqref{eq:mask-259}{\cn 的共用论证见} \texttt{QuantumPhase3/Common/Boolean/Boolean.lean}{\cn 。二元命题显式列出特征标与秩假设。应用于正算子时使用命题}\ref{prop:loss}{\cn 的完整判据。固定块命题使用具有四条性质的} \texttt{Reference}{\cn 。对拷贝求平均需要} \texttt{CopyClosed}{\cn ，一般可逆二元重标号需要} \texttt{ReorderClosed}{\cn 。两个具体族均同时满足。}
+
+{\cn 配套压缩包} \texttt{p3-entropy-lean.zip} {\cn 提供} Lean 4.36.0 {\cn 与锁定依赖下的构建说明。包内含入口类型、源码中的导入列表、逐声明公理输出、内核重放日志及源码和日志的} SHA-256 {\cn 清单。允许的逻辑公理为} \texttt{propext}{\cn 、}\texttt{Classical.choice} {\cn 和} \texttt{Quot.sound}{\cn 。本文一律使用自然对数。索引中的形式化命题与标准背景结果、文献比较分开看待。}
+\clearpage
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+
+\bibitem{resource}
+V. Veitch, S. A. H. Mousavian, D. Gottesman and J. Emerson,
+\emph{The resource theory of stabilizer computation},
+New J. Phys. \textbf{16}, 013009 (2014).
+\href{https://arxiv.org/abs/1307.7171}{arXiv:1307.7171}.
+
+\bibitem{rtt}
+R. Rubboli, R. Takagi and M. Tomamichel,
+\emph{Mixed-state additivity properties of magic monotones based on
+quantum relative entropies for single-qubit states and beyond},
+Quantum \textbf{8}, 1492 (2024).
+\href{https://arxiv.org/abs/2307.08258}{arXiv:2307.08258}.
+
+\bibitem{deckers}
+C. Deckers, J. Neumann, H. Kampermann and D. Bru{\ss},
+\emph{The relative entropy of magic and its nonadditivity} (2026).
+\href{https://arxiv.org/abs/2605.22392}{arXiv:2605.22392}.
+
+\bibitem{yu}
+Y. Yu, \emph{Two-qubit stabilizer alignment, additivity of boundary
+R\'enyi magic for finite products, and a three-qubit counterexample},
+Zenodo preprint, 30 November 2026.
+\href{https://doi.org/10.5281/zenodo.24703201}{doi:10.5281/zenodo.24703201}.
+\href{https://aixiv.online/abs/2612.00072}{aiXiv:2612.00072}.
+
+\bibitem{extent}
+A. Heimendahl, F. Montealegre-Mora, F. Vallentin and D. Gross,
+\emph{Stabilizer extent is not multiplicative},
+Quantum \textbf{5}, 400 (2021).
+\href{https://arxiv.org/abs/2007.04363}{arXiv:2007.04363}.
+
+\bibitem{design}
+R. Kueng and D. Gross,
+\emph{Qubit stabilizer states are complex projective 3-designs} (2015).\newline
+\href{https://arxiv.org/abs/1510.02767}{arXiv:1510.02767}.
+
+\bibitem{bravyi}
+S. Bravyi, D. Browne, P. Calpin, E. Campbell, D. Gosset and M. Howard,
+\emph{Simulation of quantum circuits by low-rank stabilizer
+decompositions}, Quantum \textbf{3}, 181 (2019).
+\href{https://arxiv.org/abs/1808.00128}{arXiv:1808.00128}.
+
+\bibitem{channels}
+A. Heimendahl, M. Heinrich and D. Gross,
+\emph{The axiomatic and the operational approaches to resource theories
+of magic do not coincide},
+J. Math. Phys. \textbf{63}, 112201 (2022).
+\href{https://arxiv.org/abs/2011.11651}{arXiv:2011.11651}.
+
+\bibitem{fkrv}
+O. Fawzi, J. Kochanowski, C. Rouz\'e and T. Van Himbeeck,
+\emph{Additivity and chain rules for quantum entropies via multi-index
+Schatten norms}, Commun. Math. Phys. \textbf{407}, 75 (2026).
+\href{https://doi.org/10.1007/s00220-026-05567-8}{doi:10.1007/s00220-026-05567-8}.
+\href{https://arxiv.org/abs/2502.01611v3}{arXiv:2502.01611v3}.
+
+\bibitem{brt}
+S. Beigi, R. Rubboli and M. Tomamichel,
+\emph{Additivity of quantum relative entropies as a single-copy criterion},
+Commun. Math. Phys. \textbf{407}, 134 (2026).
+\href{https://doi.org/10.1007/s00220-026-05653-x}{doi:10.1007/s00220-026-05653-x}.
+\href{https://arxiv.org/abs/2507.05696v3}{arXiv:2507.05696v3}.
+
+\bibitem{bft}
+M. Berta, O. Fawzi and M. Tomamichel,
+\emph{On variational expressions for quantum relative entropies}.
+\href{https://arxiv.org/abs/1512.02615}{arXiv:1512.02615}.
+
+\bibitem{bbh}
+M. Berta, F. G. S. L. Brand\~ao and C. Hirche,
+\emph{On composite quantum hypothesis testing}.\newline
+\href{https://arxiv.org/abs/1709.07268}{arXiv:1709.07268}.
+
+\bibitem{bl}
+J. Bergh and J. L\"ofstr\"om, \emph{Interpolation Spaces: An Introduction},
+Grundlehren der mathematischen Wissenschaften \textbf{223}, Springer (1976).
+\href{https://doi.org/10.1007/978-3-642-66451-9}{doi:10.1007/978-3-642-66451-9}.
+
+\bibitem{sion}
+M. Sion, \emph{On general minimax theorems},
+Pacific J. Math. \textbf{8}, 171--176 (1958).
+\href{https://doi.org/10.2140/pjm.1958.8.171}{doi:10.2140/pjm.1958.8.171}.
+
+\bibitem{bpr}
+S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry},
+2nd ed., Springer (2006).
+\href{https://doi.org/10.1007/3-540-33099-2}{doi:10.1007/3-540-33099-2}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
