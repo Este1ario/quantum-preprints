@@ -4,7 +4,7 @@
 
 ## Preprints with Lean 4 proofs
 
-17 December 2026 · Version 1 · [Proof repository](https://github.com/Este1ario/quantum-lean) · [Download source archive](https://github.com/Este1ario/quantum-lean/blob/47cc30ab2cd3f12cfeef0b7cc5d0de7247ae88a6/quantum-lean-v1.zip) · [Verification guide](VERIFY.md)
+17 December 2026 · Version 1 · [Proof repository](https://github.com/Este1ario/quantum-lean) · [Lean archive for papers 1–2](https://github.com/Este1ario/quantum-lean/blob/47cc30ab2cd3f12cfeef0b7cc5d0de7247ae88a6/quantum-lean-v1.zip) · [Verification guide](VERIFY.md)
 
 ### 1. Stabilizer fidelity is not multiplicative on Clifford magic states
 
@@ -18,7 +18,13 @@ Can two identical copies have a much larger stabilizer fidelity than the product
 
 Two fixed pure nonstabilizer qubits are asymptotically interconvertible without loss exactly when they share a one-qubit Clifford orbit. For distinct orbits, the joint score decays exponentially near unit rate in both directions. The result covers stabilizer operations and completely stabilizer-preserving channels under the stated assumptions. Optimal subunit rates remain open.
 
-**Scope.** Both manuscripts are preprints awaiting independent peer review. The [statement index](https://github.com/Este1ario/quantum-lean/blob/47cc30ab2cd3f12cfeef0b7cc5d0de7247ae88a6/statements.tsv) specifies the mathematical claims checked in Lean. The English texts are authoritative. OpenAI Codex assisted extensively with research, proof development, formalization and writing. Additional AI-assisted reviews compared the papers with the formal statements.
+### 3. The two-qubit boundary for strong superadditivity of the regularized relative entropy of magic
+
+[Paper](papers/p3-entropy.pdf) · [中文译稿](papers/p3-entropy-zh.pdf) · [TeX](papers/p3-entropy.tex) · [中文 TeX](papers/p3-entropy-zh.tex) · [Lean project](https://github.com/Este1ario/quantum-lean/blob/57dca13eaddf597b61552bdd189e92a3aa69efd8/p3-entropy-lean.zip) · [Formal statements](https://github.com/Este1ario/quantum-lean/blob/57dca13eaddf597b61552bdd189e92a3aa69efd8/p3-statements.tsv)
+
+How many qubits does it take for strong superadditivity to fail? For the regularized relative entropy of magic, the joint value is at least the sum of the marginal values whenever one side has at most two qubits. The bound also holds in larger systems when one marginal is supported on the span of two stabilizer vectors. Three qubits per side suffice for a strict violation, even for a product of a full-rank state and its complex conjugate.
+
+**Scope.** These manuscripts are preprints awaiting independent peer review. The statement indices for [papers 1–2](https://github.com/Este1ario/quantum-lean/blob/47cc30ab2cd3f12cfeef0b7cc5d0de7247ae88a6/statements.tsv) and [paper 3](https://github.com/Este1ario/quantum-lean/blob/57dca13eaddf597b61552bdd189e92a3aa69efd8/p3-statements.tsv) specify the claims checked in Lean. The English texts are authoritative. OpenAI Codex assisted extensively with research, proof development, formalization and writing. Additional AI-assisted reviews compared the papers with the formal statements.
 
 ---
 
@@ -32,4 +38,4 @@ Two fixed pure nonstabilizer qubits are asymptotically interconvertible without 
 | [16 Dec · Conversion and additivity](papers/2026-12-16/) | Eight earlier research manuscripts |
 | [15 Dec · Second collection](https://github.com/Este1ario/quantum-preprints/releases/tag/2026-12-15-pre.2) | Twenty manuscripts, including the first collection |
 
-These historical versions retain their own assumptions and verification notes. The Lean checks for the two featured papers do not extend to the archive.
+These historical versions retain their own assumptions and verification notes. The Lean checks for the three featured papers do not extend to the archive.
